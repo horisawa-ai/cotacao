@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0B0D">
+<title>Cotação de vídeo</title>
+<meta name="description" content="Monte sua cotação de vídeo com IA. Roteiro, produção e edição, do tema ao arquivo pronto.">
+<style>
+/* ============================================================
+   BLOCO DE CONFIGURACAO
+   Tudo que e preco esta aqui embaixo, em CONFIG no <script>.
+   O unico campo que voce PRECISA preencher e o WHATSAPP.
+   ============================================================ */
+:root{
+  --bg:#0A0B0D;
+  --card:#14161A;
+  --card2:#1B1E24;
+  --line:#282C34;
+  --txt:#EDEFF2;
+  --dim:#8C93A0;
+  --accent:#F5C542;
+  --accent-dim:#8A6E1C;
+  --ok:#4ADE80;
+  --r:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:16px;line-height:1.55;
+  padding-bottom:calc(150px + env(safe-area-inset-bottom));
+}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px}
+h1,h2,h3{line-height:1.2;margin:0}
+
+/* HERO */
+.hero{padding:52px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
+h1{font-size:clamp(30px,8vw,42px);font-weight:800;letter-spacing:-.02em}
+.hero p{color:var(--dim);font-size:16px;margin:16px 0 0}
+.hero .sig{margin-top:22px;font-size:13px;color:var(--dim);border-left:2px solid var(--accent);padding-left:12px}
+.hero .sig b{color:var(--txt);font-weight:600}
+
+/* SECAO */
+section{padding:38px 0;border-bottom:1px solid var(--line)}
+.tag{color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
+h2{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.lead{color:var(--dim);font-size:15px;margin:12px 0 0}
+
+/* FLUXO */
+.flow{margin-top:24px;display:flex;flex-direction:column;gap:2px}
+.step{display:flex;gap:14px;padding:14px 16px;background:var(--card);border:1px solid var(--line);align-items:flex-start}
+.step:first-child{border-radius:var(--r) var(--r) 0 0}
+.step:last-child{border-radius:0 0 var(--r) var(--r)}
+.step .n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--card2);border:1px solid var(--line);
+  color:var(--accent);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.step .t{font-weight:600;font-size:15px}
+.step .d{color:var(--dim);font-size:13.5px;margin-top:3px}
+
+/* CAIXA DE DESTAQUE */
+.note{margin-top:24px;background:linear-gradient(180deg,rgba(245,197,66,.09),rgba(245,197,66,.03));
+  border:1px solid var(--accent-dim);border-radius:var(--r);padding:18px}
+.note .big{font-size:30px;font-weight:800;color:var(--accent);letter-spacing:-.02em}
+.note p{margin:6px 0 0;font-size:14.5px;color:var(--txt)}
+.note p.s{color:var(--dim);font-size:13.5px;margin-top:8px}
+
+/* CALCULADORA */
+.field{margin-top:26px}
+.label{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.hint{font-size:13px;color:var(--dim);margin-top:8px}
+
+/* stepper de cenas */
+.stepper{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.stepper button{width:46px;height:46px;flex:0 0 46px;border-radius:11px;border:1px solid var(--line);background:var(--card2);
+  color:var(--txt);font-size:24px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1}
+.stepper button:active{background:var(--accent);color:#000;border-color:var(--accent)}
+.stepper button:disabled{opacity:.3}
+.stepper .val{flex:1;text-align:center}
+.stepper .val b{display:block;font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.stepper .val span{display:block;font-size:12.5px;color:var(--dim);margin-top:2px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;margin:10px 0 0;height:44px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;
+  background:var(--accent);border:3px solid var(--bg);margin-top:-11px;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border:3px solid var(--bg);border-radius:50%;background:var(--accent)}
+input[type=range]:focus{outline:none}
+
+/* opcoes */
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;gap:13px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r);padding:15px 16px;cursor:pointer;transition:border-color .12s,background .12s}
+.opt.on{border-color:var(--accent);background:var(--card2)}
+.opt .box{flex:0 0 21px;height:21px;border-radius:6px;border:1.5px solid var(--line);background:transparent;margin-top:1px;
+  display:flex;align-items:center;justify-content:center;transition:.12s}
+.opt.rad .box{border-radius:50%}
+.opt.on .box{border-color:var(--accent);background:var(--accent)}
+.opt .box svg{width:13px;height:13px;opacity:0;transition:.12s}
+.opt.on .box svg{opacity:1}
+.opt .txt{flex:1;min-width:0}
+.opt .txt b{display:block;font-size:15px;font-weight:600}
+.opt .txt span{display:block;font-size:13px;color:var(--dim);margin-top:2px}
+.opt .px{flex:0 0 auto;font-size:13.5px;font-weight:700;color:var(--accent);white-space:nowrap;margin-top:1px}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+
+/* RESUMO */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:22px}
+.sum .row{display:flex;justify-content:space-between;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:14.5px}
+.sum .row span:first-child{color:var(--dim)}
+.sum .row span:last-child{font-weight:600;white-space:nowrap}
+.sum .row.neg span:last-child{color:var(--ok)}
+.sum span i{font-style:normal;color:var(--dim);font-weight:400;font-size:.86em;margin:0 1px}
+.sum .row.tot span i{color:var(--accent);opacity:.55}
+.bar .v b{font-variant-numeric:tabular-nums}
+.sum .row.sub{background:var(--card2);border-bottom:1px solid var(--line)}
+.sum .row.sub span:first-child{color:var(--dim)}
+.sum .row.sub span:last-child{color:var(--dim);font-weight:600}
+.sum .row.tot{border-bottom:0;background:var(--card2);padding:18px 16px}
+.sum .row.tot span:first-child{color:var(--txt);font-weight:700;font-size:15px}
+.sum .row.tot span:last-child{font-size:26px;font-weight:800;color:var(--accent);letter-spacing:-.02em}
+.perscene{padding:0 16px 16px;background:var(--card2);color:var(--dim);font-size:12.5px;text-align:right;margin-top:-4px}
+
+/* LISTAS */
+ul.chk{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-direction:column;gap:11px}
+ul.chk li{display:flex;gap:11px;font-size:14.5px;align-items:flex-start}
+ul.chk li i{flex:0 0 18px;height:18px;border-radius:50%;background:rgba(74,222,128,.14);color:var(--ok);
+  font-size:11px;font-style:normal;display:flex;align-items:center;justify-content:center;margin-top:3px;font-weight:700}
+ul.chk.no li i{background:rgba(140,147,160,.14);color:var(--dim)}
+
+/* FAQ */
+details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-top:9px;overflow:hidden}
+summary{padding:15px 16px;font-weight:600;font-size:15px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-size:20px;font-weight:400;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{margin:0;padding:0 16px 16px;color:var(--dim);font-size:14px}
+
+/* BARRA FIXA */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(10,11,13,.93);
+  backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);
+  border-top:1px solid var(--line);padding:8px 18px calc(8px + env(safe-area-inset-bottom))}
+.bar{transition:transform .22s ease}
+.bar.away{transform:translateY(130%)}
+.bar .in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.bar .v{flex:1;min-width:0}
+.bar .v small{display:block;color:var(--dim);font-size:10px;letter-spacing:.07em;text-transform:uppercase;
+  font-weight:700;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .v b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.bar a{flex:0 0 auto;background:var(--accent);color:#0A0B0D;font-weight:700;font-size:14px;
+  padding:12px 18px;border-radius:11px;text-decoration:none;display:flex;align-items:center;
+  justify-content:center;min-height:44px;gap:8px}
+.bar a:active{opacity:.8}
+.bar.idle .v b{font-size:15px;font-weight:600;color:var(--dim);letter-spacing:0}
+.bar.idle a{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+
+/* caixa de revelar o valor */
+.reveal{display:block;width:100%;background:var(--card);border:1px dashed var(--line);border-radius:var(--r);
+  color:var(--txt);font:inherit;padding:26px 18px;cursor:pointer;text-align:center;transition:border-color .12s,background .12s}
+.reveal:active{background:var(--card2)}
+.reveal:hover{border-color:var(--accent)}
+.reveal b{display:block;font-size:16px;font-weight:700;color:var(--accent)}
+.reveal span{display:block;color:var(--dim);font-size:13.5px;margin-top:6px;line-height:1.5}
+
+/* FORMULARIO */
+input[type=text],input[type=email],input[type=number],textarea{
+  width:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  color:var(--txt);font:inherit;font-size:16px;padding:14px 15px;margin-top:7px;-webkit-appearance:none}
+input:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{min-height:118px;resize:vertical;line-height:1.5}
+.flabel{font-size:13.5px;font-weight:600;color:var(--txt);display:block;margin-top:17px}
+.flabel s{color:var(--dim);font-weight:400;text-decoration:none;font-size:13px}
+button.send{width:100%;margin-top:22px;background:var(--accent);color:#0A0B0D;border:0;border-radius:12px;
+  font:inherit;font-size:16px;font-weight:700;padding:17px;cursor:pointer}
+button.send:active{opacity:.85}
+.mailto{display:block;text-align:center;margin-top:14px;color:var(--dim);font-size:13px}
+.mailto a{color:var(--accent);text-decoration:none}
+.promise{margin-top:22px;background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:var(--r);padding:16px 17px}
+.promise b{display:block;font-size:14.5px;margin-bottom:5px}
+.promise span{color:var(--dim);font-size:13.5px}
+.after{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.after .hd{padding:15px 17px 4px;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--dim)}
+.after ol{list-style:none;margin:0;padding:8px 17px 4px;counter-reset:et}
+.after li{display:flex;gap:13px;padding:11px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.after li:last-child{border-bottom:0}
+.after li::before{counter-increment:et;content:counter(et);flex:0 0 25px;height:25px;border-radius:50%;
+  background:var(--card2);border:1px solid var(--line);color:var(--accent);font-size:12px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;margin-top:1px}
+.after li div b{display:block;font-size:14.5px;font-weight:600}
+.after li div span{display:block;color:var(--dim);font-size:13.5px;margin-top:3px;line-height:1.5}
+.after .seal{background:var(--card2);border-top:1px solid var(--line);padding:15px 17px;font-size:14px}
+.after .seal b{color:var(--accent)}
+.after .seal span{display:block;color:var(--dim);font-size:13.5px;margin-top:4px;line-height:1.5}
+.maxnote{margin-top:14px;background:linear-gradient(180deg,rgba(245,197,66,.09),rgba(245,197,66,.03));
+  border:1px solid var(--accent-dim);border-radius:var(--r);padding:15px 16px}
+.maxnote b{display:block;font-size:14.5px;color:var(--accent);margin-bottom:5px}
+.maxnote span{display:block;color:var(--dim);font-size:13.5px;line-height:1.55}
+.tools{margin:16px 0 4px;border-top:1px solid var(--line);padding-top:14px}
+.tools div{display:flex;gap:12px;padding:6px 0;font-size:13.5px;align-items:baseline}
+.tools b{flex:0 0 40%;color:var(--accent);font-weight:600;font-size:13px}
+.tools span{flex:1;color:var(--dim);font-size:13px}
+.ok{background:linear-gradient(180deg,rgba(74,222,128,.1),rgba(74,222,128,.03));border:1px solid rgba(74,222,128,.4);
+  border-radius:var(--r);padding:22px;text-align:center;margin-top:22px}
+.ok b{display:block;font-size:18px;color:var(--ok);margin-bottom:6px}
+.ok span{color:var(--dim);font-size:14px}
+
+footer{padding:32px 0 46px;color:var(--dim);font-size:12.5px;text-align:center;line-height:1.7}
+.pulse{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;
+  animation:p 2s infinite;vertical-align:middle}
+@keyframes p{0%,100%{opacity:1}50%{opacity:.25}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow"><span class="pulse"></span>Cotação de vídeo</div>
+    <h1>Vídeo no estilo da @pulsar.science, feito sob medida pra você.</h1>
+    <p>Qualquer assunto, do tema ao arquivo pronto pra postar. Você escolhe o tamanho e o prazo e já vê a faixa de preço aqui mesmo. O número fechado dentro dela a gente acerta depois que eu ler o seu tema.</p>
+    <div class="sig"><b>Renan Horisawa</b><br>Médico, quase engenheiro, carioca.<br>Do roteiro ao arquivo final é uma pessoa só. Não é agência.</div>
+  </header>
+
+  <section>
+    <div class="tag">Como o vídeo nasce</div>
+    <h2>Sete etapas. Você não entra em nenhuma delas.</h2>
+    <p class="lead">Você manda o tema. Eu devolvo o vídeo pronto pra postar. Não tem gravação, não tem roteiro pra você escrever, não tem estúdio.</p>
+    <div class="flow">
+      <div class="step"><div class="n">1</div><div><div class="t">Tema e checagem</div><div class="d">Cada afirmação é conferida na fonte antes de virar frase. Nada entra no vídeo que não sustente.</div></div></div>
+      <div class="step"><div class="n">2</div><div><div class="t">Roteiro</div><div class="d">Gancho nos três primeiros segundos, mecanismo no meio, fecho em uma linha. Uma ideia por vídeo. É aqui que eu te digo quantas cenas o tema pede, antes de qualquer produção começar.</div></div></div>
+      <div class="step"><div class="n">3</div><div><div class="t">Narração</div><div class="d">A voz é montada antes das cenas. É ela que define quanto tempo cada corte tem, e por isso é ela que define quantas cenas o vídeo precisa.</div></div></div>
+      <div class="step"><div class="n">4</div><div><div class="t">Folha de produção</div><div class="d">Cada cena vira uma descrição fechada de imagem, movimento e câmera, encaixada no tempo que a narração deu. É o que garante que as cenas parecem o mesmo vídeo.</div></div></div>
+      <div class="step"><div class="n">5</div><div><div class="t">Geração das cenas</div><div class="d">Imagem inicial e animação. É a etapa mais cara e a mais descartada.</div></div></div>
+      <div class="step"><div class="n">6</div><div><div class="t">Edição e mixagem</div><div class="d">Corte, legenda queimada, trilha e mixagem. Formato 9:16, pronto pro Reels, TikTok e Shorts.</div></div></div>
+      <div class="step"><div class="n">7</div><div><div class="t">Entrega</div><div class="d">Arquivo final, legenda e hashtags. Duas rodadas de ajuste inclusas.</div></div></div>
+    </div>
+
+    <div class="note">
+      <div class="big">3 descartadas pra cada 1 aprovada</div>
+      <p>Cena de IA não sai de primeira. A mão cresce um dedo, o rótulo do frasco vira letra inventada, a câmera anda pro lado errado.</p>
+      <p class="s">Um vídeo de 8 cenas não são 8 gerações. São cerca de 24 gerações de vídeo e outras tantas de imagem, com uma pessoa olhando cada uma e jogando fora o que não passa. É por isso que o preço não é por minuto de vídeo, é por cena aprovada.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="tag">Monte a sua</div>
+    <h2>Cotação</h2>
+
+    <div class="field">
+      <div class="label">Número de cenas</div>
+      <div class="stepper">
+        <button type="button" id="minus" aria-label="Menos uma cena">&minus;</button>
+        <div class="val"><b id="scenesN">0</b><span id="scenesD">toque no + pra começar</span></div>
+        <button type="button" id="plus" aria-label="Mais uma cena">+</button>
+      </div>
+      <input type="range" id="scenes" min="3" max="18" step="1" value="3" aria-label="Número de cenas">
+      <div class="maxnote" id="maxNote" hidden>
+        <b>90 segundos é o teto desta cotação.</b>
+        <span>Vídeo mais longo eu faço, mas acima de um minuto e meio a estrutura vira outra coisa e o preço muda de lógica. Descreve no campo <b style="display:inline">Sua ideia</b> aqui embaixo o que você tem em mente e o tamanho que imagina, que eu te mando uma cotação à parte.</span>
+      </div>
+      <div class="hint">Cada cena tem de 4 a 6 segundos. O projeto mínimo é de 3 cenas, 15 segundos.<br><b style="color:var(--txt)">Não precisa acertar esse número.</b> Antes de começar qualquer coisa eu leio o seu tema e te mando a sugestão de quantas cenas ele pede. Você aprova, e só então o projeto começa.</div>
+    </div>
+
+    <div class="field">
+      <div class="label">Prazo de entrega</div>
+      <div class="opts" id="prazo"></div>
+    </div>
+
+    <div class="field">
+      <div class="label">Uso e exclusividade</div>
+      <div class="opts" id="licenca"></div>
+    </div>
+
+    <div class="field">
+      <div class="label">Adicionais</div>
+      <div class="opts" id="extras"></div>
+    </div>
+
+    <div class="field">
+      <div class="label">Frequência</div>
+      <div class="opts" id="pacote"></div>
+    </div>
+
+    <div class="sum" id="resumo"></div>
+
+    <div class="promise" style="margin-top:20px">
+      <b>Por que é uma faixa e não um número cravado.</b>
+      <span>Porque não existe uma IA que faça tudo. Existem várias, cada uma boa numa coisa, e é o seu tema que decide quais eu vou precisar usar.
+
+      <div class="tools">
+        <div><b>Veo, Kling</b><span>fala com sincronia labial</span></div>
+        <div><b>Seedance</b><span>continuidade entre cenas e o mesmo personagem do início ao fim</span></div>
+        <div><b>Higgsfield</b><span>movimento de câmera e ação</span></div>
+        <div><b>Grok, Gemini</b><span>imagem inicial, arte e detalhe</span></div>
+        <div><b>ElevenLabs</b><span>narração</span></div>
+      </div>
+
+      Não dá pra fazer uma cena de alguém falando num modelo que não tem sincronia labial: a boca não fecha certo e o vídeo inteiro pega aquele ar de coisa mal feita que o público identifica em meio segundo. E não dá pra manter o mesmo personagem em oito cenas seguidas num modelo que gera cada cena isolada, porque o rosto muda no meio do caminho.<br><br>
+      Aí está a faixa: <b style="display:inline">o segundo gerado nos modelos que resolvem cena difícil custa até vinte vezes mais</b> que nos modelos simples, e ainda leva mais tentativas descartadas até uma passar. Um vídeo de cabeça falando e um vídeo com continuidade, câmera e detalhe podem ter o mesmo número de cenas e custos bem diferentes.<br><br>
+      O <b style="display:inline">piso</b> é o vídeo que se resolve pelo caminho direto. O <b style="display:inline">teto</b> é o que exige o arsenal completo, e vale dizer: a maioria dos meus vídeos fica na metade de cima, porque é esse acabamento que segura a pessoa até o fim.<br><br>
+      Onde exatamente o seu cai, a gente <b style="display:inline">fecha junto</b> depois que eu ler o seu tema. Você aprova o valor fechado antes de qualquer coisa começar, e não paga nada até aprovar.</span>
+    </div>
+
+    <div class="hint">Faixa estimada, em reais. Válida por 15 dias. Metade na aprovação do roteiro e do valor, metade na entrega do arquivo.</div>
+  </section>
+
+  <section id="enviar">
+    <div class="tag">Enviar</div>
+    <h2>Me conta a ideia</h2>
+    <p class="lead">Preencha e a cotação chega no meu e-mail junto com o que você escreveu. Respondo em até um dia útil.</p>
+
+    <div class="after">
+      <div class="hd">O que acontece depois que você envia</div>
+      <ol>
+        <li><div><b>Você me conta a ideia</b><span>Do jeito que ela está na sua cabeça. Não precisa estar pronta, nem organizada. Pode ser só a direção.</span></div></li>
+        <li><div><b>Eu escrevo o roteiro</b><span>É aqui que entra o que eu sei fazer: o que prende nos primeiros segundos, o que faz a pessoa desistir no meio, o que precisa ser mostrado e o que pode só ser dito.</span></div></li>
+        <li><div><b>Eu te digo quantas cenas</b><span>O número que eu acho que o seu tema pede, e o valor fechado dentro da faixa. Não é chute: é o que a estrutura do roteiro exige pra história funcionar.</span></div></li>
+        <li><div><b>A gente bate isso junto</b><span>Achou longo, a gente encurta. Achou que faltou, a gente aumenta. Você conhece o seu público e eu conheço o formato, então a gente chega num denominador comum.</span></div></li>
+      </ol>
+      <div class="seal">
+        <b>Nada é feito sem a sua aprovação.</b>
+        <span>Nenhuma cena é gerada e nenhum valor é cobrado antes de você dizer sim ao roteiro e ao número fechado.</span>
+      </div>
+    </div>
+
+    <div id="okBox" class="ok" hidden>
+      <b>Recebido.</b>
+      <span>Sua cotação chegou aqui. Eu leio o tema e te respondo com a sugestão de cenas em até um dia útil.</span>
+    </div>
+
+    <form id="form" method="POST" action="">
+      <input type="hidden" name="access_key" id="fKey" value="">
+      <input type="hidden" name="from_name" value="Cotação de vídeo">
+      <input type="hidden" name="subject" id="fSubject" value="Cotacao de video pelo site">
+      <input type="hidden" name="redirect" id="fNext" value="">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1">
+
+      <!-- tudo que a pessoa escolheu na cotacao, um campo por informacao,
+           pra chegar no e-mail como uma linha legivel cada -->
+      <input type="hidden" name="Cenas"           id="cCenas"   value="">
+      <input type="hidden" name="Duracao"         id="cDur"     value="">
+      <input type="hidden" name="Prazo"           id="cPrazo"   value="">
+      <input type="hidden" name="Exclusividade"   id="cExcl"    value="">
+      <input type="hidden" name="Adicionais"      id="cAdd"     value="">
+      <input type="hidden" name="Frequencia"      id="cFreq"    value="">
+      <input type="hidden" name="Valor_por_video" id="cPorVid"  value="">
+      <input type="hidden" name="FAIXA_ESTIMADA"  id="cFaixa"   value="">
+      <input type="hidden" name="Enviado_em"      id="cQuando"  value="">
+      <textarea name="Detalhamento" id="cDet" hidden></textarea>
+
+      <label class="flabel" for="fNome">Seu nome</label>
+      <input type="text" id="fNome" name="Nome" required autocomplete="name" placeholder="Como devo te chamar">
+
+      <label class="flabel" for="fEmail">Seu e-mail</label>
+      <input type="email" id="fEmail" name="email" required autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="pra eu te responder">
+
+      <label class="flabel" for="fPerfil">Perfil ou empresa <s>opcional</s></label>
+      <input type="text" id="fPerfil" name="Perfil" placeholder="@seuperfil" autocapitalize="off" autocorrect="off" spellcheck="false">
+
+      <label class="flabel" for="fIdeia">Sua ideia, em poucas linhas</label>
+      <textarea id="fIdeia" name="Ideia" required placeholder="Qual o tema, o que você quer que o vídeo explique e pra quem. Não precisa estar pronto, pode ser só a direção."></textarea>
+
+      <label class="flabel" for="fCenas">Quantas cenas você imagina <s>é só um chute, eu ajusto depois</s></label>
+      <input type="number" id="fCenas" min="3" max="18" step="1" placeholder="3" inputmode="numeric">
+
+      <button type="submit" class="send">Enviar cotação</button>
+      <span class="mailto" id="formErr" hidden>Não consegui enviar agora. Tente de novo em instantes.</span>
+    </form>
+  </section>
+
+  <section>
+    <div class="tag">O combinado</div>
+    <h2>O que está incluso</h2>
+    <ul class="chk">
+      <li><i>&#10003;</i><span>Pesquisa do tema e checagem de cada afirmação na fonte</span></li>
+      <li><i>&#10003;</i><span>Roteiro completo, escrito e cronometrado</span></li>
+      <li><i>&#10003;</i><span>Todas as cenas geradas, curadas e refeitas até passarem</span></li>
+      <li><i>&#10003;</i><span>Narração, trilha e mixagem</span></li>
+      <li><i>&#10003;</i><span>Legenda queimada no vídeo</span></li>
+      <li><i>&#10003;</i><span>Texto de legenda do post e hashtags</span></li>
+      <li><i>&#10003;</i><span>Arquivo em 9:16, 1080p, pronto pra Reels, TikTok e Shorts</span></li>
+      <li><i>&#10003;</i><span>Duas rodadas de ajuste depois da primeira entrega</span></li>
+    </ul>
+    <h2 style="margin-top:32px">O que não está incluso</h2>
+    <ul class="chk no">
+      <li><i>&minus;</i><span>Gravação com você em cena ou em estúdio</span></li>
+      <li><i>&minus;</i><span>Gestão da página, agendamento e resposta de comentário</span></li>
+      <li><i>&minus;</i><span>Verba de impulsionamento</span></li>
+      <li><i>&minus;</i><span>Mudança de tema depois do roteiro aprovado, que reabre o projeto</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="tag">Dúvidas</div>
+    <h2>Antes de perguntar</h2>
+    <details><summary>Por que o preço é por cena e não por minuto?</summary><p>Porque o trabalho é por cena. Um vídeo de 40 segundos com 10 cenas dá muito mais trabalho que um de 40 segundos com 4 cenas, mesmo tendo a mesma duração. Cena é a unidade real de produção.</p></details>
+    <details><summary>Por que o valor vem como faixa?</summary><p>Porque o mesmo número de cenas pode exigir ferramentas completamente diferentes. Uma pessoa falando precisa de um modelo com sincronia labial; o mesmo personagem atravessando oito cenas precisa de um modelo de continuidade; câmera e ação precisam de outro. Esses modelos custam, por segundo gerado, até vinte vezes mais que os simples, e ainda pedem mais tentativas até uma passar. O piso é o caminho direto, o teto é o arsenal completo. Depois que eu leio o seu tema eu te digo o número fechado dentro da faixa, e você aprova antes de começar.</p></details>
+    <details><summary>Em quanto tempo fica pronto?</summary><p>O prazo padrão é de 6 dias úteis contados da aprovação do roteiro, não do dia do pedido. Se precisar mais rápido dá, com o acréscimo que aparece na cotação, porque significa furar a fila de outro projeto.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>O roteiro vai pra sua aprovação antes de qualquer cena ser gerada, que é onde a mudança sai de graça. Depois da entrega você tem duas rodadas de ajuste inclusas. Ajuste é corte, ritmo, troca de frase e troca de cena. Trocar o tema é outro vídeo.</p></details>
+    <details><summary>O vídeo sai assinado por mim?</summary><p>Sai. Ele vai pra sua página, com a sua voz editorial, e nada é publicado com meu nome sem você pedir. Por isso a checagem é rigorosa: quem responde pelo conteúdo publicado é você.</p></details>
+    <details><summary>O que é a exclusividade de tema?</summary><p>Sem ela, o mesmo tema pode ser produzido para outro perfil depois. Com ela, eu não produzo aquele tema para mais ninguém por 6 meses. O uso do vídeo no seu próprio perfil já é por tempo indeterminado e não tem custo de licença.</p></details>
+    <details><summary>O que é o collab?</summary><p>O vídeo sai também no @pulsar.science, em publicação conjunta, e sua página aparece pra uma audiência que já existe. Nesse caso o número de cenas e o corte editorial são definidos por mim, porque o vídeo também é meu.</p></details>
+  </section>
+
+  <footer>
+    Renan Horisawa · @pulsar.science<br>
+    Conteúdo produzido sob demanda. A responsabilidade editorial da publicação é do contratante.
+  </footer>
+</div>
+
+<div class="bar idle" id="bar">
+  <div class="in">
+    <div class="v"><small id="barLabel">Sua cotação</small><b id="barTotal">Escolha as opções</b></div>
+    <a id="cta" href="#enviar">Enviar</a>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   CONFIG - MEXA SO AQUI PRA MUDAR PRECO
+   ============================================================ */
+const CONFIG = {
+
+  // >>> PREENCHA: sua access key do Web3Forms (o UUID que eles te mandam por e-mail).
+  // E ela que roteia a mensagem. Nenhum e-mail aparece nesta pagina.
+  web3formsKey: "3e080b86-f6c9-4c5f-bc96-2fc5878db52f",
+
+  // ---- PRECO ----------------------------------------------------------
+  // O projeto minimo e de 3 cenas (15 segundos) e custa "pacoteMinimo".
+  // Da 4a cena em diante cada cena a mais custa o valor da faixa em que ela cai.
+  // Isso e progressivo: cada cena SEMPRE aumenta o total, e o preco por cena
+  // vai caindo sozinho conforme o video cresce.
+  //
+  // TABELA A. 3 cenas 400 · 8 cenas 970 · 12 cenas 1.360 · 15 cenas 1.615
+  cenasMinimas: 3,
+  cenasMaximas: 18,   // 18 cenas = 90 segundos, o teto da cotacao automatica
+  pacoteMinimo: 400,
+  marginais: [
+    { ate: 6,   preco: 120 },   // 4a a 6a cena
+    { ate: 9,   preco: 105 },   // 7a a 9a cena
+    { ate: 12,  preco:  95 },   // 10a a 12a cena
+    { ate: 999, preco:  85 }    // 13a em diante
+  ],
+  // ---------------------------------------------------------------------
+
+  // A cotacao sai como FAIXA, nao como numero unico. O piso e a tabela acima
+  // (video direto, ferramenta mais barata). O teto e o mesmo video com o
+  // acabamento mais elaborado, que e onde a maioria dos videos cai.
+  // 1.875 faz o minimo de 3 cenas ir de R$ 400 a R$ 750.
+  fatorTeto: 1.875,
+
+  segundosPorCena: 5,
+
+  prazo: [
+    { id:"p6", nome:"Padrão",  desc:"6 dias úteis a partir da aprovação do roteiro", mult:1.00, rotulo:"incluso" },
+    { id:"p2", nome:"Rápido",  desc:"2 dias úteis", mult:1.30, rotulo:"+30%" },
+    { id:"p1", nome:"Urgente", desc:"1 dia útil, fura a fila", mult:1.60, rotulo:"+60%" }
+  ],
+  prazoPadrao: "p6",
+
+  licenca: [
+    { id:"org",  nome:"Uso no seu perfil",     desc:"Por tempo indeterminado, sem custo de licença", mult:1.00, rotulo:"incluso", padrao:true },
+    { id:"excl", nome:"Exclusividade de tema", desc:"Não produzo esse tema pra nenhum outro perfil por 6 meses", mult:1.30, rotulo:"+30%" }
+  ],
+
+  extras: [
+    { id:"collab", nome:"Collab no @pulsar.science", desc:"Publicação conjunta. As cenas e o corte editorial são definidos por mim", valor:1500 },
+    { id:"carr",   nome:"Carrossel de 5 cards",      desc:"Mesmo tema em quadrinho, pro feed", valor:450 },
+    { id:"rev",    nome:"3 rodadas extras de ajuste",desc:"Além das 2 que já vêm inclusas",    valor:200 }
+  ],
+
+  pacote: [
+    { id:"avulso", nome:"Vídeo avulso",    qtd:1, desc:"Um projeto, sem compromisso de recorrência", desc_pct:0,    padrao:true, rotulo:"" },
+    { id:"m4",     nome:"4 vídeos no mês", qtd:4, desc:"Fila reservada e tema planejado no mês",     desc_pct:0.10, rotulo:"-10%" },
+    { id:"m8",     nome:"8 vídeos no mês", qtd:8, desc:"Duas entregas por semana",                   desc_pct:0.15, rotulo:"-15%" }
+  ]
+};
+/* ==================== FIM DA CONFIG ==================== */
+
+const brl = n => "R$ " + Math.round(n).toLocaleString("pt-BR");
+const $ = id => document.getElementById(id);
+const CHECK = '<svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke="#0A0B0D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const state = {
+  touched: false,        // o total so aparece depois do primeiro clique
+  noForm: false,         // true quando o formulario esta visivel na tela
+  scenes: 0,        // 0 = ainda nao escolheu. O + leva pro minimo de 3
+  prazo: CONFIG.prazoPadrao,
+  licenca: new Set(["org"]),
+  extras: new Set(),
+  pacote: "avulso"
+};
+
+function precoBase(n){
+  let total = CONFIG.pacoteMinimo, ja = CONFIG.cenasMinimas;
+  if (n <= ja) return total;
+  for (const f of CONFIG.marginais){
+    if (n <= ja) break;
+    const nesta = Math.min(n, f.ate) - ja;
+    total += nesta * f.preco;
+    ja += nesta;
+  }
+  return total;
+}
+
+function opt(kind, id, nome, desc, rotulo, on){
+  return '<label class="opt ' + (kind === "rad" ? "rad " : "") + (on ? "on" : "") + '" data-id="' + id + '">' +
+         '<span class="box">' + CHECK + '</span>' +
+         '<span class="txt"><b>' + nome + '</b><span>' + desc + '</span></span>' +
+         (rotulo ? '<span class="px">' + rotulo + '</span>' : '') +
+         '</label>';
+}
+
+function render(){
+  $("prazo").innerHTML = CONFIG.prazo.map(p =>
+    opt("rad", p.id, p.nome, p.desc, p.rotulo, state.prazo === p.id)).join("");
+  $("licenca").innerHTML = CONFIG.licenca.map(l =>
+    opt(l.padrao ? "rad" : "chk", l.id, l.nome, l.desc, l.rotulo, state.licenca.has(l.id))).join("");
+  $("extras").innerHTML = CONFIG.extras.map(e =>
+    opt("chk", e.id, e.nome, e.desc, "+ " + brl(e.valor), state.extras.has(e.id))).join("");
+  $("pacote").innerHTML = CONFIG.pacote.map(p =>
+    opt("rad", p.id, p.nome, p.desc, p.rotulo, state.pacote === p.id)).join("");
+  bind();
+  calc();
+}
+
+function bind(){
+  document.querySelectorAll('#prazo .opt').forEach(el => el.onclick = () => { state.touched = true; state.prazo = el.dataset.id; render(); });
+  document.querySelectorAll('#pacote .opt').forEach(el => el.onclick = () => { state.touched = true; state.pacote = el.dataset.id; render(); });
+  document.querySelectorAll('#licenca .opt').forEach(el => el.onclick = () => {
+    const id = el.dataset.id;
+    state.touched = true;
+    if (id === "org"){ render(); return; }    // orgânico é a base, sempre ligada
+    state.licenca.has(id) ? state.licenca.delete(id) : state.licenca.add(id);
+    render();
+  });
+  document.querySelectorAll('#extras .opt').forEach(el => el.onclick = () => {
+    const id = el.dataset.id;
+    state.touched = true;
+    state.extras.has(id) ? state.extras.delete(id) : state.extras.add(id);
+    render();
+  });
+}
+
+function calc(){
+  const n = state.scenes;
+
+  const vazio = n < CONFIG.cenasMinimas;
+
+  $("scenesN").textContent = vazio ? 0 : n;
+  $("scenesD").textContent = vazio
+    ? "toque no + pra começar"
+    : (n * CONFIG.segundosPorCena) + " segundos de vídeo";
+  $("minus").disabled = n <= CONFIG.cenasMinimas;
+  $("plus").disabled = n >= CONFIG.cenasMaximas;
+  $("maxNote").hidden = n < CONFIG.cenasMaximas;
+  $("fCenas").value = vazio ? "" : n;
+
+  if (!state.touched || vazio){
+    $("resumo").outerHTML = '<button type="button" class="reveal" id="resumo">' +
+      '<b>' + (vazio ? "Ver o valor" : "Ver o valor de " + n + " cenas") + '</b>' +
+      '<span>' + (vazio
+        ? "O vídeo começa em " + CONFIG.cenasMinimas + " cenas, cerca de " +
+          (CONFIG.cenasMinimas * CONFIG.segundosPorCena) + " segundos."
+        : "Ajuste o tamanho, o prazo e os adicionais acima.<br>O valor acompanha cada mudança.") +
+      '</span></button>';
+    $("resumo").onclick = () => {
+      if (state.scenes < CONFIG.cenasMinimas){
+        state.scenes = CONFIG.cenasMinimas;
+        $("scenes").value = state.scenes;
+      }
+      state.touched = true;
+      render();
+    };
+    $("barTotal").textContent = "Monte sua cotação";
+    $("barLabel").textContent = "Sua cotação";
+    $("cta").textContent = "Ver valor";
+    $("bar").classList.add("idle");
+    return;
+  }
+  if ($("resumo").tagName === "BUTTON"){
+    $("resumo").outerHTML = '<div class="sum" id="resumo"></div>';
+  }
+  $("bar").classList.remove("idle");
+  $("cta").textContent = state.noForm ? "Enviar cotação" : "Enviar";
+
+  const baseMin = precoBase(n);
+  const baseMax = baseMin * CONFIG.fatorTeto;
+  const piso = (n <= CONFIG.cenasMinimas);
+
+  // cada linha e [rotulo, minimo, maximo, e_desconto]
+  const linhas = [];
+  linhas.push(["Produção, " + n + " cenas" + (piso ? " (projeto mínimo)" : ""), baseMin, baseMax, false]);
+
+  let subMin = baseMin, subMax = baseMax;
+
+  const p = CONFIG.prazo.find(x => x.id === state.prazo);
+  if (p.mult !== 1){
+    const a = baseMin * (p.mult - 1), z = baseMax * (p.mult - 1);
+    linhas.push(["Prazo " + p.nome.toLowerCase() + " (" + p.rotulo + ")", a, z, false]);
+    subMin += a; subMax += z;
+  }
+
+  CONFIG.licenca.forEach(l => {
+    if (l.mult !== 1 && state.licenca.has(l.id)){
+      const a = baseMin * (l.mult - 1), z = baseMax * (l.mult - 1);
+      linhas.push([l.nome + " (" + l.rotulo + ")", a, z, false]);
+      subMin += a; subMax += z;
+    }
+  });
+
+  const prodMin = subMin, prodMax = subMax;   // producao, sem os adicionais fixos
+
+  // adicional de valor fixo nao entra na faixa: ele custa o mesmo nos dois extremos
+  CONFIG.extras.forEach(e => {
+    if (state.extras.has(e.id)){
+      linhas.push([e.nome, e.valor, e.valor, false]);
+      subMin += e.valor; subMax += e.valor;
+    }
+  });
+
+  // o desconto de pacote incide so na producao
+  const pk = CONFIG.pacote.find(x => x.id === state.pacote);
+  let totMin = subMin, totMax = subMax;
+  if (pk.desc_pct > 0){
+    const a = prodMin * pk.desc_pct, z = prodMax * pk.desc_pct;
+    linhas.push([pk.nome + " (" + pk.rotulo + " na produção)", a, z, true]);
+    totMin -= a; totMax -= z;
+  }
+
+  const qtd = pk.qtd || 1;
+  const mesMin = totMin * qtd, mesMax = totMax * qtd;
+
+  const faixa = (a, z) => (Math.round(a) === Math.round(z))
+    ? brl(a)
+    : brl(a) + ' <i>a</i> ' + brl(z);
+  const faixaCurta = (a, z) => (Math.round(a) === Math.round(z))
+    ? brl(a)
+    : brl(a) + '–' + Math.round(z).toLocaleString("pt-BR");
+
+  $("resumo").innerHTML =
+    linhas.map(l => {
+      const a = Math.abs(l[1]), z = Math.abs(l[2]);
+      const val = l[3]
+        ? (Math.round(a) === Math.round(z) ? "-" + brl(a) : "-" + brl(a) + ' <i>a</i> -' + brl(z))
+        : faixa(a, z);
+      return '<div class="row' + (l[3] ? " neg" : "") + '"><span>' + l[0] + '</span><span>' + val + '</span></div>';
+    }).join("") +
+    (qtd > 1
+      ? '<div class="row sub"><span>Valor por vídeo</span><span>' + faixa(totMin, totMax) + '</span></div>' +
+        '<div class="row sub"><span>Quantidade</span><span>' + qtd + ' vídeos no mês</span></div>'
+      : "") +
+    '<div class="row tot"><span>' + (qtd > 1 ? "Total do mês" : "Total estimado") + '</span><span>' +
+      faixa(mesMin, mesMax) + '</span></div>' +
+    '<div class="perscene">' + faixa(prodMin / n, prodMax / n) + ' por cena de produção</div>';
+
+  $("barTotal").innerHTML = faixaCurta(mesMin, mesMax);
+  $("barLabel").textContent = qtd > 1 ? ("Estimativa de " + qtd + " vídeos no mês") : "Estimativa";
+
+  // ---- tudo que ele escolheu vai pro e-mail, campo por campo ----
+  const txtFaixa = (a, z) => (Math.round(a) === Math.round(z)) ? brl(a) : brl(a) + " a " + brl(z);
+
+  const excl = CONFIG.licenca.filter(l => l.mult !== 1 && state.licenca.has(l.id));
+  const adds = CONFIG.extras.filter(e => state.extras.has(e.id));
+
+  $("cCenas").value  = n + " cenas";
+  $("cDur").value    = "cerca de " + (n * CONFIG.segundosPorCena) + " segundos";
+  $("cPrazo").value  = p.nome + " - " + p.desc + (p.mult !== 1 ? " (" + p.rotulo + ")" : " (incluso)");
+  $("cExcl").value   = excl.length
+    ? excl.map(l => l.nome + " - " + l.desc + " (" + l.rotulo + ")").join(" / ")
+    : "Nao, so uso no perfil dele (incluso)";
+  $("cAdd").value    = adds.length
+    ? adds.map(e => e.nome + " (" + brl(e.valor) + ")").join(" / ")
+    : "Nenhum";
+  $("cFreq").value   = pk.nome + (pk.desc_pct > 0 ? " (" + pk.rotulo + " na producao)" : "");
+  $("cPorVid").value = qtd > 1 ? txtFaixa(totMin, totMax) : "-";
+  $("cFaixa").value  = txtFaixa(mesMin, mesMax) + (qtd > 1 ? "  (" + qtd + " videos no mes)" : "");
+  $("cQuando").value = new Date().toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
+
+  // o detalhamento repete linha a linha o que apareceu na tela dele
+  $("cDet").value = linhas
+      .map(l => {
+        const a = Math.abs(l[1]), z = Math.abs(l[2]);
+        const v = l[3]
+          ? (Math.round(a) === Math.round(z) ? "-" + brl(a) : "-" + brl(a) + " a -" + brl(z))
+          : txtFaixa(a, z);
+        return l[0] + ": " + v;
+      })
+      .join("\n")
+    + (qtd > 1 ? "\nValor por video: " + txtFaixa(totMin, totMax) + "\nQuantidade: " + qtd + " videos no mes" : "")
+    + "\nTOTAL: " + txtFaixa(mesMin, mesMax);
+
+  $("fSubject").value = "Cotacao: " + n + " cenas, " + txtFaixa(mesMin, mesMax) + (qtd > 1 ? " (" + qtd + "/mes)" : "");
+}
+
+$("scenes").addEventListener("input", e => {
+  state.touched = true;
+  state.scenes = Math.max(CONFIG.cenasMinimas, +e.target.value);
+  calc();
+});
+$("minus").onclick = () => {
+  if (state.scenes > CONFIG.cenasMinimas){    // nunca volta pra baixo do minimo
+    state.touched = true; state.scenes--; $("scenes").value = state.scenes; calc();
+  }
+};
+$("plus").onclick = () => {
+  if (state.scenes < CONFIG.cenasMinimas){    // primeiro toque: pula direto pro minimo
+    state.scenes = CONFIG.cenasMinimas;
+  } else if (state.scenes < CONFIG.cenasMaximas){
+    state.scenes++;
+  } else return;
+  state.touched = true; $("scenes").value = state.scenes; calc();
+};
+
+// formulario: endpoint e retorno
+(function(){
+  const f = $("form");
+  const base = location.href.split("?")[0].split("#")[0];
+  $("fNext").value = base + "?ok=1";
+
+  f.action = "https://api.web3forms.com/submit";
+  $("fKey").value = CONFIG.web3formsKey;
+  if (!CONFIG.web3formsKey){
+    f.addEventListener("submit", ev => { ev.preventDefault(); $("formErr").hidden = false; });
+  }
+
+  if (new URLSearchParams(location.search).get("ok") === "1"){
+    $("okBox").hidden = false;
+    f.hidden = true;
+  }
+
+  // A barra acompanha a rolagem o tempo todo. Como ela e fixa, o botao "Enviar
+  // cotacao" pode acabar embaixo dela. Em vez de esconder a barra, o botao DELA
+  // passa a enviar o formulario quando o formulario esta na tela: se a pessoa
+  // errar o alvo, acontece a mesma coisa que ela queria.
+  const bar = $("bar");
+  if ("IntersectionObserver" in window){
+    new IntersectionObserver(es => {
+      state.noForm = es[0].isIntersecting;
+      if (state.touched) $("cta").textContent = state.noForm ? "Enviar cotação" : "Enviar";
+    }, { rootMargin: "0px 0px -20% 0px" }).observe($("enviar"));
+  }
+
+  // so sai enquanto o teclado do celular esta aberto, senao ela pula por cima
+  // do campo que a pessoa esta digitando
+  f.addEventListener("focusin",  () => bar.classList.add("away"));
+  f.addEventListener("focusout", () => setTimeout(() => {
+    if (!f.contains(document.activeElement)) bar.classList.remove("away");
+  }, 120));
+
+  // qualquer digitacao no formulario tambem conta como "comecou a cotar"
+  f.addEventListener("input", e => {
+    if (e.target.id === "fCenas"){
+      let v = Math.max(CONFIG.cenasMinimas, Math.min(CONFIG.cenasMaximas, +e.target.value || CONFIG.cenasMinimas));
+      state.scenes = v; $("scenes").value = v;
+    }
+    if (!state.touched){ state.touched = true; }
+    calc();
+  });
+})();
+
+// a barra leva pro formulario
+$("cta").removeAttribute("target");
+$("cta").href = "#enviar";
+$("cta").onclick = ev => {
+  ev.preventDefault();
+  if (!state.touched || state.scenes < CONFIG.cenasMinimas){   // primeiro toque: revela o valor
+    if (state.scenes < CONFIG.cenasMinimas){
+      state.scenes = CONFIG.cenasMinimas;
+      $("scenes").value = state.scenes;
+    }
+    state.touched = true;
+    render();
+    document.getElementById("resumo").scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+  if (state.noForm){                         // formulario ja na tela: envia
+    $("form").requestSubmit();
+    return;
+  }
+  document.getElementById("enviar").scrollIntoView({behavior:"smooth", block:"start"});
+  setTimeout(() => $("fNome").focus({preventScroll:true}), 550);
+};
+
+render();
+</script>
+</body>
+</html>
