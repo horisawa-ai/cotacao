@@ -454,23 +454,23 @@ const CONFIG = {
   // Isso e progressivo: cada cena SEMPRE aumenta o total, e o preco por cena
   // vai caindo sozinho conforme o video cresce.
   //
-  // TABELA A. 3 cenas 400 · 8 cenas 970 · 12 cenas 1.360 · 15 cenas 1.615
+  // Piso da faixa. 3 cenas 350 · 8 cenas 995 · 12 cenas 1.430 · 18 cenas 2.000
   cenasMinimas: 3,
   cenasMaximas: 18,   // 18 cenas = 90 segundos, o teto da cotacao automatica
-  pacoteMinimo: 400,
+  pacoteMinimo: 350,
   marginais: [
-    { ate: 6,   preco: 120 },   // 4a a 6a cena
-    { ate: 9,   preco: 105 },   // 7a a 9a cena
-    { ate: 12,  preco:  95 },   // 10a a 12a cena
-    { ate: 999, preco:  85 }    // 13a em diante
+    { ate: 6,   preco: 135 },   // 4a a 6a cena
+    { ate: 9,   preco: 120 },   // 7a a 9a cena
+    { ate: 12,  preco: 105 },   // 10a a 12a cena
+    { ate: 999, preco:  95 }    // 13a em diante
   ],
   // ---------------------------------------------------------------------
 
   // A cotacao sai como FAIXA, nao como numero unico. O piso e a tabela acima
   // (video direto, ferramenta mais barata). O teto e o mesmo video com o
   // acabamento mais elaborado, que e onde a maioria dos videos cai.
-  // 1.875 faz o minimo de 3 cenas ir de R$ 400 a R$ 750.
-  fatorTeto: 1.875,
+  // 750/350 faz o minimo de 3 cenas ir de R$ 350 a R$ 750.
+  fatorTeto: 2.142857,
 
   segundosPorCena: 5,
 
