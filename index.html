@@ -202,9 +202,19 @@ button.send:active{opacity:.85}
 .tools b{flex:0 0 40%;color:var(--accent);font-weight:600;font-size:13px}
 .tools span{flex:1;color:var(--dim);font-size:13px}
 .ok{background:linear-gradient(180deg,rgba(74,222,128,.1),rgba(74,222,128,.03));border:1px solid rgba(74,222,128,.4);
-  border-radius:var(--r);padding:22px;text-align:center;margin-top:22px}
-.ok b{display:block;font-size:18px;color:var(--ok);margin-bottom:6px}
-.ok span{color:var(--dim);font-size:14px}
+  border-radius:var(--r);padding:30px 20px 24px;text-align:center;margin-top:22px}
+.ok .okmark{width:54px;height:54px;margin:0 auto 16px;border-radius:50%;background:rgba(74,222,128,.16);
+  border:1.5px solid var(--ok);color:var(--ok);font-size:26px;display:flex;align-items:center;justify-content:center}
+.ok>b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--txt);margin-bottom:8px}
+.ok>span{display:block;color:var(--dim);font-size:14.5px;line-height:1.55;max-width:34ch;margin:0 auto}
+.oknext{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px 18px;text-align:left}
+.oknext .hd{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.oknext ol{margin:0;padding-left:18px;color:var(--txt);font-size:14px;line-height:1.5}
+.oknext ol li{margin-bottom:8px}
+.oknext ol li::marker{color:var(--ok);font-weight:700}
+.oknext .hd2{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);color:var(--ok);font-size:13.5px;font-weight:600}
+#okAgain{display:inline-block;margin-top:20px;color:var(--dim);font-size:13.5px;text-decoration:underline}
 
 footer{padding:32px 0 46px;color:var(--dim);font-size:12.5px;text-align:center;line-height:1.7}
 .pulse{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;
@@ -233,7 +243,7 @@ footer{padding:32px 0 46px;color:var(--dim);font-size:12.5px;text-align:center;l
       <div class="step"><div class="n">3</div><div><div class="t">Narração</div><div class="d">A voz é montada antes das cenas. É ela que define quanto tempo cada corte tem, e por isso é ela que define quantas cenas o vídeo precisa.</div></div></div>
       <div class="step"><div class="n">4</div><div><div class="t">Folha de produção</div><div class="d">Cada cena vira uma descrição fechada de imagem, movimento e câmera, encaixada no tempo que a narração deu. É o que garante que as cenas parecem o mesmo vídeo.</div></div></div>
       <div class="step"><div class="n">5</div><div><div class="t">Geração das cenas</div><div class="d">Imagem inicial e animação. É a etapa mais cara e a mais descartada.</div></div></div>
-      <div class="step"><div class="n">6</div><div><div class="t">Edição e mixagem</div><div class="d">Corte, legenda queimada, trilha e mixagem. Formato 9:16, pronto pro Reels, TikTok e Shorts.</div></div></div>
+      <div class="step"><div class="n">6</div><div><div class="t">Edição e mixagem</div><div class="d">Corte, trilha, mixagem e a legenda já gravada dentro da imagem, aquela que aparece mesmo com o som desligado. Formato 9:16, pronto pro Reels, TikTok e Shorts.</div></div></div>
       <div class="step"><div class="n">7</div><div><div class="t">Entrega</div><div class="d">Arquivo final, legenda e hashtags. Duas rodadas de ajuste inclusas.</div></div></div>
     </div>
 
@@ -326,8 +336,19 @@ footer{padding:32px 0 46px;color:var(--dim);font-size:12.5px;text-align:center;l
     </div>
 
     <div id="okBox" class="ok" hidden>
-      <b>Recebido.</b>
-      <span>Sua cotação chegou aqui. Eu leio o tema e te respondo com a sugestão de cenas em até um dia útil.</span>
+      <div class="okmark">&#10003;</div>
+      <b>Cotação recebida</b>
+      <span>Chegou aqui com tudo que você escolheu e com o que você escreveu. Não precisa mandar de novo.</span>
+      <div class="oknext">
+        <div class="hd">O que acontece agora</div>
+        <ol>
+          <li>Eu leio o seu tema e escrevo o roteiro.</li>
+          <li>Te respondo com a sugestão de quantas cenas ele pede e o valor fechado dentro da faixa.</li>
+          <li>A gente acerta isso junto. Nada é produzido antes do seu ok.</li>
+        </ol>
+        <div class="hd2">Resposta em até um dia útil, no e-mail que você deixou.</div>
+      </div>
+      <a href="#" id="okAgain">Fazer outra cotação</a>
     </div>
 
     <form id="form" method="POST" action="">
@@ -378,7 +399,7 @@ footer{padding:32px 0 46px;color:var(--dim);font-size:12.5px;text-align:center;l
       <li><i>&#10003;</i><span>Roteiro completo, escrito e cronometrado</span></li>
       <li><i>&#10003;</i><span>Todas as cenas geradas, curadas e refeitas até passarem</span></li>
       <li><i>&#10003;</i><span>Narração, trilha e mixagem</span></li>
-      <li><i>&#10003;</i><span>Legenda queimada no vídeo</span></li>
+      <li><i>&#10003;</i><span>Legenda já gravada dentro do vídeo, que aparece mesmo com o som desligado</span></li>
       <li><i>&#10003;</i><span>Texto de legenda do post e hashtags</span></li>
       <li><i>&#10003;</i><span>Arquivo em 9:16, 1080p, pronto pra Reels, TikTok e Shorts</span></li>
       <li><i>&#10003;</i><span>Duas rodadas de ajuste depois da primeira entrega</span></li>
@@ -556,7 +577,9 @@ function calc(){
   $("minus").disabled = n <= CONFIG.cenasMinimas;
   $("plus").disabled = n >= CONFIG.cenasMaximas;
   $("maxNote").hidden = n < CONFIG.cenasMaximas;
-  $("fCenas").value = vazio ? "" : n;
+  // nao reescreve o campo enquanto a pessoa esta digitando dentro dele,
+  // senao "1" vira "3" e o "0" seguinte monta "30", que estoura pro teto
+  if (document.activeElement !== $("fCenas")) $("fCenas").value = vazio ? "" : n;
 
   if (!state.touched || vazio){
     $("resumo").outerHTML = '<button type="button" class="reveal" id="resumo">' +
@@ -726,16 +749,22 @@ $("plus").onclick = () => {
     f.addEventListener("submit", ev => { ev.preventDefault(); $("formErr").hidden = false; });
   }
 
+  const bar = $("bar");
   if (new URLSearchParams(location.search).get("ok") === "1"){
     $("okBox").hidden = false;
     f.hidden = true;
+    document.querySelector("#enviar .after").hidden = true;   // o fluxo ja esta dentro da confirmacao
+    document.querySelector("#enviar h2").textContent = "Recebi a sua ideia";
+    document.querySelector("#enviar .lead").hidden = true;
+    bar.classList.add("away");                                 // nao tem mais o que cotar
+    requestAnimationFrame(() => $("enviar").scrollIntoView({ block: "start" }));
+    $("okAgain").onclick = ev => { ev.preventDefault(); location.href = base; };
   }
 
   // A barra acompanha a rolagem o tempo todo. Como ela e fixa, o botao "Enviar
   // cotacao" pode acabar embaixo dela. Em vez de esconder a barra, o botao DELA
   // passa a enviar o formulario quando o formulario esta na tela: se a pessoa
   // errar o alvo, acontece a mesma coisa que ela queria.
-  const bar = $("bar");
   if ("IntersectionObserver" in window){
     new IntersectionObserver(es => {
       state.noForm = es[0].isIntersecting;
@@ -753,10 +782,30 @@ $("plus").onclick = () => {
   // qualquer digitacao no formulario tambem conta como "comecou a cotar"
   f.addEventListener("input", e => {
     if (e.target.id === "fCenas"){
-      let v = Math.max(CONFIG.cenasMinimas, Math.min(CONFIG.cenasMaximas, +e.target.value || CONFIG.cenasMinimas));
+      const cru = e.target.value.trim();
+      if (cru === "") return;                 // deixa apagar pra redigitar
+      const v = parseInt(cru, 10);
+      if (isNaN(v)) return;
+      // so aceita quando o numero ja esta na faixa. "1" no caminho de "10"
+      // nao vira nada ainda; o ajuste final acontece ao sair do campo.
+      if (v < CONFIG.cenasMinimas || v > CONFIG.cenasMaximas) return;
       state.scenes = v; $("scenes").value = v;
     }
     if (!state.touched){ state.touched = true; }
+    calc();
+  });
+
+  // ao sair do campo, arredonda pro que e possivel
+  $("fCenas").addEventListener("blur", () => {
+    const v = parseInt($("fCenas").value, 10);
+    if (isNaN(v)){
+      $("fCenas").value = state.scenes >= CONFIG.cenasMinimas ? state.scenes : "";
+      return;
+    }
+    state.scenes = Math.max(CONFIG.cenasMinimas, Math.min(CONFIG.cenasMaximas, v));
+    $("scenes").value = state.scenes;
+    $("fCenas").value = state.scenes;
+    state.touched = true;
     calc();
   });
 })();
