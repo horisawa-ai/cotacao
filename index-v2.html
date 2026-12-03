@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
 <script>document.documentElement.classList.add("js")</script>
 <style>
-/* Hallmark · shape: Narrative Workflow, one screen at a time · genre: atmospheric · theme: brand · redesign: full · job: quote request (types, the chosen type's price, form, WhatsApp, floating liquid-glass bar, side rail)
+/* Hallmark · shape: Narrative Workflow, one screen at a time · genre: atmospheric · theme: brand · redesign: full · job: quote request (types, the chosen type's price, form, WhatsApp, floating liquid-glass bar, edge scroll ruler)
  * paper: oklch(14.5% 0.009 85) · accent: oklch(84% 0.155 88) · display: Schibsted Grotesk · body: Schibsted Grotesk · hero: Poster, a pinned cinematic scroll kept by request · nav: edge-aligned wordmark and one WhatsApp link inside the hero · footer: statement · signature: the glass pile of video types beside the playing example
  * axes: dark/grotesk-heavy/warm · posture: Restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a quote page argues little; it leads with the real account, the reels and the clients' own profiles instead of claims */
@@ -120,6 +120,8 @@
   --shadow-md-ln:drop-shadow(0 1px 2px oklch(3% 0.003 85 / 0.8));
   --grad-md-stage:radial-gradient(120% 80% at 50% 40%,var(--color-paper-2),var(--color-black));
   --grad-band:radial-gradient(closest-side,var(--tint-accent-2),transparent);
+  --ig-veil-1:oklch(20% 0.04 85 / 0.55); --ig-veil-2:oklch(5% 0.003 260 / 0.88);
+  --bg-dot:oklch(84% 0.155 88 / 0.09); --bg-dot-lit:oklch(90% 0.12 90 / 0.5); --bg-glow:oklch(84% 0.155 88 / 0.075); --bg-glow-2:oklch(72% 0.15 80 / 0.05); --bg-gap:28px;
   --font-display:"Schibsted Grotesk",ui-sans-serif,system-ui,sans-serif; --font-body:"Schibsted Grotesk",ui-sans-serif,system-ui,sans-serif;
   --radius-card:22px; --radius-in:14px; --radius-pill:999px; --rule-hair:1px;
   --tracking-display:-0.03em; --tracking-figure:-0.05em;
@@ -151,11 +153,30 @@ button{cursor:pointer}
 .container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:var(--gutter)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
+/* ============================================================
+   O FUNDO DA PAGINA INTEIRA: porte do "Spotlight Grid" (ham7a311,
+   21st.dev 43938). Uma grade de pontos dourados bem fraca sobre o
+   preto quente; por cima, a mesma grade mais acesa aparece so dentro
+   de um circulo de luz suave que segue o mouse com atraso (e para de
+   calcular quando assenta). No celular e com movimento reduzido a
+   luz fica parada no alto. Um grao fino deixa o preto com textura.
+   Fica fixo atras de todas as telas: a pagina vira uma peca so.
+   ============================================================ */
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+  background:radial-gradient(120% 70% at 50% -12%,var(--bg-glow),transparent 62%),radial-gradient(80% 60% at 100% 110%,var(--bg-glow-2),transparent 70%),var(--color-paper)}
+.bg-dots,.bg-lit{position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,var(--bg-dot) 1px,transparent 1.5px);background-size:var(--bg-gap) var(--bg-gap);background-position:center}
+.bg-dots{-webkit-mask-image:radial-gradient(130% 95% at 50% 40%,black 30%,transparent 92%);mask-image:radial-gradient(130% 95% at 50% 40%,black 30%,transparent 92%)}
+.bg-lit{--x:50%;--y:16%;--o:.55;--r:min(46vmax,460px);background-image:radial-gradient(circle at 1px 1px,var(--bg-dot-lit) 1.1px,transparent 1.6px),radial-gradient(circle var(--r) at var(--x) var(--y),var(--bg-glow),transparent 70%);background-size:var(--bg-gap) var(--bg-gap),100% 100%;
+  opacity:var(--o);-webkit-mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),black,transparent 72%);mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),black,transparent 72%)}
+.bg-grain{position:absolute;inset:-50%;opacity:.05;mix-blend-mode:overlay;
+  background:url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23n)"/></svg>')}
+@media (prefers-reduced-transparency:reduce){.bg-lit,.bg-grain{display:none}}
+
 /* cada tela: uma pagina so, encaixada na rolagem */
 .scr{position:relative;min-height:100vh;min-height:100svh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;
   padding:var(--scr-top) 0 var(--bar-space);overflow:clip}
 .scr>.container{flex:none}
-.nm-grid,.how-grid,.after-grid,.deal-grid,.faq-grid,.vr-hd{grid-template-columns:minmax(0,1fr)}
+.nm-grid,.fn-grid,.deal-grid,.faq-grid,.vr-hd{grid-template-columns:minmax(0,1fr)}
 .pin-spacer{scroll-snap-align:start}
 .ch:not(.ch-live) .ch-txt,.ch:not(.ch-live) .ch-cardwrap,.ch:not(.ch-live) .ch-cta{scroll-snap-align:start}
 
@@ -174,21 +195,24 @@ button{cursor:pointer}
 .tlink:hover{color:var(--color-ink)}
 .tlink:active{opacity:.8}
 
-/* contador que rola como odometro (porte do "Testimonial Reel", sajad) */
-.od{display:inline-flex;align-items:flex-start;white-space:nowrap}
-.od-c{display:inline-block;height:1.04em;overflow:hidden;vertical-align:top;font-variant-numeric:tabular-nums}
-.od-s{display:block;transition:transform 1.1s var(--ease-out)}
-.od-s>span{display:block;height:1.04em;line-height:1.04em;text-align:center}
-.od-x{display:inline-block;height:1.04em;line-height:1.04em}
+/* numeros que sobem rolando (porte do "Rolling Digits", edwinvakayil, 21st.dev 19158): cada digito entra
+   de baixo com mola e o anterior sai por cima; no fim, um estouro de particulas douradas
+   (porte do "Particle Burst", infiniterraetincelle, 21st.dev 47556), uma vez por vista */
+.od{position:relative;display:inline-flex;align-items:flex-start;white-space:nowrap}
+.rd-c{display:inline-grid;overflow:hidden;height:1.06em;line-height:1.06;vertical-align:top;font-variant-numeric:tabular-nums}
+.rd-c>span{grid-area:1/1;display:block}
+.rd-x{display:inline-block;height:1.06em;line-height:1.06;white-space:pre}
+.pb{position:absolute;left:50%;top:50%;z-index:3;width:0;height:0;pointer-events:none}
+.pb>span{position:absolute;display:block;border-radius:50%}
+.pb>span.st{border-radius:1px}
+.pb>span.rg{border:1px solid var(--color-accent);background:none !important;box-shadow:none !important}
 
 /* ============================================================
    HERO CINEMATOGRAFICO (porte do "Cinematic Landing Hero",
    GSAP + ScrollTrigger). Sem JS ou com movimento reduzido:
    tres blocos um embaixo do outro.
    ============================================================ */
-.ch{position:relative;isolation:isolate;background:var(--color-paper)}
-.ch-grain{position:absolute;inset:0;pointer-events:none;z-index:60;opacity:.05;mix-blend-mode:overlay;
-  background:url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23n)"/></svg>')}
+.ch{position:relative;isolation:isolate}
 .ch-nav{position:absolute;inset:0 0 auto 0;z-index:5;display:flex;align-items:center;justify-content:space-between;
   padding:calc(var(--space-sm) + env(safe-area-inset-top)) var(--gutter) 0}
 .mark{font-family:var(--font-display);font-weight:700;font-size:var(--text-lg);letter-spacing:-0.03em;text-decoration:none;color:var(--color-ink)}
@@ -260,14 +284,14 @@ button{cursor:pointer}
 .ig-vf path+path{stroke:var(--ig-ink)}
 .ig-nav .rt{margin-left:auto;display:flex;gap:var(--space-lg)}
 .ig-nav .rt svg{width:27px;height:27px}
-.ig-hd{flex:none;display:flex;align-items:center;gap:var(--space-lg);padding:var(--space-xs) var(--pt-18) 0 var(--space-md)}
+.ig-hd{position:relative;z-index:3;flex:none;display:flex;align-items:center;gap:var(--space-lg);padding:var(--space-xs) var(--pt-18) 0 var(--space-md)}
 .ig-av{flex:none;width:92px;height:92px;border-radius:50%;padding:var(--pt-3);background:var(--ig-ring)}
 .ig-av span{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;border:3px solid var(--ig-bg)}
 .ig-av img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transform:none}
 .ig-st{flex:1;display:flex;justify-content:space-between;text-align:center;margin:0}
 .ig-st div{min-width:0}
 .ig-st dt{font-size:14px;line-height:1.25;order:2}
-.ig-st dd{margin:0;font-size:18px;font-weight:700;line-height:1.25;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ig-st dd{position:relative;margin:0;transform-origin:50% 50%;will-change:transform;font-size:18px;font-weight:700;line-height:1.25;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ig-st div{display:flex;flex-direction:column-reverse}
 .ig-bio{flex:none;padding:var(--space-sm) var(--space-md) 0;font-size:14.5px;line-height:1.36}
 .ig-bio b{display:flex;align-items:center;gap:var(--space-2xs);font-weight:600}
@@ -287,6 +311,7 @@ button{cursor:pointer}
 .ig-grid{flex:1 1 0;min-height:0;overflow:hidden;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:var(--space-3xs);margin-top:var(--space-3xs)}
 .ig-grid span{position:relative;overflow:hidden}
 .ig-grid img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.ig-veil{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(70% 45% at 50% 50%,var(--ig-veil-1),var(--ig-veil-2))}
 .ig-tb{flex:none;height:84px;display:flex;justify-content:space-around;align-items:flex-start;padding:var(--pt-11) var(--space-sm) 0;background:var(--ig-bg);box-shadow:0 -1px 0 var(--ig-line)}
 .ig-tb svg{width:28px;height:28px}
 .ig-tb .me{width:28px;height:28px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px var(--ig-bg),0 0 0 3.5px var(--ig-ink)}
@@ -312,18 +337,17 @@ button{cursor:pointer}
    NUMEROS (porte do "Number Ticker Real-Time Metrics Counter",
    shadcnspace, com o odometro do "Testimonial Reel")
    ============================================================ */
-.nm{background:var(--color-paper)}
 .nm-grid{display:grid;gap:var(--space-xl)}
 .nm-big{display:grid;gap:var(--space-md)}
 .nm-big h2{max-width:none;font-size:inherit;letter-spacing:inherit;line-height:inherit;font-weight:inherit}
-.nm-n{display:block;font-family:var(--font-display);font-size:var(--text-figure);font-weight:700;line-height:1;letter-spacing:var(--tracking-figure);color:var(--color-accent)}
+.nm-n{display:block;width:fit-content;font-family:var(--font-display);font-size:var(--text-figure);font-weight:700;line-height:1;letter-spacing:var(--tracking-figure);color:var(--color-accent)}
 .nm-u{display:block;margin-top:var(--space-xs);font-family:var(--font-display);font-size:var(--text-2xl);font-weight:650;letter-spacing:-0.025em;line-height:1.1;color:var(--color-ink)}
 .nm-big .lead{margin-top:var(--space-xs)}
 .nm-figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:var(--rule-hair) solid var(--color-rule-2);margin:0}
 .nm-fig{padding:var(--space-lg) var(--space-md) 0;border-left:var(--rule-hair) solid var(--color-rule-2);margin:0}
 .nm-fig:first-child{padding-left:0;border-left:0}
 .nm-fig dd{margin:0}
-.nm-fig b{display:block;font-family:var(--font-display);font-size:var(--text-figure-s);font-weight:700;line-height:1;letter-spacing:-0.045em}
+.nm-fig b{display:block;width:fit-content;font-family:var(--font-display);font-size:var(--text-figure-s);font-weight:700;line-height:1;letter-spacing:-0.045em}
 .nm-fig dd>span{display:block;margin-top:var(--space-xs);font-size:var(--text-sm);color:var(--color-muted);line-height:1.35;max-width:20ch}
 @media (min-width:64rem){
   .nm-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:var(--space-3xl);align-items:end}
@@ -336,7 +360,6 @@ button{cursor:pointer}
    OS VIDEOS QUE MAIS TROUXERAM SEGUIDORES
    (porte do "Spin Ring Stats", systra-tools)
    ============================================================ */
-.vr{background:var(--color-deep)}
 .vr.scr{justify-content:flex-start}
 .vr-hd{display:grid;gap:var(--space-xs)}
 .vr-hd h2{max-width:18ch}
@@ -354,7 +377,7 @@ button{cursor:pointer}
 .rc figcaption{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:7%;pointer-events:none}
 .rc-t{display:flex;font-size:min(var(--text-sm),7cqi);align-items:flex-start;justify-content:space-between;gap:var(--space-xs);font-weight:650;line-height:1.2}
 .rc-t svg{flex:none;width:16px;height:16px;margin-top:var(--space-3xs);color:var(--color-ink-2)}
-.rc-n{display:block;white-space:nowrap;font-family:var(--font-display);font-size:min(2.75rem,15.5cqi);font-weight:700;line-height:1;letter-spacing:-0.04em;color:var(--color-accent)}
+.rc-n{display:block;width:fit-content;white-space:nowrap;font-family:var(--font-display);font-size:min(2.75rem,15.5cqi);font-weight:700;line-height:1;letter-spacing:-0.04em;color:var(--color-accent)}
 .rc-u{display:block;margin-top:var(--space-2xs);font-size:min(var(--text-sm),7cqi);font-weight:650}
 .rc-v{display:block;margin-top:var(--space-2xs);font-size:min(var(--text-xs),6.2cqi);color:var(--color-ink-2)}
 .rg-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--space-md);margin-top:var(--space-lg)}
@@ -389,11 +412,10 @@ html:not(.js) .rg-btns{display:none}
 /* ============================================================
    QUEM JA FAZ (porte do "Testimonial Reel", sajad)
    ============================================================ */
-.cl{background:var(--color-paper)}
 .cl-grid{display:grid;gap:var(--space-md);grid-template-columns:minmax(0,1fr)}
 .cl-grid h2{font-size:clamp(1.625rem,2vw + 1.1rem,3rem);max-width:16ch}
 .cl-stat{margin-top:var(--space-xs)}
-.cl-n{font-family:var(--font-display);font-size:clamp(3.5rem,6vw + 1.5rem,7.5rem);font-weight:700;line-height:1;letter-spacing:var(--tracking-figure);color:var(--color-accent)}
+.cl-n{width:fit-content;font-family:var(--font-display);font-size:clamp(3.5rem,6vw + 1.5rem,7.5rem);font-weight:700;line-height:1;letter-spacing:var(--tracking-figure);color:var(--color-accent)}
 .cl-lbl{margin-top:var(--space-xs);font-size:var(--text-sm);color:var(--color-muted)}
 .cl-txts{display:grid}
 .cl-t{grid-area:1/1;min-width:0}
@@ -445,12 +467,12 @@ html:not(.js) .cl-tn{display:block}
    "Card Shuffle Deck", abushaidislam7; vidro do "Apple Liquid
    Glass Switcher", Den Dionigi). Aqui nao aparece preco.
    ============================================================ */
-.tp{position:relative;background:var(--color-paper)}
+.tp{position:relative}
 .tp-grid{position:relative;display:grid;gap:var(--space-md);grid-template-columns:auto minmax(0,1fr);align-items:start}
 .tp-info{display:contents}
 .tp-head{grid-column:1 / -1;order:0;display:grid;gap:var(--space-xs);justify-items:start}
 .tp-names{display:grid;font-size:clamp(1.875rem,2.4vw + 1.1rem,3.5rem);max-width:none}
-.tp-names small{display:block;margin-top:var(--space-2xs);font-family:var(--font-body);font-size:var(--text-sm);font-weight:500;letter-spacing:0;line-height:1.3;color:var(--color-ink-2)}
+.tp-names small{display:block;margin-top:var(--space-2xs);font-family:var(--font-body);font-size:var(--text-sm);font-weight:400;letter-spacing:0;line-height:1.3;color:var(--color-ink-2)}
 .tp-names>span{grid-area:1/1;transition:transform var(--dur-long) var(--ease-out),opacity var(--dur-short) var(--ease-out)}
 .js .tp-names>span:not(.on){opacity:0;transform:translateY(55%)}
 .js .tp-names>span.out{opacity:0;transform:translateY(-55%)}
@@ -472,10 +494,20 @@ html:not(.js) .cl-tn{display:block}
 .tp-thumb:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}
 .tp-exl{font-size:var(--text-sm);color:var(--color-muted);line-height:1.35}
 .tp-exl b{color:var(--color-ink);font-weight:600}
-.tp-more{display:none}
-.tp-more2{justify-self:center}
+/* o botao pro valor: um botao de verdade, em vidro dourado */
+.tp-go{grid-column:1 / -1;order:3;position:relative;display:flex;align-items:center;justify-content:space-between;gap:var(--space-sm);min-height:52px;padding:var(--space-2xs) var(--space-2xs) var(--space-2xs) var(--space-lg);border-radius:var(--radius-pill);
+  text-decoration:none;font-weight:650;font-size:var(--text-md);letter-spacing:-0.01em;color:var(--color-accent-hi);background:linear-gradient(180deg,var(--tint-accent-2),var(--tint-accent));box-shadow:inset 0 0 0 1px var(--tint-accent-3),inset 0 1px 0 var(--glass-hi-2),0 12px 26px -14px var(--color-black);
+  transition:transform var(--dur-short) var(--ease-out),box-shadow var(--dur-short) var(--ease-out)}
+.tp-go i{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--color-accent);color:var(--color-accent-ink)}
+.tp-go i svg{width:18px;height:18px}
+.tp-go:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1px var(--color-accent),inset 0 1px 0 var(--glass-hi-2),0 16px 30px -14px var(--color-black)}
+.tp-go:hover i svg{animation:tpGo .9s var(--ease-out)}
+.tp-go:active{transform:scale(.98)}
+.tp-go:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}
+@keyframes tpGo{0%{transform:none}40%{transform:translateY(4px)}100%{transform:none}}
 
-.tp-stage{position:relative;grid-column:1;order:1;height:min(52svh,calc(100svh - 384px),520px);min-height:240px;aspect-ratio:9/16.6;cursor:pointer;border-radius:var(--radius-card)}
+.tp{--tpS:clamp(220px,calc(100svh - 545px),520px)}
+.tp-stage{position:relative;grid-column:1;order:1;height:var(--tpS);aspect-ratio:9/16.6;cursor:pointer;border-radius:var(--radius-card)}
 .tp-words{position:absolute;top:0;bottom:6%;left:-10%;right:-90%;display:grid;place-items:center;pointer-events:none;z-index:0;overflow:hidden}
 .tp-word{grid-area:1/1;font-family:var(--font-display);font-weight:700;font-size:clamp(5rem,27vw,13rem);line-height:1;letter-spacing:-0.05em;white-space:nowrap;
   color:var(--tint-word);transition:transform var(--dur-long) var(--ease-out),opacity var(--dur-short) var(--ease-out)}
@@ -512,7 +544,7 @@ html:not(.js) .tp-names>span:not(.on),html:not(.js) .tp-word:not(.on){display:no
 .pc b{display:block;font-size:var(--text-xs);font-weight:650;line-height:1.2;padding-inline:var(--space-2xs)}
 .pc small{display:block;font-size:12px;color:var(--color-ink-2);line-height:1.25;padding:0 var(--space-2xs) var(--space-2xs)}
 .tp-pilel{font-size:var(--text-xs);color:var(--color-muted);text-align:center;max-width:16ch;line-height:1.35}
-@media (max-width:63.99rem){.tp-side{justify-items:start}.tp-pile{--pw:min(76%,132px);margin-left:var(--space-2xs)}.tp-pilel{text-align:left}.tp-more2{justify-self:start}}
+@media (max-width:63.99rem){.tp.scr{justify-content:flex-start}.tp-side{justify-items:start;gap:var(--space-sm)}.tp-pile{--pw:min(76%,132px,calc((var(--tpS) - 56px) * 0.4615));margin-left:var(--space-2xs)}.tp-pilel{text-align:left}}
 .tp-pile:focus-visible{outline:2px solid var(--color-focus);outline-offset:8px}
 @media (min-width:64rem){
   .tp-grid{grid-template-columns:minmax(0,5fr) auto minmax(0,3fr);column-gap:var(--space-2xl);align-items:center}
@@ -520,19 +552,17 @@ html:not(.js) .tp-names>span:not(.on),html:not(.js) .tp-word:not(.on){display:no
   .tp-head{grid-column:auto}
   .tp-desc{display:block}
   .tp-ex{grid-column:auto}
-  .tp-thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,72px));overflow:visible;margin:0;padding:var(--space-2xs)}
-  .tp-thumbs.more{-webkit-mask-image:none;mask-image:none}
-  .tp-thumb{width:auto}
-  .tp-more{display:inline-flex}
-  .tp-more2{display:none}
-  .tp-stage{grid-column:2;grid-row:1;height:min(70svh,600px)}
+  .tp-thumb{width:54px}
+  .tp-go{justify-self:start;min-width:320px}
+  .tp{--tpS:clamp(360px,calc(100svh - var(--scr-top) - var(--bar-space) - 48px),600px)}
+  .tp-stage{grid-column:2;grid-row:1}
   .tp-words{left:-120%;right:-120%;overflow:visible}
   .tp-word{font-size:clamp(9rem,15vw,15rem)}
   .tp-side{grid-column:3;grid-row:1;justify-items:start}
   .tp-pile{--pw:170px}
   .tp-pilel{text-align:left}
 }
-@media (min-width:40rem) and (max-width:63.99rem){.tp-stage{height:min(58svh,calc(100svh - 384px),560px)}.tp-pile{--pw:170px}}
+@media (min-width:40rem) and (max-width:63.99rem){.tp-pile{--pw:min(170px,calc((var(--tpS) - 56px) * 0.4615))}}
 
 /* ============================================================
    O VALOR DO TIPO ESCOLHIDO (porte do "Animated Pricing Card",
@@ -540,24 +570,36 @@ html:not(.js) .tp-names>span:not(.on),html:not(.js) .tp-word:not(.on){display:no
    escolheu na tela anterior. Quando o tipo muda o painel troca
    inteiro e os caracteres do preco sobem um por um.
    ============================================================ */
-.pp{background:var(--color-deep)}
-.pp-grid{display:grid;gap:var(--space-lg);grid-template-columns:minmax(0,1fr);align-items:center}
-.pp-head{display:grid;gap:var(--space-xs);justify-items:start}
+.pp-grid{display:grid;gap:var(--space-sm);grid-template-columns:minmax(0,1fr);align-items:center}
+.pp-head{display:grid;gap:var(--space-sm);justify-items:start;min-width:0}
 .pp-head h2{max-width:14ch}
 .pp-kind{color:var(--color-ink-2);font-size:var(--text-md);line-height:1.45;max-width:40ch}
-.pp-pay{font-size:var(--text-sm);color:var(--color-ink-2);max-width:40ch}
-@media (max-width:63.99rem){.pp-kind{display:none}}
-.pp-card{container-type:inline-size;position:relative;overflow:hidden;border-radius:26px;background:var(--grad-card);box-shadow:0 0 0 var(--space-2xs) var(--color-paper-2),var(--shadow-deep)}
-.pp-body{display:grid;gap:var(--space-md);padding:var(--space-lg)}
+.pp-swh{font-size:var(--text-sm);color:var(--color-muted);max-width:40ch}
+@media (max-width:63.99rem){.pp-kind,.pp-swh,.pp-back{display:none}.pp-head h2{font-size:clamp(1.5rem,6.4vw,2rem);max-width:none}.pp.scr{justify-content:flex-start}}
+/* a troca de tipo aqui mesmo: controle segmentado com a pilula que desliza (vidro do "Apple Liquid Glass Switcher", Den Dionigi) */
+.pp-sw{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-3xs);width:100%;max-width:480px;padding:var(--space-2xs);border-radius:18px;background:var(--color-black);box-shadow:inset 0 0 0 1px var(--color-rule)}
+.pp-sw-th{position:absolute;z-index:-1;left:0;top:var(--space-2xs);bottom:var(--space-2xs);width:0;border-radius:14px;background:var(--color-paper-3);box-shadow:inset 0 0 0 1px var(--tint-accent-3),var(--shadow-lg-lens);transition:transform 420ms var(--ease-out)}
+.pp-tab{display:grid;align-content:center;justify-items:center;min-height:48px;padding:var(--space-2xs) var(--space-3xs);border:0;border-radius:14px;background:transparent;color:var(--color-ink-2);font-size:var(--text-xs);font-weight:600;line-height:1.2;text-align:center;transition:color var(--dur-short) var(--ease-out)}
+.pp-tab span{display:block;white-space:nowrap}
+.pp-tab:hover{color:var(--color-ink)}
+.pp-tab:active{transform:scale(.97)}
+.pp-tab[aria-selected="true"]{color:var(--color-accent-hi)}
+.pp-tab:focus-visible{outline:2px solid var(--color-focus);outline-offset:-2px}
+.pp-card{container-type:inline-size;position:relative;overflow:hidden;border-radius:26px;background:var(--grad-card);box-shadow:0 0 0 var(--space-2xs) var(--color-paper-2),var(--shadow-deep);touch-action:pan-y}
+.pp-body{display:grid;gap:var(--space-sm);padding:var(--space-md)}
 .js .pp-body.swap{animation:ppSwap var(--dur-long) var(--ease-out)}
+.js .pp-body.swap-l{animation:ppSwapL var(--dur-long) var(--ease-out)}
+.js .pp-body.swap-r{animation:ppSwapR var(--dur-long) var(--ease-out)}
 @keyframes ppSwap{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-.pp-top{display:flex;align-items:center;gap:var(--space-sm);min-width:0}
+@keyframes ppSwapL{from{opacity:0;transform:translateX(28px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes ppSwapR{from{opacity:0;transform:translateX(-28px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.pp-top{display:none;align-items:center;gap:var(--space-sm);min-width:0}
 .pp-th{flex:none;width:44px;height:58px;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--glass-hi-2)}
 .pp-th img{width:100%;height:100%;object-fit:cover}
 .pp-top h3{font-size:var(--text-lg);line-height:1.2}
 .pp-top h3 small{display:block;margin-top:var(--space-3xs);font-family:var(--font-body);font-size:var(--text-sm);font-weight:400;letter-spacing:0;color:var(--color-ink-2)}
 .pp-packs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2xs);padding:var(--space-2xs);border-radius:18px;background:var(--color-black)}
-.pp-pack{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;min-height:52px;padding:var(--space-xs) var(--space-sm);border:0;border-radius:14px;background:transparent;text-align:left;color:var(--color-ink-2);
+.pp-pack{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;min-height:48px;padding:var(--space-xs) var(--space-sm);border:0;border-radius:14px;background:transparent;text-align:left;color:var(--color-ink-2);
   transition:background-color var(--dur-short) var(--ease-out),color var(--dur-short) var(--ease-out)}
 .pp-pack b{display:block;font-size:var(--text-md);font-weight:600;line-height:1.2;color:inherit;white-space:nowrap}
 .pp-pack small{display:block;font-size:var(--text-xs);line-height:1.25}
@@ -570,72 +612,75 @@ html:not(.js) .tp-names>span:not(.on),html:not(.js) .tp-word:not(.on){display:no
 .pp-pack[aria-checked="true"] i{background:var(--color-accent);color:var(--color-accent-ink);box-shadow:none}
 .pp-pack[aria-checked="true"] i svg{opacity:1}
 .pp-pack:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
-.pp-price{font-family:var(--font-display);font-weight:700;font-size:min(3.75rem,11.4cqi);line-height:1.02;letter-spacing:-0.04em;white-space:nowrap}
-.pp-price.soft{white-space:normal;font-size:min(2.5rem,9cqi);line-height:1.06;letter-spacing:-0.035em}
+.pp-pr{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:var(--space-sm);row-gap:var(--space-3xs)}
+.pp-price{font-family:var(--font-display);font-weight:700;font-size:min(2.75rem,10.4cqi);line-height:1.02;letter-spacing:-0.04em;white-space:nowrap}
+.pp-price.soft{white-space:normal;font-size:min(2.25rem,8.4cqi);line-height:1.06;letter-spacing:-0.035em}
 .pp-price .c{display:inline-block;transform-origin:50% 100%;white-space:pre}
 .js .pp-price .c.pop{animation:ppPop 560ms var(--ease-out) both;animation-delay:calc(var(--i) * 32ms)}
 @keyframes ppPop{0%{opacity:0;transform:translateY(0.45em) scale(.6)}62%{opacity:1;transform:translateY(-0.04em) scale(1.03)}100%{opacity:1;transform:none}}
-.pp-per{margin-top:calc(var(--space-xs) * -1);font-size:var(--text-sm);color:var(--color-ink-2)}
-.pp-note{display:flex;gap:var(--space-xs);font-size:var(--text-sm);color:var(--color-ink-2);line-height:1.45}
+.pp-per{font-size:var(--text-sm);color:var(--color-ink-2)}
+.pp-note{display:flex;gap:var(--space-xs);font-size:var(--text-sm);color:var(--color-ink-2);line-height:1.4}
 .pp-note svg{flex:none;width:18px;height:18px;margin-top:var(--space-3xs);color:var(--color-accent)}
 .pp-body .gcta{width:100%}
-.pp-feat{list-style:none;margin:0;padding:var(--space-md) 0 0;display:grid;gap:var(--space-xs);border-top:var(--rule-hair) solid var(--color-rule)}
-.pp-feat li{display:flex;gap:var(--space-sm);align-items:flex-start;font-size:var(--text-sm);line-height:1.4;color:var(--color-ink-2)}
-.pp-feat i{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;display:grid;place-items:center;background:var(--color-accent);color:var(--color-accent-ink)}
+.pp-feat{list-style:none;margin:0;padding:var(--space-sm) 0 0;display:grid;gap:var(--space-2xs);border-top:var(--rule-hair) solid var(--color-rule)}
+.pp-feat li{display:flex;gap:var(--space-xs);align-items:flex-start;font-size:var(--text-sm);line-height:1.35;color:var(--color-ink)}
+.pp-feat i{flex:none;width:18px;height:18px;margin-top:0;border-radius:50%;display:grid;place-items:center;background:var(--color-accent);color:var(--color-accent-ink)}
 .pp-feat i svg{width:11px;height:11px}
+.pp-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--space-2xs)}
+.pp-chips li{display:inline-flex;align-items:center;gap:var(--space-2xs);padding:var(--space-3xs) var(--space-xs) var(--space-3xs) var(--space-2xs);border-radius:var(--radius-pill);font-size:var(--text-xs);font-weight:400;line-height:1.35;color:var(--color-ink-2);background:var(--glass-fill);box-shadow:inset 0 0 0 1px var(--glass-hi-2)}
+.pp-chips li::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:var(--tint-accent-2) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 12.5l3.8 3.8L18 8" fill="none" stroke="%23F5C542" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>') center/10px no-repeat}
+.pp-deal{font-size:var(--text-xs);line-height:1.4;color:var(--color-muted)}
+.pp-month{display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--space-sm);row-gap:var(--space-3xs);padding:var(--space-xs) var(--space-sm);border-radius:var(--radius-in);font-size:var(--text-sm);line-height:1.4;color:var(--color-ink);background:var(--tint-accent)}
+.pp-month a{display:inline-flex;align-items:center;gap:var(--space-2xs);min-height:32px;font-weight:600;color:var(--color-accent-hi);text-decoration:underline;text-decoration-color:var(--tint-accent-3)}
+.pp-month a svg{width:16px;height:16px;color:var(--color-wa)}
 .pp-back{justify-self:start}
 @media (min-width:64rem){
   .pp-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:var(--space-3xl)}
   .pp-head{gap:var(--space-md)}
   .pp-kind{font-size:var(--text-lead)}
-  .pp-kind{display:block}
-  .pp-pay{color:var(--color-muted)}
-  .pp-body{padding:var(--space-xl);gap:var(--space-lg)}
+  .pp-tab{font-size:var(--text-sm);min-height:56px}
+  .pp-body{padding:var(--space-lg) var(--space-xl);gap:var(--space-md)}
+  .pp-top{display:flex}
   .pp-top h3{font-size:var(--text-xl)}
   .pp-th{width:52px;height:70px}
   .pp-feat li{font-size:var(--text-md)}
+  .pp-deal{font-size:var(--text-sm)}
 }
-@media (max-height:820px) and (max-width:63.99rem){.pp-body{gap:var(--space-sm);padding:var(--space-md)}.pp-feat{padding-top:var(--space-sm)}.pp-feat li:nth-child(3){display:none}}
+@media (max-width:63.99rem) and (max-height:820px){.pp-grid{gap:var(--space-xs)}.pp-tab{min-height:44px}.pp-body{gap:var(--space-xs);padding:var(--space-sm) var(--space-md) var(--space-md)}.pp-feat{padding-top:var(--space-xs)}.pp-month{display:block;padding:var(--space-xs) var(--space-sm)}.pp-month a{min-height:0;margin-left:var(--space-2xs)}.pp-month a svg{display:inline;vertical-align:-3px;margin-right:var(--space-3xs)}}
+@media (min-width:64rem) and (max-height:860px){.pp-top{display:none}.pp-body{gap:var(--space-sm);padding:var(--space-lg)}}
 
 /* ============================================================
-   COMO O VIDEO NASCE (porte do "Vertical How It Works Timeline", ln-dev7)
+   COMO FUNCIONA (porte do "Vertical How It Works Timeline", ln-dev7):
+   os seis passos numa tela so, ligados por um tracejado
    ============================================================ */
-.how{background:var(--color-paper-2)}
-.how-grid{display:grid;gap:var(--space-xl)}
-.how-head .lead{margin-top:var(--space-md)}
-.how-by{margin-top:var(--space-md);font-size:var(--text-sm);color:var(--color-muted);max-width:36ch}
-.how-by b{display:block;color:var(--color-ink);font-weight:600;font-size:var(--text-md)}
-.tl{list-style:none;margin:0;padding:0 0 0 56px;position:relative;display:grid;gap:var(--space-md)}
-.tl::before{content:"";position:absolute;left:19px;top:var(--space-xs);bottom:var(--space-xs);border-left:1.5px dashed var(--color-rule-2)}
-.tl li{position:relative}
-.tl li::before{content:attr(data-n);position:absolute;left:-56px;top:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
-  font-family:var(--font-display);font-size:var(--text-md);font-weight:650;color:var(--color-accent);background:var(--color-paper-3);box-shadow:inset 0 0 0 1px var(--color-rule-2)}
-.tl h3{padding-top:var(--space-xs)}
-.tl p{margin-top:var(--space-2xs);color:var(--color-ink-2);max-width:44ch;font-size:var(--text-sm);line-height:1.45}
-@media (min-width:64rem){.how-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--space-3xl);align-items:center}.tl{gap:var(--space-xl);padding-left:72px}.tl::before{left:23px}.tl li::before{left:-72px;width:48px;height:48px;font-size:var(--text-lg)}.tl h3{font-size:var(--text-xl);padding-top:var(--space-sm)}.tl p{font-size:var(--text-lead)}.how-by{font-size:var(--text-md)}}
-.stmt p.big{font-family:var(--font-display);font-weight:700;font-size:var(--text-display-s);line-height:1.04;letter-spacing:-0.035em;max-width:18ch}
-.stmt p.big b{display:block;color:var(--color-accent);font-weight:700}
-.stmt .lead{margin-top:var(--space-lg)}
-@media (min-width:64rem){.how-b .how-grid{grid-template-columns:minmax(0,6fr) minmax(0,6fr)}}
+.fn-grid{display:grid;gap:var(--space-lg);grid-template-columns:minmax(0,1fr)}
+.fn-head .lead{margin-top:var(--space-md)}
+.fn-steps{list-style:none;margin:0;padding:0;display:grid}
+.fn-steps li{position:relative;display:flex;gap:var(--space-md);padding-block:var(--space-xs)}
+.fn-steps li::before{content:attr(data-n);position:relative;z-index:1;flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-display);font-size:var(--text-sm);font-weight:650;color:var(--color-accent);background:var(--color-paper-3);box-shadow:inset 0 0 0 1px var(--color-rule-2)}
+.fn-steps li:not(:last-child)::after{content:"";position:absolute;left:16px;top:calc(var(--space-xs) + 34px);bottom:calc(2px - var(--space-xs));border-left:1px dashed var(--color-rule-2)}
+.fn-steps b{display:block;font-weight:600;line-height:1.3;padding-top:var(--space-2xs)}
+.fn-steps span{display:block;color:var(--color-ink-2);font-size:var(--text-sm);margin-top:var(--space-3xs);line-height:1.4;max-width:46ch}
+.fn-note{display:flex;gap:var(--space-xs);max-width:48ch;padding:var(--space-sm) var(--space-md);border-radius:var(--radius-in);font-size:var(--text-sm);line-height:1.45;color:var(--color-ink-2);background:var(--glass-fill);box-shadow:inset 0 0 0 1px var(--glass-hi-2)}
+.fn-note svg{flex:none;width:18px;height:18px;margin-top:var(--space-3xs);color:var(--color-accent)}
+@media (max-width:63.99rem) and (max-height:900px){.fn-head .lead{display:none}.fn-grid{gap:var(--space-md)}}
+@media (max-width:63.99rem) and (max-height:820px){.fn-steps li{padding-block:var(--space-2xs)}.fn-steps li:not(:last-child)::after{top:calc(var(--space-2xs) + 34px);bottom:calc(2px - var(--space-2xs))}.fn-note{padding:var(--space-xs) var(--space-sm)}}
+@media (min-width:64rem){
+  .fn-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--space-3xl);row-gap:var(--space-xl);align-items:center}
+  .fn-head{grid-column:1;grid-row:1;align-self:end}
+  .fn-note{grid-column:1;grid-row:2;align-self:start}
+  .fn-steps{grid-column:2;grid-row:1 / 3}
+  .fn-steps li{padding-block:var(--space-sm)}
+  .fn-steps li::before{width:40px;height:40px;font-size:var(--text-md)}
+  .fn-steps li:not(:last-child)::after{left:20px;top:calc(var(--space-sm) + 42px);bottom:calc(2px - var(--space-sm))}
+  .fn-steps b{font-size:var(--text-lg);padding-top:var(--space-xs)}
+  .fn-steps span{font-size:var(--text-md)}
+  .fn-note{font-size:var(--text-md)}
+}
 
 /* ============================================================
-   DEPOIS QUE VOCE PEDE + FORMULARIO
+   FORMULARIO
    ============================================================ */
-.send-s{background:var(--color-paper-2)}
-.after-grid{display:grid;gap:var(--space-xl)}
-@media (min-width:64rem){.after-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--space-3xl);align-items:center}}
-.after ol{list-style:none;margin:0;padding:0;display:grid;border-top:var(--rule-hair) solid var(--color-rule-2)}
-.after li{display:flex;gap:var(--space-md);padding-block:var(--space-md);border-bottom:var(--rule-hair) solid var(--color-rule-2)}
-.after li::before{content:attr(data-n);flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-display);font-size:var(--text-sm);font-weight:650;color:var(--color-accent);background:var(--color-paper-3)}
-.after li b{display:block;font-weight:600}
-.after li span{display:block;color:var(--color-ink-2);font-size:var(--text-sm);margin-top:var(--space-3xs);line-height:1.4}
-@media (min-width:64rem){.after li{padding-block:var(--space-lg)}.after li b{font-size:var(--text-lg)}.after li span{font-size:var(--text-md)}.seal{font-size:var(--text-md)}.seal b{font-size:var(--text-lg)}}
-.seal{margin-top:var(--space-lg);font-size:var(--text-sm);color:var(--color-ink-2);max-width:46ch}
-.seal b{display:block;color:var(--color-accent);font-size:var(--text-md);margin-bottom:var(--space-2xs)}
-@media (max-width:63.99rem){.after-grid{gap:var(--space-lg)}.after li{padding-block:var(--space-sm)}.after li span{line-height:1.35}}
-@media (max-width:63.99rem) and (max-height:800px){.seal span{display:none}.seal{margin-top:var(--space-sm)}}
-
-.fm{background:var(--color-paper)}
 .fm-grid{display:grid;gap:var(--space-md);grid-template-columns:minmax(0,1fr)}
 .fm-grid>*{min-width:0}
 .fm-grid .lead{font-size:var(--text-md)}
@@ -677,7 +722,6 @@ textarea{min-height:84px;height:min(132px,13svh);resize:vertical;line-height:1.5
 /* ============================================================
    O COMBINADO
    ============================================================ */
-.deal{background:var(--color-paper)}
 .deal-grid{display:grid;gap:var(--space-lg)}
 @media (min-width:64rem){.deal-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--space-3xl);align-items:center}}
 .deal-grid .lead{margin-top:var(--space-md)}
@@ -691,7 +735,6 @@ ul.chk.no li{color:var(--color-ink-2)}
 /* ============================================================
    DUVIDAS (porte do "Accordion" contained, boardui)
    ============================================================ */
-.faq{background:var(--color-deep)}
 .faq-grid{display:grid;gap:var(--space-lg)}
 @media (min-width:64rem){.faq-grid{grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:var(--gap-columns);align-items:start}}
 .acc{display:grid;gap:var(--space-2xs);padding:var(--space-2xs);border-radius:26px;background:var(--color-paper-2)}
@@ -714,7 +757,7 @@ details[open]>summary .plus{transform:rotate(45deg)}
 /* ============================================================
    RODAPE
    ============================================================ */
-.foot{scroll-snap-align:start;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--scr-top) 0 calc(var(--bar-space) + var(--space-xl));background:var(--color-paper);border-top:var(--rule-hair) solid var(--color-rule)}
+.foot{scroll-snap-align:start;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--scr-top) 0 calc(var(--bar-space) + var(--space-xl));border-top:var(--rule-hair) solid var(--color-rule)}
 .foot .mark{display:block;font-size:clamp(3rem,9vw,7.5rem);line-height:1;letter-spacing:-0.05em}
 .foot-row{display:grid;gap:var(--space-lg);margin-top:var(--space-xl)}
 @media (min-width:48rem){.foot-row{grid-template-columns:minmax(0,1fr) auto;align-items:end}}
@@ -816,37 +859,40 @@ details[open]>summary .plus{transform:rotate(45deg)}
 @media (prefers-reduced-transparency:reduce){.lg-bar{background:var(--color-paper-2);-webkit-backdrop-filter:none;backdrop-filter:none}}
 
 /* ============================================================
-   ONDE VOCE ESTA: trilho fino do lado direito que acompanha a
-   rolagem (um ponto por tela, a linha dourada enche). No
-   computador cada ponto leva pra tela e mostra o nome; no
-   celular o trilho so mostra e quem leva e o botao Telas da barra.
+   ONDE VOCE ESTA: porte do "Scroll Bars" (radiumcoders, 21st.dev
+   19205), a regua vertical, sem moldura. Tracinhos finos na borda
+   direita, um maior por tela; a marca dourada corre pela regua com
+   mola conforme a rolagem e leva ao lado o nome da tela atual, em
+   letra pequena. No computador cada tracinho maior leva pra tela.
+   No celular fica so uma linha dourada fina na borda que enche, e
+   quem leva pras telas e o botao Telas da barra.
    ============================================================ */
-.rail{position:fixed;right:max(10px,env(safe-area-inset-right));top:50%;z-index:var(--z-sticky);transform:translateY(-50%);transition:opacity var(--dur-long) var(--ease-out),transform var(--dur-long) var(--ease-out)}
-.js .rail.inhero{opacity:0;pointer-events:none}
-.rail ol{position:relative;list-style:none;margin:0;padding:0;display:grid}
-.rail ol::before,.rail-fill{content:"";position:absolute;right:12px;top:14px;bottom:14px;width:2px;border-radius:2px}
-.rail ol::before{background:var(--color-rule)}
-.rail-fill{background:var(--color-accent);transform-origin:50% 0;transform:scaleY(var(--p,0));transition:transform var(--dur-long) var(--ease-out)}
-.rail a{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:var(--space-sm);height:28px;padding-right:var(--space-xs);color:var(--color-ink-2);text-decoration:none}
-.rail a i{position:relative;flex:none;width:10px;height:10px;border-radius:50%;background:var(--color-paper);box-shadow:inset 0 0 0 2px var(--color-rule-2);transition:transform var(--dur-short) var(--ease-out),background-color var(--dur-short) var(--ease-out)}
-.rail a.done i{background:var(--color-accent-lo);box-shadow:none}
-.rail a.on i{background:var(--color-accent);box-shadow:0 0 0 3px var(--tint-accent-2);transform:scale(1.3)}
-.js .rail a span{padding:var(--space-2xs) var(--space-sm);border-radius:var(--radius-pill);font-size:var(--text-xs);font-weight:600;white-space:nowrap;background:var(--color-scrim);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px var(--glass-hi-2);opacity:0;transform:translateX(6px);pointer-events:none;
-  transition:opacity var(--dur-short) var(--ease-out),transform var(--dur-short) var(--ease-out)}
-.rail a.on span{color:var(--color-ink)}
-.rail a:hover span,.rail a:focus-visible span,.rail.flash a.on span{opacity:1;transform:none}
-.rail a:hover i{transform:scale(1.3)}
-.rail a:focus-visible{outline:none}
-.rail a:focus-visible i{outline:2px solid var(--color-focus);outline-offset:3px}
+.sx{position:fixed;right:max(18px,env(safe-area-inset-right));top:50%;z-index:var(--z-sticky);height:min(56vh,420px);width:30px;transform:translateY(-50%);transition:opacity var(--dur-long) var(--ease-out)}
+.js .sx.inhero{opacity:0;pointer-events:none}
+.sx-ru{position:absolute;right:0;top:0;bottom:0;width:8px;-webkit-mask-image:linear-gradient(180deg,transparent,black 8%,black 92%,transparent);mask-image:linear-gradient(180deg,transparent,black 8%,black 92%,transparent);opacity:.7}
+.sx-ru svg{width:100%;height:100%;overflow:visible}
+.sx-ru path{fill:none;stroke:var(--color-rule-2);stroke-width:1;vector-effect:non-scaling-stroke}
+.sx ol{position:absolute;inset:0;list-style:none;margin:0;padding:0}
+.sx li{position:absolute;right:0;height:0}
+.sx a{position:absolute;right:-6px;top:-11px;display:flex;align-items:center;justify-content:flex-end;width:34px;height:22px;text-decoration:none;color:var(--color-ink-2)}
+.sx a i{display:block;width:22px;height:1px;background:var(--color-muted);transform:scaleX(.72);transform-origin:100% 50%;transition:transform var(--dur-short) var(--ease-out),background-color var(--dur-short) var(--ease-out)}
+.sx a.done i{background:var(--color-accent-lo)}
+.sx a:hover i,.sx a:focus-visible i{transform:none;background:var(--color-ink)}
+.js .sx a span{position:absolute;right:40px;white-space:nowrap;font-size:var(--text-xs);font-weight:600;padding:var(--space-3xs) var(--space-xs);border-radius:var(--radius-pill);background:var(--color-scrim);opacity:0;transform:translateX(4px);pointer-events:none;transition:opacity var(--dur-short) var(--ease-out),transform var(--dur-short) var(--ease-out)}
+.js .sx a:hover span,.js .sx a:focus-visible span{opacity:1;transform:none}
+.sx a.on span{display:none}
+.sx a:focus-visible{outline:none}
+.sx a:focus-visible i{outline:2px solid var(--color-focus);outline-offset:4px}
+.sx-m{position:absolute;right:0;top:0;width:26px;height:2px;margin-top:-1px;border-radius:2px;background:var(--color-accent);pointer-events:none;will-change:transform}
+.sx-now{position:absolute;right:38px;top:0;margin-top:-0.7em;display:flex;align-items:baseline;gap:var(--space-xs);white-space:nowrap;font-size:var(--text-xs);line-height:1.4;pointer-events:none;will-change:transform}
+.sx-now b{font-weight:600;color:var(--color-ink)}
+.sx-now small{font-size:inherit;color:var(--color-muted);font-variant-numeric:tabular-nums}
+.sx-bar{display:none}
 @media (max-width:47.99rem){
-  .rail{right:2px;pointer-events:none}
-  .rail ol::before,.rail-fill{right:4px;width:1.5px;top:8px;bottom:8px}
-  .rail a{height:15px;padding-right:var(--space-3xs)}
-  .rail a span{display:none}
-  .rail a i{width:5px;height:5px;box-shadow:none;background:var(--color-rule-2)}
-  .rail a.done i{background:var(--color-accent-lo)}
-  .rail a.on i{background:var(--color-accent);box-shadow:none;transform:scale(1.6)}
+  .sx{top:0;bottom:0;height:auto;right:0;width:2px;transform:none;pointer-events:none}
+  .sx-ru,.sx ol,.sx-m,.sx-now{display:none}
+  .sx-bar{display:block;position:absolute;inset:0;background:var(--color-rule)}
+  .sx-bar i{display:block;width:100%;height:100%;background:linear-gradient(var(--color-accent-lo),var(--color-accent));transform-origin:50% 0;transform:scaleY(var(--p,0));transition:transform var(--dur-long) var(--ease-out)}
 }
 
 /* a lista de telas que abre pelo botao Telas (so no celular) */
@@ -917,12 +963,12 @@ html:not(.js) .gcta-sw .s2{display:none}
 .js .lg.send .gcta-sw .s2{opacity:1;transform:none}
 
 /* titulos com a faixa dourada (porte do Text Chroma Reveal e do Dia Text Reveal): o texto entra por uma mascara que corre
-   da esquerda pra direita e a faixa passa por cima em modo escurecer, entao so tinge as letras claras; no fim sobra o texto normal */
+   da esquerda pra direita e uma copia dourada do texto passa por cima, vista so por uma faixa de mascara que corre junto; no fim sobra o texto normal */
 .cr{position:relative}
-.cr-on{isolation:isolate}
 .cr-t{display:block}
 .cr-on .cr-t{-webkit-mask-image:linear-gradient(90deg,black 0 52%,transparent 72%);mask-image:linear-gradient(90deg,black 0 52%,transparent 72%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
-.cr-b{position:absolute;inset:0;display:none;pointer-events:none;mix-blend-mode:darken;background:var(--grad-chroma);background-size:300% 100%;background-repeat:no-repeat}
+.cr-b{position:absolute;inset:0;display:none;pointer-events:none;color:var(--color-accent);-webkit-mask-image:linear-gradient(90deg,transparent 33.33%,black 44%,black 56%,transparent 66.67%);mask-image:linear-gradient(90deg,transparent 33.33%,black 44%,black 56%,transparent 66.67%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.cr .cr-b *{color:inherit}
 .cr-on .cr-b{display:block}
 #ppHt{display:inline-block}
 
@@ -956,8 +1002,6 @@ html:not(.js) .gcta-sw .s2{display:none}
 /* telas baixas (Safari com a barra, celular pequeno) */
 @media (max-height:720px) and (max-width:63.99rem){
   :root{--scr-top:calc(var(--space-md) + env(safe-area-inset-top))}
-  .tl{gap:var(--space-md)}
-  .after li{padding-block:var(--space-sm)}
   .cl-n{font-size:3.25rem}
   .nm-n{font-size:clamp(4rem,19vw,5.5rem)}
 }
@@ -972,6 +1016,7 @@ html:not(.js) .gcta-sw .s2{display:none}
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><div class="bg-dots"></div><div class="bg-lit" id="bgLit"></div><div class="bg-grain"></div></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.94.95-3.48-.22-.36a9.38 9.38 0 0 1-1.44-5c0-5.18 4.22-9.4 9.42-9.4 2.51 0 4.88.98 6.65 2.76a9.34 9.34 0 0 1 2.75 6.65c0 5.18-4.22 9.4-9.4 9.4zm8-17.4A11.27 11.27 0 0 0 12.04.75C5.8.75.73 5.82.73 12.06c0 1.99.52 3.94 1.51 5.65L.64 23.5l5.92-1.55a11.3 11.3 0 0 0 5.47 1.4h.01c6.24 0 11.31-5.07 11.31-11.31 0-3.02-1.18-5.86-3.31-8z"/></symbol>
@@ -986,7 +1031,6 @@ html:not(.js) .gcta-sw .s2{display:none}
 
 <!-- ===================== HERO CINEMATOGRAFICO ===================== -->
 <div class="ch" id="topo">
-  <div class="ch-grain" aria-hidden="true"></div>
   <header class="ch-txt">
   <nav class="ch-nav" aria-label="Pulsar">
     <a class="mark" href="#topo" aria-label="pulsar.science, início">pulsar<i>.</i>science</a>
@@ -1049,6 +1093,7 @@ html:not(.js) .gcta-sw .s2{display:none}
                       <span><img src="assets/ig-5.jpg" alt="" width="300" height="532"></span>
                       <span><img src="assets/ig-11.jpg" alt="" width="300" height="532"></span>
                     </div>
+                    <div class="ig-veil" id="chVeil"></div>
                     <div class="ig-tb">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3.5 10.2 12 3.4l8.5 6.8V20a1 1 0 0 1-1 1H15v-6.2H9V21H4.5a1 1 0 0 1-1-1z"/></svg>
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4.5"/><path d="M3.4 8.2h17.2M8.6 3.2l3 5M14.4 3.2l3 5"/><path d="M10.2 11.6v5.2l4.4-2.6z" fill="currentColor"/></svg>
@@ -1085,12 +1130,12 @@ html:not(.js) .gcta-sw .s2{display:none}
 <section class="scr nm" id="numeros" data-label="Números" aria-labelledby="numsH">
   <div class="container nm-grid">
     <div class="nm-big">
-      <h2 id="numsH"><span class="nm-n od" data-odo data-n="pulsar.seguidores">159 mil</span><span class="nm-u" data-chroma>seguidores na @pulsar.science</span></h2>
+      <h2 id="numsH"><span class="nm-n od" data-odo data-burst data-n="pulsar.seguidores">159 mil</span><span class="nm-u" data-chroma>seguidores na @pulsar.science</span></h2>
       <p class="lead">A conta começou do zero. Tudo nela foi feito do jeito que eu faço o seu vídeo: sem gravar, sem estúdio, sem dancinha.</p>
     </div>
     <dl class="nm-figs">
       <div class="nm-fig"><dt class="vh">Visualizações</dt><dd><b class="od" data-odo data-n="pulsar.views90">23,8 mi</b><span>visualizações nos últimos 90 dias</span></dd></div>
-      <div class="nm-fig"><dt class="vh">Seguidores novos</dt><dd><b class="od" data-odo data-n="pulsar.novos90">+100 mil</b><span>seguidores em 90 dias</span></dd></div>
+      <div class="nm-fig"><dt class="vh">Seguidores novos</dt><dd><b class="od" data-odo data-burst data-n="pulsar.novos90">+100 mil</b><span>seguidores em 90 dias</span></dd></div>
     </dl>
   </div>
 </section>
@@ -1175,7 +1220,7 @@ html:not(.js) .gcta-sw .s2{display:none}
           </div>
           <p class="tp-exl" id="tpExl" aria-live="polite">Exemplo: <b>Lifting facial</b>, 42 s</p>
         </div>
-        <a class="tlink tp-more js-go" href="#valor"><svg aria-hidden="true" style="color:var(--color-accent)"><use href="#i-dn"/></svg>Ver o valor deste tipo</a>
+        <a class="tp-go js-go" href="#valor"><span>Ver o valor deste tipo</span><i aria-hidden="true"><svg><use href="#i-dn"/></svg></i></a>
       </div>
 
       <div class="tp-stage" id="tpStage" role="button" tabindex="0" aria-label="Ver o exemplo com som">
@@ -1198,7 +1243,6 @@ html:not(.js) .gcta-sw .s2{display:none}
           <div class="pc" data-i="3"><div class="pv-v"><img src="assets/pr-infarto.jpg" alt="" width="540" height="960" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/pr-infarto-loop.mp4" poster="assets/pr-infarto.jpg"></video></div><b class="pc-n nm-cine">Pulsar Cinema</b><small>você no vídeo</small></div>
         </div>
         <p class="tp-pilel">O próximo tipo. Toque pra ver</p>
-        <a class="tlink tp-more2 js-go" href="#valor"><svg aria-hidden="true" style="color:var(--color-accent)"><use href="#i-dn"/></svg>Ver o valor</a>
       </div>
     </div>
   </div>
@@ -1210,75 +1254,54 @@ html:not(.js) .gcta-sw .s2{display:none}
     <div class="pp-head">
       <h2 id="ppH"><span id="ppHt" data-chroma>Valor do <span id="ppName">Vídeo Pulsar</span></span></h2>
       <p class="pp-kind" id="ppKind">100% animado. Cirurgia, o corpo por dentro, doenças e estética.</p>
-      <p class="pp-pay">50% ao aprovar o PDF com as cenas, 50% na entrega. Entrega em 2 dias úteis.</p>
-      <a class="tlink pp-back js-go" href="#tipos"><svg aria-hidden="true" style="color:var(--color-accent);transform:rotate(180deg)"><use href="#i-dn"/></svg>Trocar o tipo</a>
+      <div class="pp-sw" id="ppSw" role="tablist" aria-label="Tipo de vídeo">
+        <span class="pp-sw-th" id="ppSwTh" aria-hidden="true"></span>
+        <button type="button" class="pp-tab" role="tab" id="ppTab0" aria-selected="true" aria-controls="ppCard"><span>Vídeo</span> <span>Pulsar</span></button>
+        <button type="button" class="pp-tab" role="tab" id="ppTab1" aria-selected="false" aria-controls="ppCard" tabindex="-1"><span>Motion</span> <span>+ Vídeo</span></button>
+        <button type="button" class="pp-tab" role="tab" id="ppTab2" aria-selected="false" aria-controls="ppCard" tabindex="-1"><span>Pulsar</span> <span>Motion</span></button>
+        <button type="button" class="pp-tab" role="tab" id="ppTab3" aria-selected="false" aria-controls="ppCard" tabindex="-1"><span>Pulsar</span> <span class="nm-cine2">Cinema</span></button>
+      </div>
+      <p class="pp-swh">Toque num tipo ou deslize o cartão pro lado. O vídeo de exemplo acima troca junto.</p>
+      <a class="tlink pp-back js-go" href="#tipos"><svg aria-hidden="true" style="color:var(--color-accent);transform:rotate(180deg)"><use href="#i-dn"/></svg>Ver os exemplos deste tipo</a>
     </div>
-    <div class="pp-card">
+    <div class="pp-card" id="ppCard" role="tabpanel" aria-labelledby="ppTab0">
         <div class="pp-body" id="ppBody">
           <div class="pp-top"><span class="pp-th"><img id="ppTh" src="assets/cir-colostomia.jpg?v=2" alt="" width="540" height="960"></span><h3 id="ppCardN">Vídeo Pulsar<small>100% animado</small></h3></div>
           <div class="pp-packs" id="ppPacks" role="radiogroup" aria-label="Pacotes do Pulsar Motion" hidden></div>
-          <p class="pp-price" id="ppPrice" aria-live="polite">R$ 550 a R$ 800</p>
-          <p class="pp-per" id="ppPer">por vídeo</p>
-          <p class="pp-note"><svg aria-hidden="true"><use href="#i-info"/></svg><span id="ppNote">O valor depende da ideia, do tamanho e da dificuldade do vídeo.</span></p>
-          <a class="gcta" href="#enviar" id="ppCta"><span class="gcta-ring" aria-hidden="true"></span><span class="gcta-bg" aria-hidden="true"></span><span class="gcta-in"><img class="gcta-av" src="assets/renan-avatar.jpg?v=4" alt="" width="320" height="320"><span class="gcta-t">Pedir cotação</span><span class="gcta-ic" aria-hidden="true"><svg><use href="#i-ar"/></svg></span></span></a>
+          <div class="pp-pr"><p class="pp-price" id="ppPrice" aria-live="polite">R$ 550 a R$ 800</p><p class="pp-per" id="ppPer">por vídeo</p></div>
+          <p class="pp-note" id="ppNoteP"><svg aria-hidden="true"><use href="#i-info"/></svg><span id="ppNote">O valor depende da ideia, do tamanho e da dificuldade do vídeo.</span></p>
           <ul class="pp-feat" id="ppFeat">
-            <li><i><svg aria-hidden="true"><use href="#i-ok"/></svg></i>Toda cena é vídeo acontecendo</li>
-            <li><i><svg aria-hidden="true"><use href="#i-ok"/></svg></i>Narração, trilha e legenda</li>
+            <li><i><svg aria-hidden="true"><use href="#i-ok"/></svg></i>100% animado: toda cena é vídeo acontecendo</li>
+            <li><i><svg aria-hidden="true"><use href="#i-ok"/></svg></i>Nenhuma cena de imagem parada</li>
             <li><i><svg aria-hidden="true"><use href="#i-ok"/></svg></i>Cirurgia, corpo por dentro, doença e estética</li>
           </ul>
+          <ul class="pp-chips" id="ppChips" aria-label="Vem em todo vídeo deste tipo">
+            <li>Roteiro</li><li>PDF das cenas pra aprovar</li><li>Narração com IA ou com a sua voz</li><li>Trilha sonora</li><li>Legenda gravada no vídeo</li>
+          </ul>
+          <p class="pp-deal">Entrega em 2 dias úteis, contando da aprovação da narração. 50% ao aprovar, 50% na entrega.</p>
+          <p class="pp-month" id="ppMonth">Fechando um pacote mensal, cada vídeo sai mais em conta. <a href="https://wa.me/5511961751481?text=Oi!%20Quero%20montar%20um%20pacote%20mensal%20de%20V%C3%ADdeo%20Pulsar." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Me chama pra montar</a></p>
+          <a class="gcta" href="#enviar" id="ppCta"><span class="gcta-ring" aria-hidden="true"></span><span class="gcta-bg" aria-hidden="true"></span><span class="gcta-in"><img class="gcta-av" src="assets/renan-avatar.jpg?v=4" alt="" width="320" height="320"><span class="gcta-t">Pedir cotação</span><span class="gcta-ic" aria-hidden="true"><svg><use href="#i-ar"/></svg></span></span></a>
         </div>
     </div>
   </div>
 </section>
 
-<!-- ===================== COMO O VIDEO NASCE ===================== -->
-<section class="scr how" id="como" data-label="Como nasce" aria-labelledby="howH">
-  <div class="container how-grid">
-    <div class="how-head">
-      <h2 id="howH" data-chroma>Como o vídeo nasce</h2>
-      <p class="lead">Sete etapas. Você não entra em nenhuma delas.</p>
-      <p class="how-by"><b>Renan Horisawa</b>Médico, quase engenheiro, carioca. Do roteiro ao arquivo final é uma pessoa só. Não é agência.</p>
+<!-- ===================== COMO FUNCIONA ===================== -->
+<section class="scr fn" id="como" data-label="Como funciona" aria-labelledby="fnH">
+  <div class="container fn-grid">
+    <div class="fn-head">
+      <h2 id="fnH" data-chroma>Como funciona</h2>
+      <p class="lead">Você decide o que importa: o tema, a voz da narração e a aprovação antes de eu montar o vídeo.</p>
     </div>
-    <ol class="tl">
-      <li data-n="1"><h3>Tema e checagem</h3><p>Cada afirmação é conferida na fonte antes de virar frase.</p></li>
-      <li data-n="2"><h3>Roteiro</h3><p>Gancho nos três primeiros segundos, uma ideia por vídeo. Aqui eu te digo quantas cenas o tema pede.</p></li>
-      <li data-n="3"><h3>Narração</h3><p>A voz vem antes das cenas e define o tempo de cada corte.</p></li>
-      <li data-n="4"><h3>Folha de produção</h3><p>Cada cena vira uma descrição fechada de imagem, movimento e câmera.</p></li>
+    <ol class="fn-steps">
+      <li data-n="1"><div><b>A gente escolhe o tema juntos</b><span>Você me conta a ideia, pode ser só a direção.</span></div></li>
+      <li data-n="2"><div><b>Roteiro e narração</b><span>Você escolhe: narração com IA ou com a sua própria voz.</span></div></li>
+      <li data-n="3"><div><b>Você aprova o roteiro e a narração</b><span>Você recebe o PDF com as cenas pensadas e a narração.</span></div></li>
+      <li data-n="4"><div><b>Aprovou: você paga 50%</b><span>Só então eu começo a gerar as cenas.</span></div></li>
+      <li data-n="5"><div><b>Entrega de todos os vídeos em 2 dias úteis</b><span>Contando da aprovação da narração: é com ela aprovada que eu monto o vídeo e acerto o tempo de cada cena.</span></div></li>
+      <li data-n="6"><div><b>Os outros 50% na entrega</b><span>Quando os arquivos chegam pra você.</span></div></li>
     </ol>
-  </div>
-</section>
-
-<section class="scr how how-b" id="etapas" data-label="Etapas finais" aria-label="Como o vídeo nasce, continuação">
-  <div class="container how-grid">
-    <ol class="tl" start="5">
-      <li data-n="5"><h3>Geração das cenas</h3><p>Imagem inicial e animação. A etapa mais cara e a mais descartada.</p></li>
-      <li data-n="6"><h3>Edição e mixagem</h3><p>Corte, trilha e legenda gravada na imagem. 9:16, pronto pro Reels, TikTok e Shorts.</p></li>
-      <li data-n="7"><h3>Entrega</h3><p>Arquivo final, legenda e hashtags.</p></li>
-    </ol>
-    <div class="stmt">
-      <p class="big" data-chroma>3 descartadas<b>pra cada 1 aprovada.</b></p>
-      <p class="lead">Cena de IA não sai de primeira. A mão cresce um dedo, o rótulo vira letra inventada. Cada cena passa pelo meu olho antes de entrar no seu vídeo.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== DEPOIS QUE VOCE PEDE ===================== -->
-<section class="scr send-s" id="depois" data-label="Depois do pedido" aria-labelledby="afterH">
-  <div class="container after-grid">
-    <div>
-      <h2 id="afterH" data-chroma>Depois que você pede</h2>
-      <p class="seal"><b>Nada é feito sem a sua aprovação.</b><span>Nenhuma cena é gerada e nenhum valor é cobrado antes de você aprovar o PDF com as cenas e a narração.</span></p>
-    </div>
-    <div class="after">
-      <ol>
-        <li data-n="1"><div><b>A gente troca ideia sobre o tema</b><span>Você me conta a ideia, pode ser só a direção.</span></div></li>
-        <li data-n="2"><div><b>Fechamos o roteiro e a narração</b><span>O gancho e o que precisa aparecer.</span></div></li>
-        <li data-n="3"><div><b>Você aprova o PDF</b><span>Com as cenas pensadas pro vídeo e a narração.</span></div></li>
-        <li data-n="4"><div><b>Aprovou, você paga 50%</b><span>Só então eu começo a gerar as cenas.</span></div></li>
-        <li data-n="5"><div><b>Entrega em 2 dias úteis</b><span>Todos os vídeos, contando da aprovação.</span></div></li>
-        <li data-n="6"><div><b>Os outros 50% na entrega</b><span>Quando os arquivos chegam pra você.</span></div></li>
-      </ol>
-    </div>
+    <p class="fn-note"><svg aria-hidden="true"><use href="#i-info"/></svg><span>A duração final não é exata ao segundo. Um vídeo pedido com 45 s pode sair com 43 s: a edição ajusta o tempo pra entregar o melhor vídeo.</span></p>
   </div>
 </section>
 
@@ -1298,9 +1321,9 @@ html:not(.js) .gcta-sw .s2{display:none}
         <div class="oknext">
           <p class="hd2">O que acontece agora</p>
           <ol>
-            <li>A gente troca ideia sobre o tema e fecha o roteiro e a narração.</li>
+            <li>A gente escolhe o tema juntos e fecha o roteiro e a narração, com IA ou com a sua voz.</li>
             <li>Você recebe o PDF com as cenas e a narração pra aprovar.</li>
-            <li>Aprovou, você paga 50% e eu entrego em 2 dias úteis. Os outros 50% na entrega.</li>
+            <li>Aprovou, você paga 50% e eu entrego em 2 dias úteis, contando da aprovação da narração. Os outros 50% na entrega.</li>
           </ol>
           <p class="hd3">Resposta em até um dia útil, no e-mail que você deixou.</p>
         </div>
@@ -1348,13 +1371,13 @@ html:not(.js) .gcta-sw .s2{display:none}
   <div class="container deal-grid">
     <div>
       <h2 id="dealH" data-chroma>O que está incluso</h2>
-      <p class="lead">Do tema ao arquivo pronto. Você só aprova.</p>
+      <p class="lead">Do tema ao arquivo pronto, com você aprovando o roteiro e a narração.</p>
     </div>
     <ul class="chk">
       <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span>Pesquisa do tema e checagem de cada afirmação na fonte</span></li>
-      <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span>Roteiro completo, escrito e cronometrado</span></li>
+      <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span>Roteiro completo, escrito e cronometrado, com o PDF das cenas pra você aprovar</span></li>
       <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span>Todas as cenas geradas, curadas e refeitas até passarem</span></li>
-      <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span>Narração, trilha e mixagem</span></li>
+      <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span>Narração com IA ou com a sua própria voz, trilha e mixagem</span></li>
       <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span>Legenda gravada no vídeo, que aparece com o som desligado</span></li>
       <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span>Texto de legenda do post e hashtags</span></li>
       <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span>Arquivo em 9:16, 1080p, pronto pra Reels, TikTok e Shorts</span></li>
@@ -1382,7 +1405,9 @@ html:not(.js) .gcta-sw .s2{display:none}
     <div class="acc">
       <details name="faq"><summary><span>Por que o valor muda de um vídeo pro outro?</span><span class="plus" aria-hidden="true"></span></summary><p>Porque o trabalho muda com a ideia. Um vídeo de 40 segundos com 10 cenas dá muito mais trabalho que um de 40 segundos com 4 cenas, mesmo tendo a mesma duração.</p></details>
       <details name="faq"><summary><span>Por que o Vídeo Pulsar vem como faixa?</span><span class="plus" aria-hidden="true"></span></summary><p>Porque o mesmo número de cenas pode exigir ferramentas diferentes. Uma pessoa falando precisa de sincronia labial; o mesmo personagem em oito cenas precisa de continuidade. Esses modelos custam, por segundo gerado, até vinte vezes mais que os simples. Depois que eu leio o seu tema eu te digo o número fechado, e você aprova antes de começar.</p></details>
-      <details name="faq"><summary><span>Em quanto tempo fica pronto?</span><span class="plus" aria-hidden="true"></span></summary><p>Em 2 dias úteis contados da aprovação do PDF com as cenas e a narração, não do dia do pedido. Todos os vídeos do pedido saem nesse prazo.</p></details>
+      <details name="faq"><summary><span>Em quanto tempo fica pronto?</span><span class="plus" aria-hidden="true"></span></summary><p>Em 2 dias úteis contados da aprovação do roteiro e da narração, não do dia do pedido. Preciso da narração aprovada pra montar o vídeo e acertar o tempo de cada cena. Todos os vídeos do pedido saem nesse prazo.</p></details>
+      <details name="faq"><summary><span>A narração pode ser com a minha voz?</span><span class="plus" aria-hidden="true"></span></summary><p>Pode. Você escolhe: narração com IA ou com a sua própria voz. A escolha vem junto com o roteiro, antes de qualquer cena ser gerada.</p></details>
+      <details name="faq"><summary><span>O vídeo sai com a duração exata que eu pedi?</span><span class="plus" aria-hidden="true"></span></summary><p>Quase sempre bem perto, mas não ao segundo. Um vídeo pedido com 45 s pode sair com 43 s: a edição ajusta o tempo pra entregar o melhor vídeo.</p></details>
       <details name="faq"><summary><span>E se eu não gostar?</span><span class="plus" aria-hidden="true"></span></summary><p>O roteiro, a narração e o PDF com as cenas vão pra sua aprovação antes de qualquer cena ser gerada, que é onde a mudança sai de graça. Depois da entrega você tem duas rodadas de ajuste inclusas. Trocar o tema é outro vídeo.</p></details>
       <details name="faq"><summary><span>O vídeo sai assinado por mim?</span><span class="plus" aria-hidden="true"></span></summary><p>Sai. Ele vai pra sua página, com a sua voz editorial, e nada é publicado com meu nome sem você pedir. Por isso a checagem é rigorosa: quem responde pelo conteúdo publicado é você.</p></details>
       <details name="faq"><summary><span>O que é o collab?</span><span class="plus" aria-hidden="true"></span></summary><p>O vídeo sai também no @pulsar.science, em publicação conjunta, e sua página aparece pra uma audiência que já existe. Nesse caso o número de cenas e o corte editorial são definidos por mim.</p></details>
@@ -1411,7 +1436,7 @@ html:not(.js) .gcta-sw .s2{display:none}
 
 <div class="map" id="mapSheet" role="dialog" aria-label="Telas da página" hidden><ol id="mapList"></ol></div>
 
-<nav class="rail inhero" id="rail" aria-label="Telas da página"><span class="rail-fill" id="railFill" aria-hidden="true"></span><ol id="railList"></ol></nav>
+<nav class="sx inhero" id="rail" aria-label="Telas da página"><span class="sx-ru" aria-hidden="true"></span><ol id="railList"></ol><span class="sx-m" id="sxM" aria-hidden="true"></span><span class="sx-now" id="sxNow" aria-hidden="true"><b></b><small></small></span><span class="sx-bar" aria-hidden="true"><i id="railFill"></i></span></nav>
 
 <div class="md" id="md" role="dialog" aria-modal="true" aria-label="O que é motion">
   <div class="md-box">
@@ -1500,26 +1525,119 @@ window.arq = function(k, ext){ var v = window.VERSAO[k]; return "assets/" + k + 
   document.querySelectorAll("[data-g]").forEach(function(el){ el.textContent = window.ganho[+el.getAttribute("data-g")]; });
 })();
 
-/* odometro (porte do "Odometer" do Testimonial Reel, sajad): cada digito e uma fita de 0 a 9 */
-window.odo = function(el, text, fromZero){
-  var cs = String(text).split(""), shape = cs.map(function(c){ return /\d/.test(c) ? "d" : c; }).join("");
-  el.setAttribute("aria-label", text);
-  if (el._shape !== shape){
-    el._shape = shape; el.innerHTML = ""; fromZero = true;
-    cs.forEach(function(c){
-      if (/\d/.test(c)){
-        var col = document.createElement("span"); col.className = "od-c"; col.setAttribute("aria-hidden","true");
-        var s = document.createElement("span"); s.className = "od-s";
-        for (var d = 0; d < 10; d++){ var x = document.createElement("span"); x.textContent = d; s.appendChild(x); }
-        col.appendChild(s); el.appendChild(col);
-      } else { var t = document.createElement("span"); t.className = "od-x"; t.setAttribute("aria-hidden","true"); t.textContent = c === " " ? " " : c; el.appendChild(t); }
-    });
+/* ============================================================
+   NUMEROS QUE ROLAM: porte do "Rolling Digits" (edwinvakayil,
+   21st.dev 19158). Cada caractere e uma celula; quando o digito
+   muda, o novo entra de baixo com mola (rigidez 170, amortecimento
+   10, como no original) e o velho sai por cima. Pra contar, o
+   valor passa por varios passos ate o final (a fila do original).
+   No fim pode soltar o estouro de particulas douradas, porte do
+   "Particle Burst" (infiniterraetincelle, 21st.dev 47556).
+   ============================================================ */
+(function(){
+  var RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function springEase(k, c){
+    // a mola simulada vira uma curva linear() do CSS; navegador antigo fica com uma curva que passa do ponto
+    var x = 0, v = 0, pts = [], dt = 1 / 120, t = 0, T = 0;
+    for (var i = 0; i < 240; i++){ v += (k * (1 - x) - c * v) * dt; x += v * dt; t += dt; pts.push(x); if (i > 30 && Math.abs(1 - x) < 0.002 && Math.abs(v) < 0.02){ T = t; break; } }
+    T = T || t; var n = 32, out = [];
+    for (var j = 0; j <= n; j++){ var q = pts[Math.min(pts.length - 1, Math.round(j / n * (pts.length - 1)))]; out.push((j === n ? 1 : q).toFixed(3)); }
+    var lin = "linear(" + out.join(",") + ")";
+    var ok = window.CSS && CSS.supports && CSS.supports("animation-timing-function", "linear(0, 1)");
+    return { ease: ok ? lin : "cubic-bezier(.34,1.56,.64,1)", ms: Math.round(T * 1000) };
   }
-  var strips = el.querySelectorAll(".od-s"), digits = cs.filter(function(c){ return /\d/.test(c); });
-  function set(){ strips.forEach(function(s,i){ s.style.transform = "translateY(" + (-1.04 * digits[i]) + "em)"; }); }
-  if (fromZero){ strips.forEach(function(s){ s.style.transition = "none"; s.style.transform = "translateY(0)"; }); void el.offsetWidth; strips.forEach(function(s){ s.style.transition = ""; }); requestAnimationFrame(function(){ requestAnimationFrame(set); }); }
-  else set();
-};
+  var IN = springEase(170, 10), OUT = springEase(170, 15);
+  function cell(ch){
+    var c = document.createElement("span");
+    if (/\d/.test(ch)){ c.className = "rd-c"; var g = document.createElement("span"); g.textContent = ch; c.appendChild(g); }
+    else { c.className = "rd-x"; c.textContent = ch; }
+    c._ch = ch; return c;
+  }
+  function render(el, str, anim, up){
+    var box = el._rd;
+    if (!box){ el.textContent = ""; var sr = document.createElement("span"); sr.className = "vh"; el.appendChild(sr); el._sr = sr; box = document.createElement("span"); box.setAttribute("aria-hidden", "true"); box.style.display = "contents"; el.appendChild(box); el._rd = box; el._cells = {}; }
+    var cells = el._cells, keep = {}, L = str.length, list = [];
+    for (var i = 0; i < L; i++){
+      var ch = str[i], k = "k" + (L - 1 - i), c = cells[k];
+      if (c && (/\d/.test(ch)) !== (/\d/.test(c._ch))){ c.remove(); c = null; }
+      if (!c){ c = cell(ch); cells[k] = c; if (anim && /\d/.test(ch)) enter(c.firstChild, up); }
+      else if (c._ch !== ch){
+        if (/\d/.test(ch)){
+          // no maximo dois digitos na celula: o que sai e o que entra (o resto vai embora na hora)
+          while (c.children.length > 1) c.firstChild.remove();
+          var old = c.firstChild; if (old.getAnimations) old.getAnimations().forEach(function(a){ a.cancel(); });
+          var g = document.createElement("span"); g.textContent = ch; c.appendChild(g);
+          if (anim){ exit(old, up); enter(g, up); } else old.remove();
+          while (!anim && c.children.length > 1) c.firstChild.remove();
+        } else c.textContent = ch;
+        c._ch = ch;
+      }
+      keep[k] = 1; list.push(c);
+    }
+    Object.keys(cells).forEach(function(k){ if (!keep[k]){ cells[k].remove(); delete cells[k]; } });
+    list.forEach(function(c){ box.appendChild(c); });
+  }
+  function enter(g, up){ if (!g.animate) return; g.animate([{ transform: "translateY(" + (up ? 0.9 : -0.9) + "em) scale(.84)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: IN.ms, easing: IN.ease }); }
+  function exit(g, up){
+    if (!g.animate){ g.remove(); return; }
+    var a = g.animate([{ transform: "none", opacity: 1 }, { transform: "translateY(" + (up ? -0.9 : 0.9) + "em) scale(.84)", opacity: 0 }], { duration: Math.min(OUT.ms, 260), easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" });
+    a.onfinish = function(){ g.remove(); };
+  }
+  function parse(text){
+    var m = String(text).match(/^([^\d]*)([\d.,]*\d)(.*)$/); if (!m) return null;
+    var dec = m[2].indexOf(",") >= 0 ? m[2].split(",")[1].length : 0, grp = /\./.test(m[2]);
+    return { pre: m[1], suf: m[3], dec: dec, grp: grp, val: parseFloat(m[2].replace(/\./g, "").replace(",", ".")) };
+  }
+  function fmt(P, v){ return P.pre + v.toLocaleString("pt-BR", { minimumFractionDigits: P.dec, maximumFractionDigits: P.dec, useGrouping: P.grp }) + P.suf; }
+  /* o estouro: particulas e aneis dourados saindo do centro do numero */
+  window.burst = function(el, o){
+    if (RM || !el || !el.animate) return;
+    o = o || {};
+    var cs = getComputedStyle(document.documentElement), pal = ["--color-accent", "--color-accent-hi", "--color-amber", "--color-accent-lo", "--color-white"].map(function(v){ return cs.getPropertyValue(v).trim(); });
+    var w = el.offsetWidth, h = el.offsetHeight, R = o.radius || Math.max(70, Math.min(230, Math.max(w * 0.62, h * 1.3))), N = o.count || 30, sz = o.size || Math.max(4, Math.min(7, h / 14));
+    var box = document.createElement("span"); box.className = "pb"; box.setAttribute("aria-hidden", "true");
+    if (getComputedStyle(el).position === "static") el.style.position = "relative";
+    el.appendChild(box);
+    var shapes = ["c", "sp", "st", "c"], dur = 1300;
+    for (var i = 0; i < N; i++){
+      var ang = i / N * Math.PI * 2 + (i % 3) * 0.07, spread = 0.72 + ((i * 37) % 23) / 80, d = R * spread, tx = Math.cos(ang) * d, ty = Math.sin(ang) * d * 0.8 + 18 * (0.7 + ((i * 7) % 11) / 10);
+      var shp = shapes[i % shapes.length], col = pal[i % pal.length], s = sz * (0.72 + ((i * 13) % 11) / 24), pw = shp === "sp" ? Math.max(2, s * 0.42) : s, ph = shp === "sp" ? Math.max(4, s * 2.1) : s;
+      var p = document.createElement("span"); if (shp === "st") p.className = "st";
+      p.style.cssText = "left:" + (-pw / 2) + "px;top:" + (-ph / 2) + "px;width:" + pw + "px;height:" + ph + "px;background:" + col;
+      box.appendChild(p);
+      var rot = shp === "sp" ? " rotate(" + (ang * 180 / Math.PI + 90) + "deg)" : shp === "st" ? " rotate(45deg)" : "";
+      p.animate([{ transform: "translate(0,0) scale(0)" + rot, opacity: 0 }, { transform: "translate(" + (tx * .55).toFixed(1) + "px," + (Math.sin(ang) * d * .44).toFixed(1) + "px) scale(1)" + rot, opacity: 1 }, { transform: "translate(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px) scale(0)" + rot, opacity: 0 }],
+        { duration: dur, delay: i * 12, easing: "cubic-bezier(.16,1,.3,1)", fill: "both" });
+    }
+    for (var r = 0; r < 2; r++){
+      var ring = document.createElement("span"); ring.className = "rg"; ring.style.cssText = "left:" + (-R) + "px;top:" + (-R * .8) + "px;width:" + (2 * R) + "px;height:" + (1.6 * R) + "px;border-color:" + pal[r];
+      box.appendChild(ring);
+      ring.animate([{ transform: "scale(.1)", opacity: 0 }, { transform: "scale(1.05)", opacity: .45 }, { transform: "scale(1.25)", opacity: 0 }], { duration: dur * 1.25, delay: r * 220, easing: "ease-out", fill: "both" });
+    }
+    setTimeout(function(){ box.remove(); }, dur + N * 12 + 900);
+  };
+  /* roll(el, texto, { conta: sobe do zero; estoura: particulas no fim }) */
+  window.roll = function(el, text, o){
+    o = o || {}; text = String(text);
+    if (!el._rd) render(el, "", false);
+    el._sr.textContent = o.parado && o.rotulo ? o.rotulo : text;
+    clearTimeout(el._rdT); el._rdN = (el._rdN || 0) + 1; var my = el._rdN;
+    var P = parse(text);
+    if (RM || !P || o.parado){ render(el, text, false); if (o.feito) o.feito(); return; }
+    if (!o.conta){ var prev = el._rdV; render(el, text, true, prev == null || P.val >= prev); el._rdV = P.val; if (o.estoura) setTimeout(function(){ if (el._rdN === my) window.burst(el); }, 450); return; }
+    var steps = [], N = 16, last = "";
+    for (var k = 0; k <= N; k++){ var e = 1 - Math.pow(1 - k / N, 3), v = k === N ? P.val : Math.round(P.val * e * Math.pow(10, P.dec)) / Math.pow(10, P.dec), str = fmt(P, v); if (k === N) str = text; if (str !== last){ steps.push(str); last = str; } }
+    render(el, steps[0], false);
+    var i = 1, gap = 1300 / steps.length;
+    (function next(){
+      if (el._rdN !== my) return;
+      if (i >= steps.length){ el._rdV = P.val; if (o.estoura) window.burst(el); if (o.feito) o.feito(); return; }
+      render(el, steps[i++], true, true);
+      el._rdT = setTimeout(next, gap);
+    })();
+  };
+  window.rollZero = function(el, text){ var P = parse(text); window.roll(el, P ? fmt(P, 0) : text, { parado: true, rotulo: text }); };
+})();
 </script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -1603,7 +1721,7 @@ $("cta").onclick = ev => {
    ============================================================ */
 window.chroma = function(el, delay){
   if (!el || REDUCE || !el.animate) return;
-  // na primeira vez o titulo ganha duas camadas: o texto (que aparece por mascara) e a faixa de cor por cima
+  // na primeira vez o titulo ganha duas camadas: o texto (que aparece por mascara) e a faixa de cor, recortada numa copia das letras
   if (!el._crw){
     var t = document.createElement("span"), b = document.createElement("span");
     t.className = "cr-t"; b.className = "cr-b"; b.setAttribute("aria-hidden", "true");
@@ -1612,16 +1730,15 @@ window.chroma = function(el, delay){
   }
   var t = el._crw[0], b = el._crw[1];
   if (el._cr){ var old = el._cr; el._cr = null; old.forEach(function(a){ a.cancel(); }); }
-  // a faixa escurece pra cor dela so o que e mais claro (as letras); o fundo da tela fica igual. O titulo vira um grupo isolado com a cor de fundo da tela
-  var bg = "", p = el;
-  while (p && p.nodeType === 1){ var c = getComputedStyle(p).backgroundColor; if (c && !/rgba\(0, 0, 0, 0\)|transparent/.test(c)){ bg = c; break; } p = p.parentElement; }
-  el.style.backgroundColor = bg;
+  // a copia acompanha o texto de agora (o nome do tipo muda), sem repetir id
+  var cp = t.cloneNode(true); cp.querySelectorAll("[id]").forEach(function(x){ x.removeAttribute("id"); });
+  b.innerHTML = ""; while (cp.firstChild) b.appendChild(cp.firstChild);
   el.classList.add("cr-on");
   var o = { duration: 1500, delay: delay || 0, easing: "cubic-bezier(.23,1,.32,1)", fill: "both" };
   var a1 = t.animate([{ offset: 0, maskPosition: "100% 0", webkitMaskPosition: "100% 0", opacity: 0 }, { offset: 0.22, opacity: 1 }, { offset: 1, maskPosition: "0% 0", webkitMaskPosition: "0% 0", opacity: 1 }], o);
-  var a2 = b.animate([{ backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0" }], o);
+  var a2 = b.animate([{ maskPosition: "100% 0", webkitMaskPosition: "100% 0" }, { maskPosition: "0% 0", webkitMaskPosition: "0% 0" }], o);
   var run = [a1, a2]; el._cr = run;
-  a1.onfinish = function(){ if (el._cr !== run) return; el._cr = null; el.classList.remove("cr-on"); el.style.backgroundColor = ""; a1.cancel(); a2.cancel(); };
+  a1.onfinish = function(){ if (el._cr !== run) return; el._cr = null; el.classList.remove("cr-on"); a1.cancel(); a2.cancel(); };
 };
 // cada titulo principal passa a faixa uma vez, quando a tela dele chega
 (function(){
@@ -1640,6 +1757,21 @@ window.chroma = function(el, delay){
     if (!byScr.has(scr)){ byScr.set(scr, []); scr._crEls = byScr.get(scr); io.observe(scr); }
     byScr.get(scr).push(el);
   });
+})();
+
+/* a luz do fundo (Spotlight Grid): segue o mouse com atraso e dorme quando assenta; so no computador */
+(function(){
+  var lit = $("bgLit");
+  if (!lit || REDUCE || !matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  var tx = innerWidth / 2, ty = innerHeight * .16, cx = tx, cy = ty, to = .55, co = .55, raf = 0;
+  function tick(){
+    cx += (tx - cx) * .15; cy += (ty - cy) * .15; co += (to - co) * .12;
+    lit.style.setProperty("--x", cx.toFixed(1) + "px"); lit.style.setProperty("--y", cy.toFixed(1) + "px"); lit.style.setProperty("--o", co.toFixed(3));
+    raf = Math.abs(tx - cx) < .5 && Math.abs(ty - cy) < .5 && Math.abs(to - co) < .008 ? 0 : requestAnimationFrame(tick);
+  }
+  function go(){ if (!raf) raf = requestAnimationFrame(tick); }
+  addEventListener("pointermove", function(e){ if (e.pointerType !== "mouse") return; tx = e.clientX; ty = e.clientY; to = 1; go(); }, { passive: true });
+  document.documentElement.addEventListener("pointerleave", function(){ to = .55; go(); });
 })();
 
 /* ============================================================
@@ -1809,17 +1941,23 @@ try { lgnav($("bar")); } catch (e){ var lgb = document.querySelector(".lg-bar");
 })();
 
 /* ============================================================
-   ONDE VOCE ESTA: o trilho do lado e a lista do botao Telas.
-   Um ponto por tela, na ordem da pagina; a tela atual e a que
-   cobre a altura de 40% da janela.
+   ONDE VOCE ESTA: a regua do lado (porte do "Scroll Bars") e a
+   lista do botao Telas. Um tracinho maior por tela, na ordem da
+   pagina; a marca corre pela regua com mola (rigidez 200,
+   amortecimento 20, como no original) e so calcula enquanto anda.
    ============================================================ */
 (function(){
   var secs = [].slice.call(document.querySelectorAll("main > .scr[data-label], footer[data-label]"));
-  var list = $("railList"), mlist = $("mapList"), fill = $("railFill"), rail = $("rail"), btn = $("mapBtn"), sheet = $("mapSheet");
-  var links = [], mlinks = [], cur = -1, flashT = 0, n = secs.length;
+  var list = $("railList"), mlist = $("mapList"), fill = $("railFill"), rail = $("rail"), btn = $("mapBtn"), sheet = $("mapSheet"), mk = $("sxM"), now = $("sxNow");
+  var links = [], mlinks = [], cur = -1, n = secs.length;
+  // a regua: quatro tracinhos finos entre um tracinho de tela e o proximo
+  var ru = rail.querySelector(".sx-ru"), nt = (n - 1) * 4;
+  var dPath = ""; for (var t = 0; t <= nt; t++){ if (t % 4) dPath += "M0 " + (t / nt * 1000).toFixed(1) + "H8"; }
+  ru.innerHTML = '<svg viewBox="0 0 8 1000" preserveAspectRatio="none"><path d="' + dPath + '"/></svg>';
   secs.forEach(function(s, i){
     if (!s.id) s.id = "tela-" + (i + 1);
-    var li = document.createElement("li"); li.innerHTML = '<a href="#' + s.id + '"><span>' + s.dataset.label + '</span><i aria-hidden="true"></i></a>'; list.appendChild(li); links.push(li.firstChild);
+    var li = document.createElement("li"); li.style.top = (n > 1 ? i / (n - 1) * 100 : 0) + "%";
+    li.innerHTML = '<a href="#' + s.id + '"><span>' + s.dataset.label + '</span><i aria-hidden="true"></i></a>'; list.appendChild(li); links.push(li.firstChild);
     var ml = document.createElement("li"); ml.innerHTML = '<a href="#' + s.id + '"><i aria-hidden="true"></i>' + s.dataset.label + '</a>'; mlist.appendChild(ml); mlinks.push(ml.firstChild);
   });
   function go(i, ev){ if (ev) ev.preventDefault(); closeMap(); secs[i].scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "start" }); }
@@ -1828,15 +1966,35 @@ try { lgnav($("bar")); } catch (e){ var lgb = document.querySelector(".lg-bar");
   function set(i){
     if (i === cur) return; cur = i;
     [links, mlinks].forEach(function(arr){ arr.forEach(function(a, k){ a.classList.toggle("on", k === i); a.classList.toggle("done", k < i); if (k === i) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); }); });
-    fill.style.setProperty("--p", n > 1 ? (i / (n - 1)).toFixed(4) : "0");
+    now.firstChild.textContent = secs[i].dataset.label;
+    now.lastChild.textContent = String(i + 1).padStart(2, "0") + "/" + String(n).padStart(2, "0");
     document.querySelectorAll(".lg-rp").forEach(function(c){ c.style.strokeDashoffset = (62.83 * (1 - (i + 1) / n)).toFixed(2); });
     document.querySelectorAll(".lg-rn").forEach(function(t){ t.textContent = i + 1; });
     btn.setAttribute("aria-label", "Telas da página. Você está em " + secs[i].dataset.label + ", " + (i + 1) + " de " + n);
-    if (!REDUCE){ rail.classList.add("flash"); clearTimeout(flashT); flashT = setTimeout(function(){ rail.classList.remove("flash"); }, 1600); }
   }
   function find(){ var y = innerHeight * 0.4, best = -1; for (var i = 0; i < n; i++){ var r = secs[i].getBoundingClientRect(); if (r.top <= y && r.bottom > y){ best = i; break; } } return best; }
+  // posicao continua: a tela que encosta no topo e quanto dela ja passou
+  function cont(){
+    for (var i = 0; i < n; i++){ var r = secs[i].getBoundingClientRect(); if (r.top <= 1 && r.bottom > 1) return Math.min(n - 1, i + (-r.top) / Math.max(1, r.height)); }
+    return secs[0].getBoundingClientRect().top > 1 ? 0 : n - 1;
+  }
+  var Y = 0, V = 0, T = 0, H = 0, spring = 0, last = 0;
+  function paint(){ var t = "translateY(" + Y.toFixed(2) + "px)"; mk.style.transform = t; now.style.transform = t; }
+  function step(t){
+    var dt = Math.min(0.05, (t - last) / 1000); last = t;
+    for (var k = 0, m = Math.max(1, Math.ceil(dt / 0.008)), h = dt / m; k < m; k++){ V += (200 * (T - Y) - 20 * V) * h; Y += V * h; }
+    if (Math.abs(T - Y) < 0.3 && Math.abs(V) < 2){ Y = T; V = 0; spring = 0; paint(); return; }
+    paint(); spring = requestAnimationFrame(step);
+  }
+  function aim(){
+    H = rail.querySelector("ol").offsetHeight || rail.offsetHeight;
+    var c = cont(); T = n > 1 ? c / (n - 1) * H : 0;
+    fill.style.setProperty("--p", n > 1 ? (c / (n - 1)).toFixed(4) : "0");
+    if (REDUCE || !H){ Y = T; paint(); return; }
+    if (!spring){ last = performance.now(); spring = requestAnimationFrame(step); }
+  }
   var raf = 0;
-  function onScroll(){ if (raf) return; raf = requestAnimationFrame(function(){ raf = 0; var i = find(); if (i >= 0) set(i); }); }
+  function onScroll(){ if (raf) return; raf = requestAnimationFrame(function(){ raf = 0; var i = find(); if (i >= 0) set(i); aim(); }); }
   addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); onScroll();
   function openMap(){ sheet.hidden = false; btn.setAttribute("aria-expanded", "true"); }
   function closeMap(){ if (sheet.hidden) return; sheet.hidden = true; btn.setAttribute("aria-expanded", "false"); }
@@ -1844,7 +2002,7 @@ try { lgnav($("bar")); } catch (e){ var lgb = document.querySelector(".lg-bar");
   document.addEventListener("pointerdown", function(e){ if (!sheet.hidden && !sheet.contains(e.target) && !btn.contains(e.target)) closeMap(); });
   addEventListener("keydown", function(e){ if (e.key === "Escape" && !sheet.hidden){ closeMap(); btn.focus(); } });
   window.closeMap = closeMap;
-  // trilho e barra entram juntos, so depois do hero
+  // regua e barra entram juntas, so depois do hero
   window.setInHero = function(v){ $("bar").classList.toggle("inhero", v); rail.classList.toggle("inhero", v); if (v) closeMap(); };
 })();
 </script>
@@ -1915,6 +2073,28 @@ try { lgnav($("bar")); } catch (e){ var lgb = document.querySelector(".lg-bar");
   function drawRing(){
     var v = counter.v;
     countEl.textContent = v >= 0.999 ? (N.seguidores || N.seguidoresN + " mil") : Math.round(N.seguidoresN * v) + " mil";
+    if (v >= 0.999 && !zoomed){ zoomed = true; zoom(); }
+    else if (v < 0.9 && zoomed){ zoomed = false; if (ztl){ ztl.kill(); ztl = null; } gsap.set(countEl, { clearProps: "transform,color" }); gsap.set(veil, { opacity: 0 }); gsap.set(phone.querySelectorAll(".ig-av,.ig-st > div,.ig-st dt"), { clearProps: "opacity" }); }
+  }
+  /* quando o contador chega em 159 mil, o numero cresce por cima da tela do celular e volta pro lugar dele
+     (FLIP: mede onde ele esta, leva pro centro da tela, segura um instante e assenta de novo na fileira) */
+  var zoomed = false, ztl = null, veil = document.getElementById("chVeil"), scr = phone.querySelector(".ph-scr");
+  function zoom(){
+    var s = parseFloat(getComputedStyle(phone).getPropertyValue("--s")) || 1, r = countEl.getBoundingClientRect(), q = scr.getBoundingClientRect();
+    if (!r.width || !q.width) return;
+    var dx = (q.left + q.width / 2 - (r.left + r.width / 2)) / s, dy = (q.top + q.height * 0.47 - (r.top + r.height / 2)) / s;
+    var gold = getComputedStyle(document.documentElement).getPropertyValue("--color-accent").trim(), ink = getComputedStyle(countEl).color;
+    var rest = [phone.querySelector(".ig-av")].concat([].slice.call(phone.querySelectorAll(".ig-st > div")).filter(function(d){ return !d.contains(countEl); }), [countEl.previousElementSibling]);
+    if (ztl) ztl.kill();
+    ztl = gsap.timeline({ onComplete: function(){ gsap.set(countEl, { clearProps: "transform,color" }); gsap.set(rest, { clearProps: "opacity" }); } })
+      .to(veil, { opacity: 1, duration: .45, ease: "power2.out" }, 0)
+      .to(rest, { opacity: .18, duration: .35, ease: "power2.out" }, 0)
+      .to(countEl, { x: dx, y: dy, scale: 4.2, color: gold, duration: .6, ease: "back.out(1.5)" }, 0)
+      .call(function(){ if (window.burst) window.burst(countEl, { radius: 46, count: 26, size: 3 }); }, null, .45)
+      .to({}, { duration: .75 })
+      .to(countEl, { x: 0, y: 0, scale: 1, color: ink, duration: .7, ease: "power3.inOut" })
+      .to(veil, { opacity: 0, duration: .5, ease: "power2.inOut" }, "<0.1")
+      .to(rest, { opacity: 1, duration: .5, ease: "power2.inOut" }, "<");
   }
 
   var counter = { v: 0 };
@@ -1965,15 +2145,16 @@ try { lgnav($("bar")); } catch (e){ var lgb = document.querySelector(".lg-bar");
   html.classList.add("snap");
 })();
 
-/* contadores que rolam quando a tela aparece */
+/* contadores que rolam quando a tela aparece: sobem do zero e, nos de seguidores, estouram no fim (uma vez por vista) */
 (function(){
   var els = document.querySelectorAll("[data-odo]");
-  els.forEach(function(el){ el._final = el.textContent; if (!REDUCE) window.odo(el, el._final.replace(/\d/g, "0")); else window.odo(el, el._final); });
-  if (REDUCE || !("IntersectionObserver" in window)){ els.forEach(function(el){ window.odo(el, el._final); }); return; }
+  els.forEach(function(el){ el._final = el.textContent.trim(); if (!REDUCE) window.rollZero(el, el._final); else window.roll(el, el._final); });
+  if (REDUCE || !("IntersectionObserver" in window)){ els.forEach(function(el){ window.roll(el, el._final, { parado: true }); }); return; }
   var io = new IntersectionObserver(function(es){
     es.forEach(function(e){
-      if (e.isIntersecting){ window.odo(e.target, e.target._final); }
-      else if (e.boundingClientRect.top > 0){ window.odo(e.target, e.target._final.replace(/\d/g, "0")); }
+      var el = e.target;
+      if (e.isIntersecting){ if (!el._shown){ el._shown = true; window.roll(el, el._final, { conta: true, estoura: el.hasAttribute("data-burst") }); } }
+      else if (e.boundingClientRect.top > 0 || e.boundingClientRect.bottom < 0){ el._shown = false; window.rollZero(el, el._final); }
     });
   }, { threshold: .6 });
   els.forEach(function(el){ io.observe(el); });
@@ -2048,9 +2229,12 @@ try { lgnav($("bar")); } catch (e){ var lgb = document.querySelector(".lg-bar");
     var f = wrap(Math.round(ring), n);
     if (f !== front){ front = f; onFront(); }
   }
+  var burstOk = true;
   function onFront(){
     cards.forEach(function(c, i){
-      var on = i === front, v = c.querySelector("video");
+      var on = i === front, v = c.querySelector("video"), rn = c.querySelector(".rc-n");
+      // o numero de seguidores do cartao da frente sobe rolando; o estouro so na primeira vez de cada vista
+      if (on && inView && rn && !REDUCE){ window.roll(rn, (V[i] && V[i].seguidores) || rn._v || rn.textContent, { conta: true, estoura: burstOk }); burstOk = false; }
       c.classList.toggle("front", on); c.setAttribute("aria-hidden", on ? "false" : "true");
       if (on && inView){ if (!v.getAttribute("src")) v.src = v.dataset.src; var p = v.play(); if (p && p.catch) p.catch(function(){}); }
       else if (!v.paused) v.pause();
@@ -2112,7 +2296,7 @@ try { lgnav($("bar")); } catch (e){ var lgb = document.querySelector(".lg-bar");
   rg.querySelectorAll(".rg-btn").forEach(function(b){ b.addEventListener("click", function(){ step(+b.dataset.d); }); });
 
   if ("IntersectionObserver" in window){
-    new IntersectionObserver(function(es){ inView = es[0].isIntersecting; front = -1; paint(); auto(); }, { threshold: .4 }).observe(stage);
+    new IntersectionObserver(function(es){ inView = es[0].isIntersecting; if (!inView) burstOk = true; front = -1; paint(); auto(); }, { threshold: .4 }).observe(stage);
   }
   addEventListener("resize", fit);
   fit();
@@ -2129,7 +2313,7 @@ try { lgnav($("bar")); } catch (e){ var lgb = document.querySelector(".lg-bar");
   var tabs = Array.prototype.slice.call(root.querySelectorAll(".cl-tab")), imgs = Array.prototype.slice.call(root.querySelectorAll(".cl-img")),
       txts = Array.prototype.slice.call(root.querySelectorAll(".cl-t")), numEl = document.getElementById("clN"), i = 0, seen = false, inView = false;
   var G = window.ganho || [];
-  window.odo(numEl, (G[0] || "").replace(/\d/g, "0"));
+  if (!REDUCE) window.rollZero(numEl, G[0] || ""); else window.roll(numEl, G[0] || "");
   function show(n, first){
     var prev = i; i = n;
     tabs.forEach(function(t, k){ t.setAttribute("aria-selected", k === n ? "true" : "false"); t.tabIndex = k === n ? 0 : -1; });
@@ -2140,7 +2324,7 @@ try { lgnav($("bar")); } catch (e){ var lgb = document.querySelector(".lg-bar");
       else { im.classList.add("now"); im.classList.remove("on", "was"); }
     });
     txts.forEach(function(t, k){ t.classList.toggle("on", k === n); t.classList.toggle("was", k === prev && k !== n); t.setAttribute("aria-hidden", k === n ? "false" : "true"); });
-    window.odo(numEl, G[n] || "");
+    if (seen || REDUCE) window.roll(numEl, G[n] || "");
     restart();
   }
   function restart(){
@@ -2161,10 +2345,11 @@ try { lgnav($("bar")); } catch (e){ var lgb = document.querySelector(".lg-bar");
   if ("IntersectionObserver" in window){
     new IntersectionObserver(function(es){
       inView = es[0].isIntersecting;
-      if (inView && !seen){ seen = true; window.odo(numEl, G[i] || "", true); }
+      if (inView && !seen){ seen = true; window.roll(numEl, G[i] || "", { conta: true, estoura: true }); }
+      if (!inView && es[0].boundingClientRect.top > 0){ seen = false; window.rollZero(numEl, G[i] || ""); }
       if (inView) restart(); else root.classList.remove("auto");
     }, { threshold: .45 }).observe(root);
-  } else window.odo(numEl, G[0] || "");
+  } else window.roll(numEl, G[0] || "");
 })();
 </script>
 <script>
@@ -2174,13 +2359,16 @@ try { lgnav($("bar")); } catch (e){ var lgb = document.querySelector(".lg-bar");
    que aparece na tela seguinte, so do tipo escolhido.
    ============================================================ */
 var NOME_CINEMA = "Pulsar Cinema";     // nome do formato em que voce aparece dentro do video
+// o que vem em todo tipo (aparece em cada painel de valor, junto com o que e so daquele tipo)
+var EM_TODOS = [ "Roteiro", "PDF das cenas pra aprovar", "Narração com IA ou com a sua voz", "Trilha sonora", "Legenda gravada no vídeo" ];
 var TIPOS = [
   { id:"anim", nome:"Vídeo Pulsar", palavra:"Animado", curto:"100% animado",
     kind:"100% animado. Cirurgia, o corpo por dentro, doenças e estética.",
     titulo:"Vídeo Pulsar 100% animado", campo:"Vídeo Pulsar (100% animado)",
     desc:"Toda cena é vídeo acontecendo: a cirurgia, o corpo por dentro, a doença, o procedimento estético do começo ao fim. Com narração, trilha e legenda.",
     preco:{ valor:"R$ 550 a R$ 800", sub:"por vídeo", nota:"O valor depende da ideia, do tamanho e da dificuldade do vídeo." },
-    itens:[ "Toda cena é vídeo acontecendo", "Narração, trilha e legenda", "Cirurgia, corpo por dentro, doença e estética" ],
+    itens:[ "100% animado: toda cena é vídeo acontecendo", "Nenhuma cena de imagem parada", "Cirurgia, corpo por dentro, doença e estética" ],
+    mensal:true,
     ex:[ ["cir-lifting","Lifting facial","42 s"], ["cir-colostomia","Colostomia","41 s"], ["cir-verme","Verme no olho","28 s"],
          ["cir-medula","Doar medula","39 s"], ["cir-vesicula","Vesícula e diarreia","37 s"], ["cir-cordao","Cordão e placenta","1,5 mi de views"],
          ["cir-histerectomia","Histerectomia","1 min 45"], ["cir-sleeve","Bariátrica sleeve","59 s"] ] },
@@ -2188,20 +2376,20 @@ var TIPOS = [
     kind:"Mais em conta, pra você postar sempre. Abre com uma cena em vídeo e o resto é imagem com motion.",
     titulo:"Motion + Vídeo", campo:"Motion + Vídeo",
     desc:"Um vídeo mais em conta pra você manter o ritmo de postagem no Instagram. A primeira cena é vídeo de verdade, pra prender nos primeiros segundos; o resto é imagem com motion explicando enquanto a narração fala. Por causa dessa cena de abertura, sai um pouco acima do Pulsar Motion.",
-    preco:{ nota:"Um pouco acima do Pulsar Motion, pela cena de abertura em vídeo.",
+    preco:{ nota:"Um pouco acima do Pulsar Motion, pela cena de abertura em vídeo.", limite:"vídeos de até 45 s",
       pacotes:[ { nome:"15 vídeos", valor:"R$ 1.200", por:"R$ 80 por vídeo" },
                 { nome:"30 vídeos", valor:"R$ 2.160", por:"R$ 72 por vídeo, 10% a menos" } ] },
-    itens:[ "Mais em conta, pra postar sempre", "Abre com uma cena em vídeo", "O resto é imagem com motion" ],
+    itens:[ "Mais em conta, pra postar sempre", "Abre com uma cena em vídeo de verdade", "O resto é imagem com motion (elementos gráficos animados)" ],
     ex:[ ["mv-triangulo","Triângulo do perigo","66 s"], ["mv-vista","Vista escurecendo","28 s"],
          ["mv-espirro","Espirro com sol","29 s"], ["mv-meconio","Mecônio","1 mi de views"] ] },
   { id:"mo", nome:"Pulsar Motion", extra:"(elementos gráficos animados)", palavra:"Motion", curto:"só imagem",
     kind:"Também mais em conta, pra você postar sempre. Aqui toda cena é imagem com motion, sem cena em vídeo.",
     titulo:"Pulsar Motion", campo:"Pulsar Motion (só imagem, elementos gráficos animados)",
     desc:"O jeito mais em conta de manter o seu perfil postando. Diferente do Motion + Vídeo, aqui não tem cena em vídeo: toda cena é imagem, e quem se mexe é o motion, com texto, seta, linha e zoom.",
-    preco:{ nota:"Vídeos de até 45 segundos.", limite:"vídeos de até 45 s",
+    preco:{ nota:"", limite:"vídeos de até 45 s",
       pacotes:[ { nome:"15 vídeos", valor:"R$ 800",   por:"R$ 53,33 por vídeo" },
                 { nome:"30 vídeos", valor:"R$ 1.440", por:"R$ 48 por vídeo, 10% a menos" } ] },
-    itens:[ "O mais em conta, pra postar sempre", "Toda cena é imagem com motion", "Texto, seta, linha e zoom animados" ],
+    itens:[ "O mais em conta, pra postar sempre", "Toda cena é imagem com motion (elementos gráficos animados)", "Nenhuma cena em vídeo: quem se mexe é o texto, a seta, a linha e o zoom" ],
     ex:[ ["mo-soluco","Soluço","28 s"], ["mo-aguaviva","Água-viva","30 s"],
          ["mo-tranco","Tranco ao dormir","28 s"], ["mo-hioide","Hioide","52 s"] ] },
   { id:"cine", nome:NOME_CINEMA, palavra:"Cinema", curto:"você no vídeo",
@@ -2209,7 +2397,7 @@ var TIPOS = [
     titulo:NOME_CINEMA, campo:NOME_CINEMA + " (você dentro do vídeo)",
     desc:"Você aparece dentro da história: o coração em holograma que vira real, o cérebro nas suas mãos, o trombo que viaja da perna até o pulmão.",
     preco:{ valor:"Valor combinado pela ideia", nota:"Fica acima do Vídeo Pulsar. Me conta a ideia e eu te passo o valor fechado." },
-    itens:[ "Você aparece dentro da história", "Coração em holograma, cérebro nas suas mãos", "O formato mais completo" ],
+    itens:[ "Você aparece dentro do vídeo, na história", "Coração em holograma, cérebro nas suas mãos", "O formato mais completo" ],
     ex:[ ["pr-infarto","Infarto","35 s"], ["pr-avc","AVC","41 s"], ["pr-embolia","Embolia no avião","33 s"] ] }
 ];
 /* ==================== FIM DOS TIPOS ==================== */
@@ -2292,7 +2480,7 @@ var TIPOS = [
     setPrice(k.valor, true);
     $("ppPer").textContent = k.por; $("ppPer").hidden = false;
   }
-  function renderPrice(anim){
+  function renderPrice(anim, dir){
     var t = TIPOS[A], p = t.preco;
     $("ppName").textContent = t.nome; $("ppKind").textContent = t.kind;
     $("ppCardN").innerHTML = t.nome + "<small>" + (t.extra || t.curto) + "</small>";
@@ -2301,10 +2489,38 @@ var TIPOS = [
     var val = p.pacotes ? p.pacotes[PK].valor : p.valor, per = p.pacotes ? p.pacotes[PK].por : (p.sub || "");
     setPrice(val, anim);
     $("ppPer").textContent = per; $("ppPer").hidden = !per;
-    $("ppNote").textContent = p.nota;
+    $("ppNote").textContent = p.nota || ""; $("ppNoteP").hidden = !p.nota;
     $("ppFeat").innerHTML = t.itens.map(function(s){ return '<li><i>' + OK + '</i>' + s + '</li>'; }).join("");
-    if (anim && !reduce){ var b = $("ppBody"); b.classList.remove("swap"); void b.offsetWidth; b.classList.add("swap"); }
+    $("ppChips").innerHTML = EM_TODOS.concat(p.limite ? [p.limite.charAt(0).toUpperCase() + p.limite.slice(1)] : []).map(function(s){ return "<li>" + s + "</li>"; }).join("");
+    $("ppMonth").hidden = !t.mensal;
+    tabs();
+    if (anim && !reduce){ var b = $("ppBody"), c = dir > 0 ? "swap-l" : dir < 0 ? "swap-r" : "swap"; b.classList.remove("swap", "swap-l", "swap-r"); void b.offsetWidth; b.classList.add(c); }
   }
+  /* ---------- trocar o tipo aqui mesmo, de lado: abas, setas e arrastar o cartao ---------- */
+  var tabEls = [].slice.call(document.querySelectorAll(".pp-tab")), thumb = $("ppSwTh");
+  tabEls[3].lastElementChild.textContent = NOME_CINEMA.split(" ").slice(1).join(" ") || NOME_CINEMA;
+  function tabs(){
+    tabEls.forEach(function(b, k){ b.setAttribute("aria-selected", k === A ? "true" : "false"); b.tabIndex = k === A ? 0 : -1; });
+    $("ppCard").setAttribute("aria-labelledby", tabEls[A].id);
+    var on = tabEls[A]; thumb.style.width = on.offsetWidth + "px"; thumb.style.transform = "translateX(" + on.offsetLeft + "px)";
+  }
+  tabEls.forEach(function(b, k){
+    b.addEventListener("click", function(){ escolhe(k); });
+    b.addEventListener("keydown", function(e){
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft"){ e.preventDefault(); var m = (A + (e.key === "ArrowRight" ? 1 : -1) + 4) % 4; escolhe(m); tabEls[m].focus(); }
+    });
+  });
+  addEventListener("resize", tabs);
+  if (window.ResizeObserver) new ResizeObserver(tabs).observe($("ppSw"));
+  (function(){
+    var card = $("ppCard"), sw = null;
+    card.addEventListener("pointerdown", function(e){ if (e.pointerType === "mouse" && e.button !== 0) return; sw = { x: e.clientX, y: e.clientY }; });
+    card.addEventListener("pointerup", function(e){
+      if (!sw) return; var dx = e.clientX - sw.x, dy = e.clientY - sw.y; sw = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) escolhe((A + (dx < 0 ? 1 : 3)) % 4);
+    });
+    card.addEventListener("pointercancel", function(){ sw = null; });
+  })();
   $("ppCta").addEventListener("click", function(e){
     e.preventDefault();
     toast("Anotado: " + TIPOS[A].nome);
@@ -2348,8 +2564,9 @@ var TIPOS = [
   addEventListener("resize", moreMask);
 
   /* ---------- trocar o tipo ---------- */
-  function pick(n){
+  function pick(n, dir){
     if (n === A) return;
+    if (dir == null) dir = ((n - A + 4) % 4) <= 2 ? 1 : -1;
     A = n; EX = 0; PK = 0;
     var t = TIPOS[n];
     root.setAttribute("data-t", t.id);
@@ -2357,9 +2574,11 @@ var TIPOS = [
     if (window.chroma) window.chroma(names[n]);
     $("tpKind").textContent = t.kind; $("tpDesc").textContent = t.desc;
     thumbs(); setStage(); sweep();
-    renderPrice(true);
+    renderPrice(true, dir);
     if (window.chroma) window.chroma($("ppHt"), 200);
   }
+  // escolher um tipo pelo painel de valor: a pilha de vidro e o video grande acompanham
+  function escolhe(n){ if (n === A) return; var d = n === (A + 1) % 4 ? 1 : n === (A + 3) % 4 ? -1 : (n > A ? 1 : -1); pick(n, d); order = orderFor(A); lay(); }
 
   /* ---------- a pilha de vidro (Card Shuffle Deck): mostra os PROXIMOS ---------- */
   var pile = $("tpPile"), cards = Array.prototype.slice.call(pile.querySelectorAll(".pc"));
