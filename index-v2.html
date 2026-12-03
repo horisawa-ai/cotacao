@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0A0B0D">
 <title>Cotação de vídeo</title>
 <meta name="description" content="Monte sua cotação de vídeo. Roteiro, produção e edição, do tema ao arquivo pronto pra postar.">
@@ -29,7 +29,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230A0B0D'/><circle cx='16' cy='16' r='6' fill='%23F5C542'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Figtree:wght@400..800&display=swap">
 <script>document.documentElement.classList.add("js")</script>
 <style>
 /* Hallmark · shape: Narrative Workflow, one screen at a time · genre: atmospheric · theme: brand · redesign: full · job: quote request (types, the chosen type's price, form, WhatsApp, floating liquid-glass bar, edge scroll ruler)
@@ -98,7 +98,7 @@
   --shadow-phglass:inset 0 0 0 1px oklch(98% 0.005 90 / 0.04),inset 0 10px 20px oklch(3% 0.003 85 / 0.35),inset 0 -8px 16px oklch(3% 0.003 85 / 0.28);
   --pt-3:3px; --pt-5:5px; --pt-6:6px; --pt-7:7px; --pt-10:10px; --pt-11:11px; --pt-14:14px; --pt-17:17px; --pt-18:18px; --pt-32:32px; --pt-52:52px;
   --font-ig:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;
-  --ig-bg:oklch(5% 0.003 260); --ig-ink:oklch(96.5% 0.003 260); --ig-mute:oklch(66% 0.004 260); --ig-line:oklch(22% 0.004 260); --ig-line-2:oklch(36% 0.004 260); --ig-btn:oklch(27% 0.005 260); --ig-blue:oklch(54% 0.2 255); --ig-verified:oklch(65% 0.165 254); --ig-link:oklch(88% 0.05 245); --ig-bolt:oklch(85% 0.17 90);
+  --ig-bg:oklch(5% 0.003 260); --ig-ink:oklch(96.5% 0.003 260); --ig-mute:oklch(66% 0.004 260); --ig-line:oklch(22% 0.004 260); --ig-line-2:oklch(36% 0.004 260); --ig-btn:oklch(27% 0.005 260); --ig-blue:oklch(54% 0.2 255); --ig-verified:oklch(65% 0.165 254); --gl-fill-1:oklch(100% 0 0 / 0.13); --gl-fill-2:oklch(100% 0 0 / 0.04); --gl-edge:oklch(100% 0 0 / 0.24); --gl-shine:oklch(100% 0 0 / 0.38); --gl-grid:oklch(100% 0 0 / 0.08); --gr-gold:oklch(84% 0.155 88); --gr-gold-0:oklch(84% 0.155 88 / 0); --gr-gold-1:oklch(84% 0.155 88 / 0.32); --gr-halo:oklch(84% 0.155 88 / 0.28); --ig-link:oklch(88% 0.05 245); --ig-bolt:oklch(85% 0.17 90);
   --ig-ring:linear-gradient(45deg,oklch(86% 0.16 85),oklch(66% 0.21 35),oklch(55% 0.22 355));
   --shadow-ig-txt:0 1px 2px oklch(3% 0.003 85 / 0.55);
   --gcta-shimmer:oklch(94% 0.08 92 / 0.85); --gcta-bg:oklch(84% 0.155 88 / 0.1); --gcta-av-ring:oklch(96% 0.012 90 / 0.14);
@@ -122,6 +122,7 @@
   --grad-band:radial-gradient(closest-side,var(--tint-accent-2),transparent);
   --ig-veil-1:oklch(20% 0.04 85 / 0.55); --ig-veil-2:oklch(5% 0.003 260 / 0.88);
   --bg-dot:oklch(84% 0.155 88 / 0.09); --bg-dot-lit:oklch(90% 0.12 90 / 0.5); --bg-glow:oklch(84% 0.155 88 / 0.075); --bg-glow-2:oklch(72% 0.15 80 / 0.05); --bg-gap:28px;
+  --font-motion:"Figtree",ui-sans-serif,system-ui,sans-serif; --md-yel:oklch(88% 0.165 102); --md-line:oklch(100% 0 0 / 0.86);
   --font-display:"Schibsted Grotesk",ui-sans-serif,system-ui,sans-serif; --font-body:"Schibsted Grotesk",ui-sans-serif,system-ui,sans-serif;
   --radius-card:22px; --radius-in:14px; --radius-pill:999px; --rule-hair:1px;
   --tracking-display:-0.03em; --tracking-figure:-0.05em;
@@ -136,6 +137,9 @@
 html,body{overflow-x:clip}
 html{-webkit-text-size-adjust:100%;scrollbar-color:var(--color-rule-2) var(--color-paper)}
 html.snap{scroll-snap-type:y mandatory}
+html{touch-action:pan-x pan-y}
+.scr,.foot,.pin-spacer,.ch-stop{scroll-snap-stop:always}
+.ch-stop{position:absolute;left:0;width:1px;height:1px;pointer-events:none;scroll-snap-align:start}
 body{margin:0;background:var(--color-paper);color:var(--color-ink);font-family:var(--font-body);font-size:var(--text-md);line-height:1.5;-webkit-font-smoothing:antialiased;caret-color:var(--color-accent);font-optical-sizing:auto}
 ::selection{background:var(--tint-accent-2);color:var(--color-ink)}
 :focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}
@@ -173,7 +177,7 @@ button{cursor:pointer}
 @media (prefers-reduced-transparency:reduce){.bg-lit,.bg-grain{display:none}}
 
 /* cada tela: uma pagina so, encaixada na rolagem */
-.scr{position:relative;min-height:100vh;min-height:100svh;min-height:100dvh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;
+.scr{position:relative;min-height:100vh;min-height:100svh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;
   padding:var(--scr-top) 0 var(--bar-space);overflow:clip}
 .scr>.container{flex:none}
 .nm-grid,.fn-grid,.deal-grid,.faq-grid,.vr-hd{grid-template-columns:minmax(0,1fr)}
@@ -201,7 +205,11 @@ button{cursor:pointer}
 .od{position:relative;display:inline-flex;align-items:flex-start;white-space:nowrap}
 .rd-c{display:inline-grid;overflow:hidden;height:1.06em;line-height:1.06;vertical-align:top;font-variant-numeric:tabular-nums}
 .rd-c>span{grid-area:1/1;display:block}
-.rd-x{display:inline-block;height:1.06em;line-height:1.06;white-space:pre}
+.od-w{position:relative;display:inline-block;height:1.1em;line-height:1.1;vertical-align:top;clip-path:inset(0 -0.3em)}
+.od-f{visibility:hidden}
+.od-s{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;align-items:center;will-change:transform}
+.od-s>span{display:block;height:1.1em}
+.rd-x,.od-t{display:inline-block;height:1.1em;line-height:1.1;white-space:pre}
 
 /* ============================================================
    HERO CINEMATOGRAFICO (porte do "Cinematic Landing Hero",
@@ -306,6 +314,22 @@ button{cursor:pointer}
 .ig-grid{flex:1 1 0;min-height:0;overflow:hidden;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:var(--space-3xs);margin-top:var(--space-3xs)}
 .ig-grid span{position:relative;overflow:hidden}
 .ig-grid img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+/* o grafico de vidro: o numero de seguidores sai do perfil, vira uma curva que sobe de 0 ate 159 mil e volta pro lugar
+   (referencia: "Peak Chart", louisstudios, 21st.dev 44670, em vidro liquido) */
+.gr{position:absolute;z-index:3;left:26px;right:26px;top:214px;padding:28px 28px 20px;border-radius:34px;visibility:hidden;opacity:0;
+  background:linear-gradient(160deg,var(--gl-fill-1),var(--gl-fill-2));-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
+  font-family:var(--font-ig);color:var(--ig-ink);will-change:transform,opacity}
+.gr::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px var(--gl-edge),inset 0 1px 0 var(--gl-shine)}
+.gr-hd{display:flex;justify-content:space-between;font-size:15px;color:var(--ig-mute)}
+.gr-at{font-weight:600;color:var(--ig-ink)}
+.gr-v{display:block;margin:var(--space-xs) 0 var(--space-md);font-size:58px;font-weight:700;line-height:1;letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
+.gr-svg{display:block;width:100%;height:170px;overflow:visible}
+.gr-grid{fill:none;stroke:var(--gl-grid);stroke-width:1}
+.gr-area{fill:url(#grFill)}
+.gr-line{fill:none;stroke:var(--gr-gold);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.gr-dot{fill:var(--gr-gold)}
+.gr-halo{fill:var(--gr-halo)}
+.gr-ax{display:flex;justify-content:space-between;margin-top:var(--space-sm);font-size:13px;color:var(--ig-mute)}
 .ig-veil{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(70% 45% at 50% 50%,var(--ig-veil-1),var(--ig-veil-2))}
 .ig-tb{flex:none;height:84px;display:flex;justify-content:space-around;align-items:flex-start;padding:var(--pt-11) var(--space-sm) 0;background:var(--ig-bg);box-shadow:0 -1px 0 var(--ig-line)}
 .ig-tb svg{width:28px;height:28px}
@@ -397,7 +421,7 @@ html:not(.js) .rg-btns{display:none}
 .rg.live .rg-hub{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
 .rg.live .rc{position:absolute;left:0;top:0;width:var(--cw,220px);flex:none;backface-visibility:hidden;will-change:transform,opacity;cursor:pointer}
 .rc-play{position:absolute;left:50%;top:50%;z-index:3;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;display:grid;place-items:center;
-  background:var(--color-veil);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px var(--glass-hi-2);opacity:0;transition:opacity var(--dur-short) var(--ease-out);pointer-events:none}
+  background:var(--color-scrim);box-shadow:inset 0 0 0 1px var(--glass-hi-2);opacity:0;transition:opacity var(--dur-short) var(--ease-out);pointer-events:none}
 .rc-play svg{width:20px;height:20px;margin-left:var(--space-2xs)}
 .rc.front .rc-play{opacity:1}
 .rg.live .rc figcaption{transition:opacity var(--dur-long) var(--ease-out)}
@@ -515,7 +539,7 @@ html:not(.js) .cl-tn{display:block}
 .tp-card::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:var(--grad-sheen);transform:translateX(-120%)}
 .tp-card.go::after{transform:translateX(120%);transition:transform 1.1s var(--ease-in-out)}
 .tp-play{position:absolute;right:var(--space-xs);top:var(--space-xs);z-index:3;display:flex;align-items:center;gap:var(--space-2xs);padding:var(--space-2xs) var(--space-sm);border-radius:var(--radius-pill);
-  font-size:var(--text-xs);font-weight:600;color:var(--color-ink);background:var(--color-veil);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  font-size:var(--text-xs);font-weight:600;color:var(--color-ink);background:var(--color-scrim)}
 .tp-play svg{width:12px;height:12px}
 .tp-refl{position:absolute;left:0;right:0;top:94%;height:9%;border-radius:var(--radius-card);overflow:hidden;opacity:.12;transform:scaleY(-1);pointer-events:none;
   -webkit-mask-image:linear-gradient(to top,transparent 30%,black 100%);mask-image:linear-gradient(to top,transparent 30%,black 100%)}
@@ -526,7 +550,7 @@ html:not(.js) .cl-tn{display:block}
 .tp-pile{--pw:min(78%,150px);position:relative;width:var(--pw);aspect-ratio:9/19.5;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;border-radius:var(--radius-card)}
 .tp-pile:active{cursor:grabbing}
 .pc{position:absolute;inset:0;display:flex;flex-direction:column;gap:var(--space-xs);padding:var(--space-xs);border-radius:var(--radius-card);
-  background:var(--glass-fill);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);box-shadow:var(--shadow-glass);
+  background:linear-gradient(var(--glass-fill),var(--glass-fill)),var(--color-paper-2);box-shadow:var(--shadow-glass);
   transform-origin:50% 60%;transition:transform 340ms var(--ease-out),opacity var(--dur-short) var(--ease-out);will-change:transform}
 .pc.drag{transition:none}
 .pc:nth-child(1){z-index:50;transform:translate(-6px,0) rotate(-6deg)}
@@ -752,7 +776,7 @@ details[open]>summary .plus{transform:rotate(45deg)}
 /* ============================================================
    RODAPE
    ============================================================ */
-.foot{scroll-snap-align:start;min-height:100svh;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--scr-top) 0 calc(var(--bar-space) + var(--space-xl));border-top:var(--rule-hair) solid var(--color-rule)}
+.foot{scroll-snap-align:start;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--scr-top) 0 calc(var(--bar-space) + var(--space-xl));border-top:var(--rule-hair) solid var(--color-rule)}
 .foot .mark{display:block;font-size:clamp(3rem,9vw,7.5rem);line-height:1;letter-spacing:-0.05em}
 .foot-row{display:grid;gap:var(--space-lg);margin-top:var(--space-xl)}
 @media (min-width:48rem){.foot-row{grid-template-columns:minmax(0,1fr) auto;align-items:end}}
@@ -768,19 +792,19 @@ details[open]>summary .plus{transform:rotate(45deg)}
    ============================================================ */
 .gcta{--spread:90deg;--speed:4s;--cut:1px;position:relative;isolation:isolate;display:inline-flex;max-width:100%;min-width:0;padding:0;border:0;border-radius:var(--radius-pill);
   font:inherit;color:var(--color-accent-hi);text-decoration:none;background:none;cursor:pointer;transition:transform var(--dur-short) var(--ease-out)}
-.gcta::after{content:"";position:absolute;z-index:-1;inset:10% 4% -6%;border-radius:inherit;background:var(--glow-gcta);filter:blur(18px);opacity:.55;pointer-events:none;transition:opacity var(--dur-long) var(--ease-out),transform var(--dur-long) var(--ease-out)}
+.gcta::after{content:"";position:absolute;z-index:-1;inset:-30% -8% -40%;border-radius:inherit;background:var(--glow-gcta);opacity:.55;pointer-events:none;transition:opacity var(--dur-long) var(--ease-out),transform var(--dur-long) var(--ease-out)}
 .gcta:hover{transform:scale(1.03)}
 .gcta:hover::after{opacity:.9;transform:scale(1.08)}
 .gcta:active{transform:scale(.98)}
 .gcta:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}
 .gcta:disabled{opacity:.55;cursor:not-allowed}
-.gcta-ring{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
-.gcta-ring::before{content:"";position:absolute;inset:-200%;background:var(--grad-gcta-ring);animation:gctaSpin var(--speed) linear infinite paused}
-.gcta-bg{position:absolute;inset:var(--cut);border-radius:inherit;background:var(--gcta-bg);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.gcta-ring{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;contain:paint}
+.gcta-ring::before{content:"";position:absolute;inset:-200%;background:var(--grad-gcta-ring);animation:gctaSpin var(--speed) linear infinite paused;will-change:transform}
+.gcta-bg{position:absolute;inset:var(--cut);border-radius:inherit;background:var(--gcta-bg)}
 .gcta-in{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:var(--space-sm);width:100%;min-width:0;min-height:50px;padding:var(--space-xs) var(--space-md) var(--space-xs) var(--space-xs);border-radius:inherit;overflow:hidden;font-size:var(--text-md);font-weight:600;letter-spacing:-0.01em;line-height:1.2}
 .gcta-in>*{position:relative;z-index:1}
-.gcta-in::before{content:"";position:absolute;z-index:0;inset:-50%;background:var(--grad-gcta-beam);animation:gctaSpin 4s linear infinite paused}
-.gcta-in::after{content:"";position:absolute;z-index:0;inset:1px;border-radius:inherit;background:var(--grad-gcta-fill);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.gcta-in::before{content:"";position:absolute;z-index:0;inset:-50%;background:var(--grad-gcta-beam);animation:gctaSpin 4s linear infinite paused;will-change:transform}
+.gcta-in::after{content:"";position:absolute;z-index:0;inset:1px;border-radius:inherit;background:var(--grad-gcta-fill)}
 .gcta-av{position:relative;flex:none;width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:50% 35%;box-shadow:0 0 0 2px var(--gcta-av-ring)}
 .gcta-t{position:relative;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gcta-ic{position:relative;flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--tint-accent);color:var(--color-accent-hi)}
@@ -915,18 +939,20 @@ details[open]>summary .plus{transform:rotate(45deg)}
 .md-stage::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--grad-md-stage)}
 .md-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .md-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:var(--shadow-md-ln)}
-.md-ln{fill:none;stroke:var(--color-white);stroke-width:3;stroke-linecap:round}
-.md-rg{fill:none;stroke:var(--color-white);stroke-width:3}
-.md-dt{fill:var(--color-white)}
-.md-ul{position:absolute;left:8%;right:8%;bottom:-0.28em;height:max(1.5px,0.08em);border-radius:1px;background:var(--color-amber);transform-origin:0 50%}
-.md-lb{position:absolute;font-size:6cqw;font-weight:700;line-height:1.1;letter-spacing:-0.01em;white-space:nowrap;color:var(--color-white);text-shadow:var(--shadow-md-txt);transform-origin:50% 100%}
-.md-lb i{font-style:normal;color:var(--color-amber)}
-.md-lb.am{color:var(--color-amber)}
-.md-lb.big{font-size:9.6cqw;font-weight:800;letter-spacing:-0.02em;text-transform:uppercase;color:var(--color-amber);transform-origin:0 50%}
+.md-ln{fill:none;stroke:var(--md-line);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.md-rg{fill:none;stroke:var(--md-line);stroke-width:1.5}
+.md-dt{fill:var(--md-line)}
+.md-ul{display:none}
+.md-lb{position:absolute;font-family:var(--font-motion);font-size:4.3cqw;font-weight:600;line-height:1.1;letter-spacing:-0.005em;white-space:nowrap;color:var(--color-white);text-shadow:var(--shadow-md-txt);transform-origin:50% 100%}
+.md-lb i{font-style:normal;color:var(--md-yel)}
+.md-lb.big{display:grid;justify-items:start;font-size:5.2cqw;font-weight:800;letter-spacing:0.01em;text-transform:uppercase;color:var(--md-yel);transform-origin:0 50%}
+.md-lb.big small{font-size:3.4cqw;font-weight:500;letter-spacing:0;text-transform:none;color:var(--color-white);opacity:.85;margin-top:0.15em}
 .md-lb.a-b{translate:-50% -100%}
 .md-lb.a-bl{translate:0 -100%;transform-origin:0 100%}
 .md-lb.a-l{translate:0 -50%;transform-origin:0 50%}
-.md-wm{position:absolute;translate:-50% -100%;font-size:4.2cqw;font-weight:600;letter-spacing:0.01em;color:var(--color-white);opacity:.9;text-shadow:var(--shadow-md-txt)}
+.md-wm{position:absolute;translate:-50% -100%;display:flex;align-items:center;gap:0.45em;font-family:var(--font-motion);font-size:3.3cqw;font-weight:400;white-space:nowrap;color:var(--color-white);opacity:.9;text-shadow:var(--shadow-md-txt)}
+.md-wm b{font-weight:700}
+.md-wm-s{width:1px;height:1em;background:currentColor;opacity:.6}
 .md-step{display:flex;gap:var(--space-sm)}
 .md-step span{display:flex;align-items:center;gap:var(--space-2xs);font-size:var(--text-xs);font-weight:600;color:var(--color-muted)}
 .md-step span::before{content:"";width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--color-rule-2)}
@@ -959,11 +985,11 @@ details[open]>summary .plus{transform:rotate(45deg)}
    video grande e a pilha de vidro dividindo a largura toda e
    esticando ate o fim; linha 3 os exemplos; linha 4, sempre no
    mesmo lugar logo acima da barra, o botao pro valor.
-   A tela mede a altura real do Safari (dvh), entao a proxima tela
+   A tela mede a altura fixa da tela (svh), sem mudar quando a barra do Safari some, e a proxima tela
    nao aparece embaixo da barra nem sobra faixa vazia.
    ============================================================ */
 @media (max-width:39.99rem){
-  .tp.scr{height:100svh;height:100dvh;min-height:0;justify-content:flex-start;padding-top:calc(var(--space-sm) + env(safe-area-inset-top));padding-bottom:calc(var(--dock-h) + var(--space-sm) + var(--space-sm) + env(safe-area-inset-bottom))}
+  .tp.scr{height:100svh;min-height:0;justify-content:flex-start;padding-top:calc(var(--space-sm) + env(safe-area-inset-top));padding-bottom:calc(var(--dock-h) + var(--space-sm) + var(--space-sm) + env(safe-area-inset-bottom))}
   .tp.scr>.container{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   .tp-grid{flex:1 1 auto;min-height:0;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;column-gap:var(--space-sm);row-gap:var(--space-sm);align-items:stretch}
   .tp-head{grid-row:1;gap:var(--space-2xs)}
@@ -992,7 +1018,7 @@ details[open]>summary .plus{transform:rotate(45deg)}
   .tp-exl{font-size:var(--text-xs);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   /* o botao pro valor: secundario, centrado, sempre no mesmo lugar logo acima da barra */
   .tp-go{grid-row:4;justify-self:center;align-self:end;min-height:44px;min-width:0;padding:0 var(--space-md) 0 var(--space-lg);gap:var(--space-xs);font-size:var(--text-sm);font-weight:600;color:var(--color-ink);
-    background:var(--gcta-bg);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px var(--tint-accent-3),inset 0 1px 0 var(--glass-hi-2)}
+    background:var(--gcta-bg);box-shadow:inset 0 0 0 1px var(--tint-accent-3),inset 0 1px 0 var(--glass-hi-2)}
   .tp-go i{width:auto;height:auto;background:none;color:var(--color-accent)}
   .tp-go i svg{width:16px;height:16px;animation:tpGo 2.4s var(--ease-in-out) 3}
   .tp-go:hover{transform:none;box-shadow:inset 0 0 0 1px var(--color-accent),inset 0 1px 0 var(--glass-hi-2)}
@@ -1139,6 +1165,19 @@ html:not(.js) .gcta-sw .s2{display:none}
                       <span><img src="assets/ig-11.jpg" alt="" width="300" height="532"></span>
                     </div>
                     <div class="ig-veil" id="chVeil"></div>
+                    <div class="gr" id="chGr" aria-hidden="true">
+                      <div class="gr-hd"><span class="gr-k">seguidores</span><span class="gr-at">@pulsar.science</span></div>
+                      <b class="gr-v" id="chGrV">0</b>
+                      <svg class="gr-svg" viewBox="0 -6 384 170" preserveAspectRatio="none">
+                        <defs><linearGradient id="grFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--gr-gold-1)"/><stop offset="1" stop-color="var(--gr-gold-0)"/></linearGradient>
+                        <clipPath id="grClip"><rect id="grRev" x="0" y="-6" width="0" height="176"/></clipPath></defs>
+                        <path class="gr-grid" d="M0 16H384M0 61H384M0 106H384M0 150H384"/>
+                        <path class="gr-area" clip-path="url(#grClip)" d="M0.0 150.0 C3.6 150.0 14.2 150.0 21.3 149.8 C28.4 149.7 35.6 149.5 42.7 149.1 C49.8 148.8 56.9 148.3 64.0 147.7 C71.1 147.2 78.2 146.6 85.3 145.8 C92.4 145.0 99.6 144.1 106.7 143.0 C113.8 141.8 120.9 140.5 128.0 139.2 C135.1 137.9 142.2 137.0 149.3 135.3 C156.4 133.7 163.6 131.4 170.7 129.2 C177.8 127.1 184.9 124.9 192.0 122.4 C199.1 119.8 206.2 116.3 213.3 114.1 C220.4 111.9 227.6 111.5 234.7 108.9 C241.8 106.3 248.9 101.7 256.0 98.5 C263.1 95.3 270.2 94.1 277.3 89.7 C284.4 85.3 291.6 77.0 298.7 72.0 C305.8 67.1 312.9 63.0 320.0 59.9 C327.1 56.8 334.2 59.1 341.3 53.4 C348.4 47.7 355.6 31.9 362.7 25.7 C369.8 19.5 380.4 17.6 384.0 16.0 L384 150 L0 150Z"/>
+                        <path class="gr-line" id="grLine" d="M0.0 150.0 C3.6 150.0 14.2 150.0 21.3 149.8 C28.4 149.7 35.6 149.5 42.7 149.1 C49.8 148.8 56.9 148.3 64.0 147.7 C71.1 147.2 78.2 146.6 85.3 145.8 C92.4 145.0 99.6 144.1 106.7 143.0 C113.8 141.8 120.9 140.5 128.0 139.2 C135.1 137.9 142.2 137.0 149.3 135.3 C156.4 133.7 163.6 131.4 170.7 129.2 C177.8 127.1 184.9 124.9 192.0 122.4 C199.1 119.8 206.2 116.3 213.3 114.1 C220.4 111.9 227.6 111.5 234.7 108.9 C241.8 106.3 248.9 101.7 256.0 98.5 C263.1 95.3 270.2 94.1 277.3 89.7 C284.4 85.3 291.6 77.0 298.7 72.0 C305.8 67.1 312.9 63.0 320.0 59.9 C327.1 56.8 334.2 59.1 341.3 53.4 C348.4 47.7 355.6 31.9 362.7 25.7 C369.8 19.5 380.4 17.6 384.0 16.0"/>
+                        <circle class="gr-halo" id="grHalo" cx="0" cy="150" r="13"/><circle class="gr-dot" id="grDot" cx="0" cy="150" r="5.5"/>
+                      </svg>
+                      <div class="gr-ax"><span>conta nova</span><span>hoje</span></div>
+                    </div>
                     <div class="ig-tb">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3.5 10.2 12 3.4l8.5 6.8V20a1 1 0 0 1-1 1H15v-6.2H9V21H4.5a1 1 0 0 1-1-1z"/></svg>
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4.5"/><path d="M3.4 8.2h17.2M8.6 3.2l3 5M14.4 3.2l3 5"/><path d="M10.2 11.6v5.2l4.4-2.6z" fill="currentColor"/></svg>
@@ -1488,16 +1527,16 @@ html:not(.js) .gcta-sw .s2{display:none}
     <div class="md-stage" id="mdStage">
       <img class="md-img" id="mdImg" src="assets/motion-hernia-img.jpg" alt="Disco da coluna em 3D, com o gel escapando por uma fissura em direção à raiz do nervo" width="720" height="1274" loading="lazy" decoding="async">
       <svg class="md-svg" viewBox="0 0 720 1274" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <g class="md-k" data-k="0"><path class="md-ln" d="M500 300 L520 182"/><circle class="md-rg" cx="500" cy="300" r="9"/><circle class="md-dt" cx="500" cy="300" r="3.5"/></g>
-        <g class="md-k" data-k="1"><path class="md-ln" d="M286 598 L170 462"/><circle class="md-rg" cx="286" cy="598" r="9"/><circle class="md-dt" cx="286" cy="598" r="3.5"/></g>
-        <g class="md-k" data-k="2"><path class="md-ln" d="M336 656 L410 690"/><circle class="md-rg" cx="336" cy="656" r="9"/><circle class="md-dt" cx="336" cy="656" r="3.5"/></g>
-        <g class="md-k" data-k="3"><path class="md-ln" d="M228 862 L370 904"/><circle class="md-rg" cx="228" cy="862" r="9"/><circle class="md-dt" cx="228" cy="862" r="3.5"/></g>
+        <g class="md-k" data-k="0"><path class="md-ln" d="M500 300 V206"/><circle class="md-rg" cx="500" cy="300" r="6.5"/><circle class="md-dt" cx="500" cy="300" r="2.4"/></g>
+        <g class="md-k" data-k="1"><path class="md-ln" d="M286 598 L214 526 H92"/><circle class="md-rg" cx="286" cy="598" r="6.5"/><circle class="md-dt" cx="286" cy="598" r="2.4"/></g>
+        <g class="md-k" data-k="2"><path class="md-ln" d="M336 656 L384 690 H446"/><circle class="md-rg" cx="336" cy="656" r="6.5"/><circle class="md-dt" cx="336" cy="656" r="2.4"/></g>
+        <g class="md-k" data-k="3"><path class="md-ln" d="M228 862 L282 904 H372"/><circle class="md-rg" cx="228" cy="862" r="6.5"/><circle class="md-dt" cx="228" cy="862" r="2.4"/></g>
       </svg>
-      <span class="md-lb a-b am" data-k="0" style="left:72.2%;top:14%">anel fibroso</span>
-      <span class="md-lb a-bl" data-k="1" style="left:6.4%;top:35.8%">núcleo pulposo <i>· o gel</i></span>
-      <span class="md-lb a-l big" data-k="2" style="left:58%;top:54.3%">Hérnia</span>
-      <span class="md-lb a-l" data-k="3" style="left:52.4%;top:71%">raiz do nervo</span>
-      <span class="md-wm" id="mdWm" style="left:50%;top:94.6%">pulsar.science<i class="md-ul" id="mdUl"></i></span>
+      <span class="md-lb a-b" data-k="0" style="left:69.4%;top:15.6%"><i>anel</i> fibroso</span>
+      <span class="md-lb a-bl" data-k="1" style="left:12.8%;top:40.6%">núcleo <i>pulposo</i></span>
+      <span class="md-lb a-l big" data-k="2" style="left:63.2%;top:54.2%">Hérnia<small>o gel escapou</small></span>
+      <span class="md-lb a-l" data-k="3" style="left:52.6%;top:71%">raiz do <i>nervo</i></span>
+      <span class="md-wm" id="mdWm" style="left:50%;top:93.4%"><b>Renan Horisawa</b><span class="md-wm-s" aria-hidden="true"></span>pulsar.science<i class="md-ul" id="mdUl"></i></span>
     </div>
     <div class="md-step" aria-hidden="true"><span class="on" id="mdS1">Só o motion</span><span id="mdS2">Motion sobre a imagem</span></div>
     <div class="md-cap" aria-live="polite">
@@ -1601,6 +1640,7 @@ window.arq = function(k, ext){ var v = window.VERSAO[k]; return "assets/" + k + 
   function render(el, str, anim, up){
     var box = el._rd;
     if (!box){ el.textContent = ""; var sr = document.createElement("span"); sr.className = "vh"; el.appendChild(sr); el._sr = sr; box = document.createElement("span"); box.setAttribute("aria-hidden", "true"); box.style.display = "contents"; el.appendChild(box); el._rd = box; el._cells = {}; }
+    [].slice.call(box.querySelectorAll(".od-t,.od-w,.od-x")).forEach(function(n){ n.remove(); });
     var cells = el._cells, keep = {}, L = str.length, list = [];
     for (var i = 0; i < L; i++){
       var ch = str[i], k = "k" + (L - 1 - i), c = cells[k];
@@ -1656,18 +1696,36 @@ window.arq = function(k, ext){ var v = window.VERSAO[k]; return "assets/" + k + 
     clearTimeout(el._rdT); el._rdN = (el._rdN || 0) + 1; var my = el._rdN;
     var P = parse(text);
     if (RM || !P || o.parado){ render(el, text, false); if (o.feito) o.feito(); return; }
-    if (!o.conta){ var prev = el._rdV; render(el, text, true, prev == null || P.val >= prev); el._rdV = P.val; if (o.estoura) setTimeout(function(){ if (el._rdN === my) window.burst(el); }, 450); return; }
-    var steps = [], N = 16, last = "";
-    for (var k = 0; k <= N; k++){ var e = 1 - Math.pow(1 - k / N, 3), v = k === N ? P.val : Math.round(P.val * e * Math.pow(10, P.dec)) / Math.pow(10, P.dec), str = fmt(P, v); if (k === N) str = text; if (str !== last){ steps.push(str); last = str; } }
-    render(el, steps[0], false);
-    var i = 1, gap = 1300 / steps.length;
-    (function next(){
-      if (el._rdN !== my) return;
-      if (i >= steps.length){ el._rdV = P.val; if (o.estoura) window.burst(el); if (o.feito) o.feito(); return; }
-      render(el, steps[i++], true, true);
-      el._rdT = setTimeout(next, gap);
-    })();
+    if (!o.conta){ var prev = el._rdV; render(el, text, true, prev == null || P.val >= prev); el._rdV = P.val; return; }
+    odo(el, text, my, o);
   };
+  /* conta: o numero rola uma vez so, cada digito gira do 0 ate o dele (como um odometro), e no fim vira texto comum */
+  function odo(el, text, my, o){
+    var box = el._rd; box.textContent = ""; el._cells = {};
+    var cols = [], d = 0;
+    for (var i = 0; i < text.length; i++){
+      var ch = text[i];
+      if (/\d/.test(ch)){
+        var w = document.createElement("span"); w.className = "od-w";
+        var st = document.createElement("span"); st.className = "od-s";
+        var n = +ch, turns = 10 + n;   // uma volta inteira + o digito final
+        for (var k = 0; k <= turns; k++){ var g = document.createElement("span"); g.textContent = k % 10; st.appendChild(g); }
+        var f = document.createElement("span"); f.className = "od-f"; f.textContent = ch;
+        w.appendChild(f); w.appendChild(st); box.appendChild(w); cols.push({ s: st, n: turns, i: d++ });
+      } else { var x = document.createElement("span"); x.className = "rd-x od-x"; x.textContent = ch; box.appendChild(x); }
+    }
+    var dur = 1250, last = 0;
+    cols.forEach(function(c){
+      var delay = c.i * 70; last = Math.max(last, delay);
+      if (c.s.animate) c.s.animate([{ transform: "translateY(0)" }, { transform: "translateY(" + (-c.n * 1.1) + "em)" }], { duration: dur, delay: delay, easing: "cubic-bezier(.16,.84,.24,1)", fill: "forwards" });
+      else c.s.style.transform = "translateY(" + (-c.n * 1.1) + "em)";
+    });
+    el._rdT = setTimeout(function(){
+      if (el._rdN !== my) return;
+      var t = document.createElement("span"); t.className = "od-t"; t.textContent = text; box.textContent = ""; box.appendChild(t); el._cells = {}; el._rdV = parse(text) ? parse(text).val : null;
+      if (o.feito) o.feito();
+    }, dur + last + 40);
+  }
   window.rollZero = function(el, text){ var P = parse(text); window.roll(el, P ? fmt(P, 0) : text, { parado: true, rotulo: text }); };
 })();
 </script>
@@ -2101,35 +2159,29 @@ try { lgnav($("bar")); } catch (e){ var lgb = document.querySelector(".lg-bar");
   var CLIP_FULL = "inset(0% 0% 0% 0% round 0px)";
   var N = (window.NUMEROS && window.NUMEROS.pulsar) || { seguidoresN: 159 };
   var countEl = document.getElementById("chCount");
-  // o numero de seguidores do perfil sobe de 0 ate o valor de hoje junto com a rolagem
+  /* o numero de seguidores sai do perfil, vira o grafico de vidro, a curva sobe de 0 ate 159 mil junto com a rolagem
+     e o cartao volta pro lugar do numero, que fica com o valor de hoje */
+  var gr = document.getElementById("chGr"), grV = document.getElementById("chGrV"), grLine = document.getElementById("grLine"),
+      grDot = document.getElementById("grDot"), grHalo = document.getElementById("grHalo"), grRev = document.getElementById("grRev"),
+      veil = document.getElementById("chVeil"), igRoot = phone.querySelector(".ig");
+  var grLen = grLine.getTotalLength();
+  grLine.style.strokeDasharray = grLen; grLine.style.strokeDashoffset = grLen;
+  function grLabel(v){ var n = Math.round(N.seguidoresN * v); return v >= 0.999 ? (N.seguidores || N.seguidoresN + " mil") : n < 1 ? "0" : n + " mil"; }
   function drawRing(){
-    var v = counter.v;
-    countEl.textContent = v >= 0.999 ? (N.seguidores || N.seguidoresN + " mil") : Math.round(N.seguidoresN * v) + " mil";
-    if (v >= 0.999 && !zoomed){ zoomed = true; zoom(); }
-    else if (v < 0.9 && zoomed){ zoomed = false; if (ztl){ ztl.kill(); ztl = null; } gsap.set(countEl, { clearProps: "transform,color" }); gsap.set(veil, { opacity: 0 }); gsap.set(phone.querySelectorAll(".ig-av,.ig-st > div,.ig-st dt"), { clearProps: "opacity" }); }
+    var v = counter.v, pt = grLine.getPointAtLength(grLen * v), t = grLabel(v >= 0.999 ? 1 : Math.max(0, (150 - pt.y) / 134));
+    grV.textContent = t; countEl.textContent = v >= 0.999 ? t : "0";
+    grLine.style.strokeDashoffset = grLen * (1 - v);
+    grDot.setAttribute("cx", pt.x); grDot.setAttribute("cy", pt.y); grHalo.setAttribute("cx", pt.x); grHalo.setAttribute("cy", pt.y);
+    grRev.setAttribute("width", pt.x);
   }
-  /* quando o contador chega em 159 mil, o numero cresce por cima da tela do celular e volta pro lugar dele
-     (FLIP: mede onde ele esta, leva pro centro da tela, segura um instante e assenta de novo na fileira) */
-  var zoomed = false, ztl = null, veil = document.getElementById("chVeil"), scr = phone.querySelector(".ph-scr");
-  function zoom(){
-    var s = parseFloat(getComputedStyle(phone).getPropertyValue("--s")) || 1, r = countEl.getBoundingClientRect(), q = scr.getBoundingClientRect();
-    if (!r.width || !q.width) return;
-    var dx = (q.left + q.width / 2 - (r.left + r.width / 2)) / s, dy = (q.top + q.height * 0.47 - (r.top + r.height / 2)) / s;
-    var gold = getComputedStyle(document.documentElement).getPropertyValue("--color-accent").trim(), ink = getComputedStyle(countEl).color;
-    var rest = [phone.querySelector(".ig-av")].concat([].slice.call(phone.querySelectorAll(".ig-st > div")).filter(function(d){ return !d.contains(countEl); }), [countEl.previousElementSibling]);
-    if (ztl) ztl.kill();
-    ztl = gsap.timeline({ onComplete: function(){ gsap.set(countEl, { clearProps: "transform,color" }); gsap.set(rest, { clearProps: "opacity" }); } })
-      .to(veil, { opacity: 1, duration: .45, ease: "power2.out" }, 0)
-      .to(rest, { opacity: .18, duration: .35, ease: "power2.out" }, 0)
-      .to(countEl, { x: dx, y: dy, scale: 3.2, color: gold, duration: .7, ease: "power3.out" }, 0)
-      .call(function(){ if (window.burst) window.burst(countEl); }, null, .6)
-      .to({}, { duration: 1.1 })
-      .to(countEl, { x: 0, y: 0, scale: 1, color: ink, duration: .7, ease: "power3.inOut" })
-      .to(veil, { opacity: 0, duration: .5, ease: "power2.inOut" }, "<0.1")
-      .to(rest, { opacity: 1, duration: .5, ease: "power2.inOut" }, "<");
+  // de onde o cartao nasce: o proprio numero de seguidores no perfil (medido sem as transformacoes do celular)
+  function grOrigin(){
+    var x = countEl.offsetWidth / 2, y = countEl.offsetHeight / 2, e = countEl;
+    while (e && e !== igRoot){ x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
+    return (x - gr.offsetLeft) + "px " + (y - gr.offsetTop) + "px";
   }
 
-  var counter = { v: 0 };
+  var counter = { v: 0 }, htl;
   gsap.context(function(){
     drawRing();
     gsap.from(".ch-fade", { y: 10, opacity: 0, duration: .7, ease: "power3.out", stagger: .08, delay: .5 });
@@ -2139,8 +2191,8 @@ try { lgnav($("bar")); } catch (e){ var lgb = document.querySelector(".lg-bar");
     gsap.set([".ch-copy", ".ch-mock", ".ch-w"], { autoAlpha: 0 });
     gsap.set(".ch-cta", { autoAlpha: 0, scale: .9, filter: "blur(18px)" });
 
-    gsap.timeline({
-      scrollTrigger: { trigger: hero, start: "top top", end: mobile ? "+=2600" : "+=4200", pin: true, scrub: 1, anticipatePin: 1 }
+    htl = gsap.timeline({
+      scrollTrigger: { trigger: hero, start: "top top", end: mobile ? "+=3000" : "+=4600", pin: true, scrub: 1, anticipatePin: 1 }
     })
       .to(".ch-txt", { scale: 1.08, filter: "blur(14px)", opacity: .15, ease: "power2.inOut", duration: 2 }, 0)
       .to(".ch-nav", { autoAlpha: 0, duration: .6 }, 0)
@@ -2149,7 +2201,17 @@ try { lgnav($("bar")); } catch (e){ var lgb = document.querySelector(".lg-bar");
       .fromTo(".ch-mock", { y: 240, rotationX: 40, rotationY: -24, autoAlpha: 0, scale: .7 },
                           { y: 0, rotationX: 0, rotationY: 0, autoAlpha: 1, scale: 1, ease: "expo.out", duration: 2.2 }, "-=1.3")
       .fromTo(".ch-w", { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: .14, ease: "power3.out", duration: 1.2 }, "-=1.5")
-      .to(counter, { v: 1, duration: 2.4, ease: "power2.out", onUpdate: drawRing }, "-=1.2")
+      .addLabel("lift", "-=0.6")
+      .fromTo(gr, { autoAlpha: 0, scale: .16, transformOrigin: grOrigin }, { autoAlpha: 1, scale: 1, ease: "power3.out", duration: 1 }, "lift")
+      .to(countEl, { autoAlpha: 0, duration: .3 }, "lift")
+      .to(veil, { opacity: 1, duration: .8 }, "lift")
+      .to(counter, { v: 1, duration: 2.6, ease: "power1.inOut", onUpdate: drawRing }, "lift+=0.7")
+      .addLabel("peak")
+      .to({}, { duration: .6 })
+      .to(gr, { autoAlpha: 0, scale: .16, ease: "power3.inOut", duration: 1 })
+      .to(countEl, { autoAlpha: 1, duration: .4 }, "<0.6")
+      .to(veil, { opacity: 0, duration: .8 }, "<-0.4")
+      .addLabel("perfil")
       .fromTo(".ch-copy", { y: -20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, ease: "power4.out", duration: 1.4 }, "-=2")
       .to({}, { duration: 2 })
       .set(".ch-txt", { autoAlpha: 0 })
@@ -2170,11 +2232,30 @@ try { lgnav($("bar")); } catch (e){ var lgb = document.querySelector(".lg-bar");
   addEventListener("scroll", function(){ if (!hRaf) hRaf = requestAnimationFrame(heroCheck); }, { passive: true });
   addEventListener("resize", heroCheck);
   heroCheck();
+  // paradas dentro do hero: cada gesto de rolagem, com a forca que for, para no proximo quadro
+  // (pico do grafico, perfil com 159 mil, fecho "Agora e o seu perfil")
+  var stops = ["peak", "perfil", null].map(function(){ var m = document.createElement("i"); m.className = "ch-stop"; m.setAttribute("aria-hidden", "true"); heroBox.appendChild(m); return m; });
+  function placeStops(){
+    var st = htl && htl.scrollTrigger; if (!st) return;
+    if (getComputedStyle(heroBox).position === "static") heroBox.style.position = "relative";
+    var D = htl.duration(), span = st.end - st.start;
+    ["peak", "perfil"].forEach(function(l, i){ stops[i].style.top = Math.round(span * htl.labels[l] / D) + "px"; });
+    stops[2].style.top = Math.round(span) + "px";
+  }
+  ScrollTrigger.addEventListener("refresh", placeStops); placeStops();
   // o encaixe da rolagem sai enquanto o ScrollTrigger mede a pagina, senao ele mede no lugar errado
   var html = document.documentElement;
   ScrollTrigger.addEventListener("refreshInit", function(){ html.classList.remove("snap"); });
   ScrollTrigger.addEventListener("refresh", function(){ html.classList.add("snap"); });
   html.classList.add("snap");
+})();
+
+/* sem zoom: o Safari do iPhone ignora o user-scalable, entao o gesto de pinça e o toque duplo sao barrados aqui */
+(function(){
+  ["gesturestart","gesturechange","gestureend"].forEach(function(t){ document.addEventListener(t, function(e){ e.preventDefault(); }, { passive: false }); });
+  document.addEventListener("touchmove", function(e){ if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  var lastT = 0;
+  document.addEventListener("touchend", function(e){ var n = Date.now(); if (n - lastT < 320 && !e.target.closest("input,textarea,select,button,a,[role=button],video")) e.preventDefault(); lastT = n; }, { passive: false });
 })();
 
 /* contadores que rolam quando a tela aparece: sobem do zero e, nos de seguidores, brilham no fim (uma vez por vista) */
@@ -2744,22 +2825,22 @@ var TIPOS = [
     if (!window.gsap || REDUCE){ cap(2); return; }
     var parts = keys.map(function(g, k){ return { ln: g.querySelector(".md-ln"), rg: g.querySelector(".md-rg"), dt: g.querySelector(".md-dt"), lb: lbs[k] }; });
     function reset(){
-      parts.forEach(function(p){ var L = len(p.ln); gsap.set(p.ln, { strokeDasharray: L, strokeDashoffset: L }); gsap.set([p.rg, p.dt], { scale: 0, transformOrigin: "50% 50%" }); gsap.set(p.lb, { autoAlpha: 0, scale: .6 }); });
+      parts.forEach(function(p){ var L = len(p.ln); gsap.set(p.ln, { strokeDasharray: L, strokeDashoffset: L }); gsap.set([p.rg, p.dt], { scale: 0, transformOrigin: "50% 50%" }); gsap.set(p.lb, { autoAlpha: 0, y: 8, filter: "blur(4px)" }); });
       gsap.set(ul, { scaleX: 0 }); gsap.set(wm, { autoAlpha: 0, y: 6 });
     }
     function draw(t){
       parts.forEach(function(p, k){
         var a = t + k * 0.55;
-        tl.to(p.rg, { scale: 1, duration: .35, ease: "back.out(3)" }, a)
+        tl.to(p.rg, { scale: 1, duration: .4, ease: "power3.out" }, a)
           .to(p.dt, { scale: 1, duration: .25, ease: "power2.out" }, a + .05)
-          .to(p.ln, { strokeDashoffset: 0, duration: .45, ease: "power2.inOut" }, a + .15)
-          .to(p.lb, { autoAlpha: 1, scale: 1, duration: .4, ease: "back.out(2.4)" }, a + .5);
+          .to(p.ln, { strokeDashoffset: 0, duration: .55, ease: "power2.inOut" }, a + .12)
+          .to(p.lb, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: .5, ease: "power3.out" }, a + .5);
       });
       tl.to(wm, { autoAlpha: .9, y: 0, duration: .5, ease: "power2.out" }, t + 2.4)
         .to(ul, { scaleX: 1, duration: .5, ease: "power2.inOut" }, t + 2.55);
     }
     function out(t){
-      tl.to(lbs.concat([wm]), { autoAlpha: 0, scale: .9, duration: .3, ease: "power2.in" }, t)
+      tl.to(lbs.concat([wm]), { autoAlpha: 0, y: -4, duration: .3, ease: "power2.in" }, t)
         .to(parts.map(function(p){ return p.ln; }), { strokeDashoffset: function(i, el){ return len(el); }, duration: .35, ease: "power2.in" }, t)
         .to(ul, { scaleX: 0, duration: .3, ease: "power2.in" }, t)
         .to(parts.map(function(p){ return p.rg; }).concat(parts.map(function(p){ return p.dt; })), { scale: 0, duration: .25, ease: "power2.in" }, t + .1);
