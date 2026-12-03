@@ -1103,7 +1103,7 @@ html:not(.js) .gcta-sw .s2{display:none}
 .eh-stage{position:absolute;inset:0;overflow:hidden}
 .eh-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:opacity .5s ease}
 .eh-v.off{opacity:0}
-.eh-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,var(--eh-veil-1),var(--eh-veil-2) 30%,transparent 42%,var(--eh-veil-3) 70%,var(--color-paper) 97%)}
+.eh-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,var(--eh-veil-1),transparent 18%,transparent 56%,var(--eh-veil-3) 78%,var(--color-paper) 98%)}
 .eh-nav{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:calc(var(--space-md) + env(safe-area-inset-top)) var(--gutter) 0}
 .eh-brand{font-weight:600;font-size:var(--text-xs);letter-spacing:.35em;text-transform:uppercase;color:var(--color-ink-2)}
 .eh-at{font-size:var(--text-sm);color:var(--color-ink-2)}
@@ -1112,7 +1112,7 @@ html:not(.js) .gcta-sw .s2{display:none}
 .eh-say span.on{opacity:1;transform:none;filter:none}
 .eh-say span.k{color:var(--color-accent)}
 .eh-say.gone{opacity:0}
-.eh-copy{position:absolute;left:0;right:0;bottom:calc(var(--space-3xl) + var(--space-2xl) + env(safe-area-inset-bottom));z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 var(--gutter)}
+.eh-copy{position:absolute;left:0;right:0;bottom:calc(var(--space-2xl) + env(safe-area-inset-bottom));z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 var(--gutter)}
 .eh-title{max-width:13ch;font-size:clamp(2.6rem,8vw,6.2rem);line-height:.95;letter-spacing:-0.04em;font-weight:700;color:var(--color-white);text-wrap:balance}
 .eh-title em{font-style:normal;color:var(--color-accent)}
 .eh-sub{margin-top:var(--space-md);max-width:36ch;font-size:var(--text-md);line-height:1.5;color:var(--color-ink);text-wrap:pretty}
@@ -1130,7 +1130,10 @@ html:not(.js) .gcta-sw .s2{display:none}
 .eh-rise{opacity:0;transform:translateY(14px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1);pointer-events:none}
 .eh.done .eh-rise{opacity:1;transform:none;pointer-events:auto}
 .eh.done .eh-rise.d1{transition-delay:.15s}.eh.done .eh-rise.d2{transition-delay:.3s}.eh.done .eh-rise.d3{transition-delay:.45s}
-.eh-nav.eh-rise{opacity:1;transform:none;pointer-events:auto}
+.eh .ch-nav{z-index:4}
+/* o hero do celular comeca direto no cartao: a tela de texto dele veio pra abertura */
+.ch.ch-live .ch-txt{visibility:hidden}
+.pin-spacer{scroll-snap-align:none}
 @media (max-width:40rem){.eh-wm{display:none}}
 /* no computador o video e vertical: ele fica num cartao alto a direita e o texto a esquerda */
 @media (min-width:64rem){
@@ -1159,25 +1162,23 @@ html:not(.js) .gcta-sw .s2{display:none}
 </svg>
 
 <!-- ===================== HERO CINEMATOGRAFICO ===================== -->
-<!-- TESTE: abertura falada + loop (videos provisorios; trocar os src quando chegarem os gerados) -->
+<!-- TESTE: abertura com o video do AVC inteiro, sem som, e a frase por cima (junta a tela "Video que prende" com a do video) -->
 <section class="eh" id="inicio" aria-label="Pulsar">
   <div class="eh-stage">
-    <video class="eh-v" id="ehFala" src="assets/eh-fala-temp.mp4" poster="assets/eh-fala-temp.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
-    <video class="eh-v off" id="ehLoop" data-src="assets/pr-avc-loop.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <video class="eh-v" id="ehVid" src="assets/pr-avc.mp4" poster="assets/pr-avc.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
     <div class="eh-shade" aria-hidden="true"></div>
   </div>
-  <header class="eh-nav eh-rise"><span class="eh-brand">Pulsar</span><span class="eh-at">@pulsar.science</span></header>
-  <p class="eh-say" id="ehSay" aria-live="off"><span data-t="0.6">Parabéns.</span> <span data-t="1.5">Você</span> <span data-t="1.75">acabou</span> <span data-t="2.05">de</span> <span data-t="2.2">levar</span> <span data-t="2.45">o</span> <span data-t="2.55">seu</span> <span data-t="2.75">Instagram</span> <span data-t="3.3" class="k">pro</span> <span data-t="3.5" class="k">próximo</span> <span data-t="3.9" class="k">nível.</span></p>
+  <nav class="ch-nav" aria-label="Pulsar">
+    <a class="mark" href="#inicio" aria-label="pulsar.science, início">pulsar<i>.</i>science</a>
+    <a class="tlink" href="https://wa.me/5511961751481?text=Oi!%20Vim%20pela%20p%C3%A1gina%20de%20cota%C3%A7%C3%A3o%20de%20v%C3%ADdeo%20da%20Pulsar." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+  </nav>
   <div class="eh-copy">
-    <h1 class="eh-title eh-rise d1">Medicina que <em>vira vídeo.</em></h1>
-    <p class="eh-sub eh-rise d2">Sou médico e transformo o seu tema em vídeo 3D pro Instagram. Do roteiro à edição, tudo feito por mim.</p>
+    <h1 class="eh-title eh-rise d1">Ciência que <em>engaja.</em></h1>
+    <p class="eh-sub eh-rise d2">Vídeos de saúde que prendem até o fim e fazem o seu perfil crescer.</p>
     <div class="eh-ctas eh-rise d3">
       <a class="eh-pill eh-go" href="#topo" id="ehGo">Ver como funciona<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-      <button type="button" class="eh-pill eh-glass" id="ehOuvir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 9.5v5h3.6L13 19V5L7.6 9.5H4Z"/><path d="M16.2 8.8a5 5 0 0 1 0 6.4M18.6 6.6a8.5 8.5 0 0 1 0 10.8"/></svg><span>Ouvir de novo</span></button>
     </div>
   </div>
-  <button type="button" class="eh-pill eh-glass eh-tap" id="ehTap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 9.5v5h3.6L13 19V5L7.6 9.5H4Z"/><path d="M16.2 8.8a5 5 0 0 1 0 6.4M18.6 6.6a8.5 8.5 0 0 1 0 10.8"/></svg><span>Toque pra ouvir</span></button>
-  <span class="eh-wm" aria-hidden="true"><b>Renan Horisawa</b><i></i>pulsar.science</span>
 </section>
 
 <div class="ch" id="topo">
@@ -2961,47 +2962,13 @@ var TIPOS = [
 })();
 </script>
 <script>
-/* TESTE: a abertura falada. A fala toca uma vez (muda, com a frase na tela; com som se a pessoa tocar),
-   no fim emenda no loop digitando. Quem ja viu cai direto no loop. Leve: o loop so carrega
-   perto do fim da fala e os videos param quando a tela sai de vista. */
+/* TESTE: a abertura. O video do AVC passa inteiro, sem som, e repete; so toca com a tela a vista. */
 (function(){
   var root = document.getElementById("inicio"); if (!root) return;
-  var fala = document.getElementById("ehFala"), loop = document.getElementById("ehLoop"), say = document.getElementById("ehSay"),
-      tap = document.getElementById("ehTap"), ouvir = document.getElementById("ehOuvir"), words = [].slice.call(say.querySelectorAll("span")),
-      KEY = "eh-fala-vista", modo = "fala", vis = true, raf = 0;
-  var visto = false; try { visto = localStorage.getItem(KEY) === "1"; } catch (e){}
-  function play(v){ var p = v.play(); if (p && p.catch) p.catch(function(){}); }
-  function loadLoop(){ if (!loop.getAttribute("src")) { loop.src = loop.dataset.src; loop.load(); } }
-  function paint(){
-    raf = 0; var t = fala.currentTime;
-    words.forEach(function(w){ w.classList.toggle("on", t >= parseFloat(w.dataset.t)); });
-    if (fala.duration && t > fala.duration - 1.5) loadLoop();
-    if (modo === "fala" && !fala.paused) raf = requestAnimationFrame(paint);
-  }
-  function toLoop(){
-    modo = "loop"; loadLoop(); loop.classList.remove("off"); if (vis) play(loop);
-    setTimeout(function(){ fala.classList.add("off"); fala.pause(); }, 60);
-    say.classList.add("gone"); tap.classList.add("gone"); root.classList.add("done");
-    try { localStorage.setItem(KEY, "1"); } catch (e){}
-  }
-  function startFala(comSom){
-    modo = "fala"; root.classList.remove("done"); say.classList.remove("gone");
-    words.forEach(function(w){ w.classList.remove("on"); });
-    fala.classList.remove("off"); loop.classList.add("off"); loop.pause();
-    fala.muted = !comSom; fala.currentTime = 0; play(fala);
-    tap.classList.toggle("gone", comSom);
-    if (!raf) raf = requestAnimationFrame(paint);
-  }
-  fala.addEventListener("play", function(){ if (!raf) raf = requestAnimationFrame(paint); });
-  fala.addEventListener("ended", toLoop);
-  tap.addEventListener("click", function(){ startFala(true); });
-  ouvir.addEventListener("click", function(){ startFala(true); });
-  if (visto){ fala.removeAttribute("preload"); toLoop(); } else startFala(false);
-  if ("IntersectionObserver" in window) new IntersectionObserver(function(es){
-    vis = es[0].isIntersecting;
-    var v = modo === "fala" ? fala : loop;
-    if (vis) play(v); else { fala.pause(); loop.pause(); }
-  }, { threshold: .15 }).observe(root);
+  var vid = document.getElementById("ehVid");
+  requestAnimationFrame(function(){ root.classList.add("done"); });
+  function play(){ var p = vid.play(); if (p && p.catch) p.catch(function(){}); }
+  if ("IntersectionObserver" in window) new IntersectionObserver(function(es){ if (es[0].isIntersecting) play(); else vid.pause(); }, { threshold: .15 }).observe(root);
   document.getElementById("ehGo").addEventListener("click", function(e){ e.preventDefault(); document.getElementById("topo").scrollIntoView({ behavior: "smooth" }); });
 })();
 </script>
