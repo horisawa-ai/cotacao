@@ -716,6 +716,16 @@ html:not(.js) .tp-names>span:not(.on),html:not(.js) .tp-word:not(.on){display:no
 .tipo-chip b{min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--color-ink);font-weight:600;font-size:var(--text-sm)}
 .tipo-chip i{font-style:normal;font-size:var(--text-sm);color:var(--color-ink-2);text-decoration:underline}
 .tipo-chip:hover i{color:var(--color-ink)}
+.tipo-chip{width:100%;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.tipo-chip[aria-expanded=true]{margin-bottom:var(--space-xs)}
+.tipo-pick{margin-bottom:var(--space-md);padding:var(--space-sm);border-radius:14px;background:var(--color-paper-2);box-shadow:0 0 0 1px var(--color-rule)}
+.tipo-opts{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-xs)}
+.tipo-opt{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-3xs);min-height:56px;padding:var(--space-xs) var(--space-sm);border-radius:12px;border:1px solid var(--color-rule);background:transparent;color:var(--color-ink);font:inherit;text-align:left;cursor:pointer}
+.tipo-opt b{font-size:var(--text-sm);font-weight:600;line-height:1.25}
+.tipo-opt small{font-size:var(--text-xs);color:var(--color-ink-2);line-height:1.3}
+.tipo-opt[aria-checked=true]{background:var(--tint-accent);border-color:var(--color-accent)}
+.tipo-more{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--space-sm);margin-top:var(--space-sm);font-size:var(--text-sm)}
+.tipo-more a{color:var(--color-ink);text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
 .flabel{display:block;font-size:var(--text-sm);font-weight:600;margin-top:var(--space-sm)}
 @media (min-width:40rem){.flabel{margin-top:var(--space-md)}}
 @media (max-width:63.99rem) and (max-height:860px){.fm.chosen .fm-grid .lead{display:none}}
@@ -1429,7 +1439,13 @@ html:not(.js) .gcta-sw .s2{display:none}
         <input type="hidden" name="Pacote_ou_faixa" id="cPacote"  value="">
         <input type="hidden" name="Enviado_em"      id="cQuando"  value="">
 
-        <a class="tipo-chip" id="tipoChip" href="#valor" hidden><span><small>Tipo:</small><b id="tipoChipN"></b></span><i>trocar</i></a>
+        <input type="hidden" name="Escolheu_o_tipo" id="cEscolheu" value="Não mexeu, foi o que estava na tela">
+        <!-- o tipo fica sempre aqui, mesmo pra quem veio direto: tocar abre a troca e o caminho de volta pros exemplos -->
+        <button type="button" class="tipo-chip" id="tipoChip" aria-expanded="false" aria-controls="tipoPick"><span><small>Tipo:</small><b id="tipoChipN"></b></span><i>trocar</i></button>
+        <div class="tipo-pick" id="tipoPick" hidden>
+          <div class="tipo-opts" id="tipoOpts" role="radiogroup" aria-label="Tipo de vídeo"></div>
+          <div class="tipo-more"><a href="#tipos" id="tipoEx">Ver exemplos dos tipos</a><a href="#valor" id="tipoVal">Ver valores</a></div>
+        </div>
 
         <label class="flabel" for="fNome">Seu nome</label>
         <input type="text" id="fNome" name="Nome" required autocomplete="name" placeholder="Como devo te chamar">
@@ -1799,8 +1815,8 @@ const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
 })();
 
 // leva pro formulario com o tipo escolhido
-window.irProForm = function(){
-  if (window.escolherTipo) window.escolherTipo();
+window.irProForm = function(auto){
+  if (window.escolherTipo) window.escolherTipo(auto === true);
   $("enviar").scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "start" });
   setTimeout(() => $("fNome").focus({ preventScroll: true }), 700);
 };
@@ -1808,7 +1824,7 @@ window.irProForm = function(){
 $("cta").onclick = ev => {
   ev.preventDefault();
   if (state.noForm){ $("form").requestSubmit(); return; }
-  window.irProForm();
+  window.irProForm(true); // pela barra: nao marca como escolhido, o tipo so fica a mostra
 };
 
 /* ============================================================
@@ -2566,12 +2582,14 @@ var TIPOS = [
     if (p.sub) return { longo: t.nome + ": " + p.valor + " " + p.sub, curto: p.valor + " " + p.sub };
     return { longo: t.nome + ": valor combinado pela ideia", curto: p.valor };
   }
-  window.escolherTipo = function(){
+  window.escolherTipo = function(auto){
     var t = TIPOS[A], f = faixa();
+    if (!auto) $("cEscolheu").value = "Sim, escolheu na página";
     $("cTipo").value = t.campo;
     $("cPacote").value = f.longo;
     $("fSubject").value = "Cotacao: " + t.nome + " - " + f.curto;
-    $("tipoChip").hidden = false; $("enviar").classList.add("chosen");
+    $("enviar").classList.add("chosen");
+    $("tipoOpts").querySelectorAll(".tipo-opt").forEach(function(b, k){ b.setAttribute("aria-checked", k === A ? "true" : "false"); b.tabIndex = k === A ? 0 : -1; });
     $("tipoChipN").textContent = t.nome + ", " + (t.preco.pacotes || t.preco.sub ? f.curto : f.curto.charAt(0).toLowerCase() + f.curto.slice(1));
     window.tipoVideo = t.campo;
   };
@@ -2605,6 +2623,7 @@ var TIPOS = [
     $("ppPacks").querySelectorAll(".pp-pack").forEach(function(b, j){ b.setAttribute("aria-checked", j === PK ? "true" : "false"); b.tabIndex = j === PK ? 0 : -1; });
     setPrice(k.valor, true);
     $("ppPer").textContent = k.por; $("ppPer").hidden = false;
+    window.escolherTipo(true);
   }
   function renderPrice(anim, dir){
     var t = TIPOS[A], p = t.preco;
@@ -2620,7 +2639,7 @@ var TIPOS = [
     $("ppFeat").innerHTML = t.itens.map(function(s){ return '<li><i>' + OK + '</i>' + s + '</li>'; }).join("");
     $("ppChips").innerHTML = EM_TODOS.concat(p.limite ? [p.limite.charAt(0).toUpperCase() + p.limite.slice(1)] : []).map(function(s){ return "<li>" + s + "</li>"; }).join("");
     $("ppMonth").hidden = !t.mensal;
-    tabs();
+    tabs(); window.escolherTipo(true);
     if (anim && !reduce){ var b = $("ppBody"), c = dir > 0 ? "swap-l" : dir < 0 ? "swap-r" : "swap"; b.classList.remove("swap", "swap-l", "swap-r"); void b.offsetWidth; b.classList.add(c); }
   }
   /* ---------- trocar o tipo aqui mesmo, de lado: abas, setas e arrastar o cartao ---------- */
@@ -2653,6 +2672,21 @@ var TIPOS = [
     toast("Anotado: " + TIPOS[A].nome);
     setTimeout(window.irProForm, reduce ? 0 : 500);
   });
+  (function(){
+    var chip = $("tipoChip"), pk = $("tipoPick"), opts = $("tipoOpts");
+    opts.innerHTML = TIPOS.map(function(t, k){
+      var p = t.preco, v = p.pacotes ? "a partir de " + p.pacotes[0].por.split(" por")[0] + " o vídeo" : p.valor ? p.valor : "valor pela ideia";
+      return '<button type="button" class="tipo-opt" role="radio" aria-checked="false"><b>' + (k === 3 ? NOME_CINEMA : t.nome) + '</b><small>' + v + '</small></button>';
+    }).join("");
+    function abre(on){ pk.hidden = !on; chip.setAttribute("aria-expanded", on ? "true" : "false"); chip.lastElementChild.textContent = on ? "fechar" : "trocar"; }
+    chip.addEventListener("click", function(){ abre(pk.hidden); });
+    opts.querySelectorAll(".tipo-opt").forEach(function(b, k){
+      b.addEventListener("click", function(){ escolhe(k); window.escolherTipo(); abre(false); toast("Anotado: " + TIPOS[k].nome); });
+    });
+    function volta(id){ return function(e){ e.preventDefault(); abre(false); $(id).scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }; }
+    $("tipoEx").addEventListener("click", volta("tipos"));
+    $("tipoVal").addEventListener("click", volta("valor"));
+  })();
   renderPrice(false);
 
   /* ---------- video grande ---------- */
