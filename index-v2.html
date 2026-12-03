@@ -115,6 +115,9 @@
   --shadow-lg-lens-live:inset 0 0 0 1px oklch(98% 0.01 90 / 0.4),inset 1.5px 2px 0 -1px oklch(98% 0.01 90 / 0.85),inset -1.5px -2px 0 -1px oklch(3% 0.003 85 / 0.35),inset 0 -8px 10px -7px oklch(3% 0.003 85 / 0.45),0 2px 5px oklch(3% 0.003 85 / 0.35),0 14px 24px -10px oklch(3% 0.003 85 / 0.7);
   --grad-lg-disp:conic-gradient(from 205deg,var(--color-accent),transparent 30% 70%,var(--color-accent-hi));
   --grad-chroma:linear-gradient(90deg,transparent 33.33%,var(--color-accent) 42%,var(--color-accent-hi) 50%,var(--color-accent) 58%,transparent 66.67%);
+  --color-amber:oklch(85% 0.17 85);
+  --shadow-md-txt:0 1px 2px oklch(3% 0.003 85 / 0.85),0 0 14px oklch(3% 0.003 85 / 0.55);
+  --shadow-md-ln:drop-shadow(0 1px 2px oklch(3% 0.003 85 / 0.8));
   --grad-md-stage:radial-gradient(120% 80% at 50% 40%,var(--color-paper-2),var(--color-black));
   --grad-band:radial-gradient(closest-side,var(--tint-accent-2),transparent);
   --font-display:"Schibsted Grotesk",ui-sans-serif,system-ui,sans-serif; --font-body:"Schibsted Grotesk",ui-sans-serif,system-ui,sans-serif;
@@ -592,7 +595,7 @@ html:not(.js) .tp-names>span:not(.on),html:not(.js) .tp-word:not(.on){display:no
   .pp-th{width:52px;height:70px}
   .pp-feat li{font-size:var(--text-md)}
 }
-@media (max-height:780px) and (max-width:63.99rem){.pp-body{gap:var(--space-sm);padding:var(--space-md)}.pp-feat{padding-top:var(--space-sm)}.pp-feat li:nth-child(3){display:none}}
+@media (max-height:820px) and (max-width:63.99rem){.pp-body{gap:var(--space-sm);padding:var(--space-md)}.pp-feat{padding-top:var(--space-sm)}.pp-feat li:nth-child(3){display:none}}
 
 /* ============================================================
    COMO O VIDEO NASCE (porte do "Vertical How It Works Timeline", ln-dev7)
@@ -629,6 +632,8 @@ html:not(.js) .tp-names>span:not(.on),html:not(.js) .tp-word:not(.on){display:no
 @media (min-width:64rem){.after li{padding-block:var(--space-lg)}.after li b{font-size:var(--text-lg)}.after li span{font-size:var(--text-md)}.seal{font-size:var(--text-md)}.seal b{font-size:var(--text-lg)}}
 .seal{margin-top:var(--space-lg);font-size:var(--text-sm);color:var(--color-ink-2);max-width:46ch}
 .seal b{display:block;color:var(--color-accent);font-size:var(--text-md);margin-bottom:var(--space-2xs)}
+@media (max-width:63.99rem){.after-grid{gap:var(--space-lg)}.after li{padding-block:var(--space-sm)}.after li span{line-height:1.35}}
+@media (max-width:63.99rem) and (max-height:800px){.seal span{display:none}.seal{margin-top:var(--space-sm)}}
 
 .fm{background:var(--color-paper)}
 .fm-grid{display:grid;gap:var(--space-md);grid-template-columns:minmax(0,1fr)}
@@ -865,20 +870,31 @@ details[open]>summary .plus{transform:rotate(45deg)}
 .md.open{opacity:1;visibility:visible;transition:opacity var(--dur-long) var(--ease-out),visibility 0s}
 .md-box{display:grid;gap:var(--space-md);justify-items:center;width:min(100%,440px);transform:scale(.96);transition:transform var(--dur-long) var(--ease-out)}
 .md.open .md-box{transform:none}
-.md-stage{position:relative;height:min(64svh,640px);aspect-ratio:9/16;max-width:100%;border-radius:var(--radius-card);overflow:hidden;background:var(--grad-md-stage);box-shadow:var(--shadow-deep),0 0 0 1px var(--glass-hi-2)}
-.md-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.md-snd{position:absolute;left:var(--space-sm);top:var(--space-sm);z-index:2;display:inline-flex;align-items:center;gap:var(--space-xs);min-height:44px;padding:0 var(--space-md) 0 var(--space-sm);border:0;border-radius:var(--radius-pill);
-  font-size:var(--text-sm);font-weight:600;color:var(--color-ink);background:var(--color-veil);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px var(--glass-hi-2);transition:background-color var(--dur-short) var(--ease-out)}
-.md-snd:hover{background:var(--color-shade)}
-.md-snd:active{transform:scale(.97)}
-.md-snd svg{width:20px;height:20px}
-.md-snd .on,.md-snd[aria-pressed="true"] .off{display:none}
-.md-snd[aria-pressed="true"] .on{display:block}
-.md-snd[aria-pressed="true"]{color:var(--color-accent-hi)}
-.md-cap{display:grid;gap:var(--space-2xs);width:100%;text-align:center}
-.md-cap p{margin-inline:auto;max-width:34ch;font-size:var(--text-md);line-height:1.45;color:var(--color-ink-2)}
+.md-stage{position:relative;isolation:isolate;container-type:inline-size;height:min(62svh,620px);aspect-ratio:720/1274;max-width:100%;border-radius:var(--radius-card);overflow:hidden;box-shadow:var(--shadow-deep),0 0 0 1px var(--glass-hi-2)}
+.md-stage::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--grad-md-stage)}
+.md-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.md-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:var(--shadow-md-ln)}
+.md-ln{fill:none;stroke:var(--color-white);stroke-width:3;stroke-linecap:round}
+.md-rg{fill:none;stroke:var(--color-white);stroke-width:3}
+.md-dt{fill:var(--color-white)}
+.md-ul{position:absolute;left:8%;right:8%;bottom:-0.28em;height:max(1.5px,0.08em);border-radius:1px;background:var(--color-amber);transform-origin:0 50%}
+.md-lb{position:absolute;font-size:6cqw;font-weight:700;line-height:1.1;letter-spacing:-0.01em;white-space:nowrap;color:var(--color-white);text-shadow:var(--shadow-md-txt);transform-origin:50% 100%}
+.md-lb i{font-style:normal;color:var(--color-amber)}
+.md-lb.am{color:var(--color-amber)}
+.md-lb.big{font-size:9.6cqw;font-weight:800;letter-spacing:-0.02em;text-transform:uppercase;color:var(--color-amber);transform-origin:0 50%}
+.md-lb.a-b{translate:-50% -100%}
+.md-lb.a-bl{translate:0 -100%;transform-origin:0 100%}
+.md-lb.a-l{translate:0 -50%;transform-origin:0 50%}
+.md-wm{position:absolute;translate:-50% -100%;font-size:4.2cqw;font-weight:600;letter-spacing:0.01em;color:var(--color-white);opacity:.9;text-shadow:var(--shadow-md-txt)}
+.md-step{display:flex;gap:var(--space-sm)}
+.md-step span{display:flex;align-items:center;gap:var(--space-2xs);font-size:var(--text-xs);font-weight:600;color:var(--color-muted)}
+.md-step span::before{content:"";width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--color-rule-2)}
+.md-step span.on{color:var(--color-ink)}
+.md-step span.on::before{background:var(--color-accent);box-shadow:none}
+.md-cap{display:grid;width:100%;min-height:4.6em;text-align:center}
+.md-cap p{grid-area:1/1;margin-inline:auto;max-width:34ch;font-size:var(--text-md);line-height:1.45;color:var(--color-ink-2);transition:opacity var(--dur-long) var(--ease-out),transform var(--dur-long) var(--ease-out)}
 .md-cap p b{display:block;color:var(--color-ink);font-size:var(--text-lg);font-weight:650}
-.md-cap p.md-src{font-size:var(--text-sm);color:var(--color-muted)}
+.js .md-cap p:not(.on){opacity:0;transform:translateY(8px)}
 .md-acts{display:flex;gap:var(--space-sm);align-items:center}
 .md-x{position:absolute;top:calc(var(--space-md) + env(safe-area-inset-top));right:var(--space-md);z-index:3;width:48px;height:48px;border-radius:50%;border:1px solid var(--glass-hi-2);background:var(--color-veil);color:var(--color-ink);display:grid;place-items:center}
 .md-x:hover{background:var(--color-shade)}
@@ -949,8 +965,8 @@ html:not(.js) .gcta-sw .s2{display:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important}
 }
-.ch-scroll{display:inline-flex;flex-direction:column;align-items:center;gap:10px;color:var(--color-muted);font-size:var(--text-sm)}
-.ch-scroll i{display:block;width:1px;height:40px;background:linear-gradient(var(--color-accent),transparent);transform-origin:50% 0;animation:chscroll 1.8s ease-in-out infinite}
+.ch-scroll{display:inline-flex;flex-direction:column;align-items:center;gap:var(--space-xs);color:var(--color-muted);font-size:var(--text-sm)}
+.ch-scroll i{display:block;width:1px;height:40px;background:linear-gradient(var(--color-accent),transparent);transform-origin:50% 0;animation:chscroll 1.8s var(--ease-in-out) 4 both}
 @keyframes chscroll{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 @media (prefers-reduced-motion:reduce){.ch-scroll i{animation:none}}
 </style>
@@ -1149,12 +1165,12 @@ html:not(.js) .gcta-sw .s2{display:none}
         <div class="tp-ex">
           <div class="tp-thumbs" id="tpThumbs" role="group" aria-label="Exemplos deste tipo">
             <button type="button" class="tp-thumb" aria-current="true" aria-label="Exemplo: Lifting facial"><img src="assets/cir-lifting.jpg" alt="" width="540" height="960" loading="lazy"></button>
-            <button type="button" class="tp-thumb" aria-current="false" aria-label="Exemplo: Colostomia"><img src="assets/cir-colostomia.jpg" alt="" width="540" height="960" loading="lazy"></button>
+            <button type="button" class="tp-thumb" aria-current="false" aria-label="Exemplo: Colostomia"><img src="assets/cir-colostomia.jpg?v=2" alt="" width="540" height="960" loading="lazy"></button>
             <button type="button" class="tp-thumb" aria-current="false" aria-label="Exemplo: Verme no olho"><img src="assets/cir-verme.jpg" alt="" width="540" height="960" loading="lazy"></button>
             <button type="button" class="tp-thumb" aria-current="false" aria-label="Exemplo: Doar medula"><img src="assets/cir-medula.jpg" alt="" width="540" height="960" loading="lazy"></button>
             <button type="button" class="tp-thumb" aria-current="false" aria-label="Exemplo: Vesícula e diarreia"><img src="assets/cir-vesicula.jpg" alt="" width="540" height="960" loading="lazy"></button>
             <button type="button" class="tp-thumb" aria-current="false" aria-label="Exemplo: Cordão e placenta"><img src="assets/cir-cordao.jpg" alt="" width="540" height="960" loading="lazy"></button>
-            <button type="button" class="tp-thumb" aria-current="false" aria-label="Exemplo: Histerectomia"><img src="assets/cir-histerectomia.jpg" alt="" width="540" height="960" loading="lazy"></button>
+            <button type="button" class="tp-thumb" aria-current="false" aria-label="Exemplo: Histerectomia"><img src="assets/cir-histerectomia.jpg?v=2" alt="" width="540" height="960" loading="lazy"></button>
             <button type="button" class="tp-thumb" aria-current="false" aria-label="Exemplo: Bariátrica sleeve"><img src="assets/cir-sleeve.jpg" alt="" width="540" height="960" loading="lazy"></button>
           </div>
           <p class="tp-exl" id="tpExl" aria-live="polite">Exemplo: <b>Lifting facial</b>, 42 s</p>
@@ -1176,7 +1192,7 @@ html:not(.js) .gcta-sw .s2{display:none}
 
       <div class="tp-side">
         <div class="tp-pile" id="tpPile" tabindex="0" role="group" aria-roledescription="pilha" aria-label="Próximo tipo: Motion + Vídeo. Toque ou use as setas pra trocar">
-          <div class="pc" data-i="0"><div class="pv-v"><img src="assets/cir-colostomia.jpg" alt="" width="540" height="960" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/cir-colostomia-loop.mp4" poster="assets/cir-colostomia.jpg"></video></div><b class="pc-n">Vídeo Pulsar</b><small>100% animado</small></div>
+          <div class="pc" data-i="0"><div class="pv-v"><img src="assets/cir-colostomia.jpg?v=2" alt="" width="540" height="960" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/cir-colostomia-loop.mp4?v=2" poster="assets/cir-colostomia.jpg?v=2"></video></div><b class="pc-n">Vídeo Pulsar</b><small>100% animado</small></div>
           <div class="pc" data-i="1"><div class="pv-v"><img src="assets/mv-vista.jpg" alt="" width="540" height="960" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/mv-vista-loop.mp4" poster="assets/mv-vista.jpg"></video></div><b class="pc-n">Motion + Vídeo</b><small>abre com cena</small></div>
           <div class="pc" data-i="2"><div class="pv-v"><img src="assets/mo-aguaviva.jpg" alt="" width="540" height="960" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/mo-aguaviva-loop.mp4" poster="assets/mo-aguaviva.jpg"></video></div><b class="pc-n">Pulsar Motion</b><small>só imagem</small></div>
           <div class="pc" data-i="3"><div class="pv-v"><img src="assets/pr-infarto.jpg" alt="" width="540" height="960" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/pr-infarto-loop.mp4" poster="assets/pr-infarto.jpg"></video></div><b class="pc-n nm-cine">Pulsar Cinema</b><small>você no vídeo</small></div>
@@ -1194,12 +1210,12 @@ html:not(.js) .gcta-sw .s2{display:none}
     <div class="pp-head">
       <h2 id="ppH"><span id="ppHt" data-chroma>Valor do <span id="ppName">Vídeo Pulsar</span></span></h2>
       <p class="pp-kind" id="ppKind">100% animado. Cirurgia, o corpo por dentro, doenças e estética.</p>
-      <p class="pp-pay">Metade na aprovação do roteiro e do valor, metade na entrega do arquivo.</p>
+      <p class="pp-pay">50% ao aprovar o PDF com as cenas, 50% na entrega. Entrega em 2 dias úteis.</p>
       <a class="tlink pp-back js-go" href="#tipos"><svg aria-hidden="true" style="color:var(--color-accent);transform:rotate(180deg)"><use href="#i-dn"/></svg>Trocar o tipo</a>
     </div>
     <div class="pp-card">
         <div class="pp-body" id="ppBody">
-          <div class="pp-top"><span class="pp-th"><img id="ppTh" src="assets/cir-colostomia.jpg" alt="" width="540" height="960"></span><h3 id="ppCardN">Vídeo Pulsar<small>100% animado</small></h3></div>
+          <div class="pp-top"><span class="pp-th"><img id="ppTh" src="assets/cir-colostomia.jpg?v=2" alt="" width="540" height="960"></span><h3 id="ppCardN">Vídeo Pulsar<small>100% animado</small></h3></div>
           <div class="pp-packs" id="ppPacks" role="radiogroup" aria-label="Pacotes do Pulsar Motion" hidden></div>
           <p class="pp-price" id="ppPrice" aria-live="polite">R$ 550 a R$ 800</p>
           <p class="pp-per" id="ppPer">por vídeo</p>
@@ -1251,14 +1267,16 @@ html:not(.js) .gcta-sw .s2{display:none}
   <div class="container after-grid">
     <div>
       <h2 id="afterH" data-chroma>Depois que você pede</h2>
-      <p class="seal"><b>Nada é feito sem a sua aprovação.</b>Nenhuma cena é gerada e nenhum valor é cobrado antes de você dizer sim ao roteiro e ao número fechado.</p>
+      <p class="seal"><b>Nada é feito sem a sua aprovação.</b><span>Nenhuma cena é gerada e nenhum valor é cobrado antes de você aprovar o PDF com as cenas e a narração.</span></p>
     </div>
     <div class="after">
       <ol>
-        <li data-n="1"><div><b>Você me conta a ideia</b><span>Do jeito que ela está na sua cabeça. Pode ser só a direção.</span></div></li>
-        <li data-n="2"><div><b>Eu escrevo o roteiro</b><span>O que prende nos primeiros segundos e o que precisa ser mostrado.</span></div></li>
-        <li data-n="3"><div><b>Eu te digo quantas cenas</b><span>E o valor fechado, pelo que o roteiro exige.</span></div></li>
-        <li data-n="4"><div><b>A gente bate isso junto</b><span>Você conhece o seu público, eu conheço o formato.</span></div></li>
+        <li data-n="1"><div><b>A gente troca ideia sobre o tema</b><span>Você me conta a ideia, pode ser só a direção.</span></div></li>
+        <li data-n="2"><div><b>Fechamos o roteiro e a narração</b><span>O gancho e o que precisa aparecer.</span></div></li>
+        <li data-n="3"><div><b>Você aprova o PDF</b><span>Com as cenas pensadas pro vídeo e a narração.</span></div></li>
+        <li data-n="4"><div><b>Aprovou, você paga 50%</b><span>Só então eu começo a gerar as cenas.</span></div></li>
+        <li data-n="5"><div><b>Entrega em 2 dias úteis</b><span>Todos os vídeos, contando da aprovação.</span></div></li>
+        <li data-n="6"><div><b>Os outros 50% na entrega</b><span>Quando os arquivos chegam pra você.</span></div></li>
       </ol>
     </div>
   </div>
@@ -1280,9 +1298,9 @@ html:not(.js) .gcta-sw .s2{display:none}
         <div class="oknext">
           <p class="hd2">O que acontece agora</p>
           <ol>
-            <li>Eu leio o seu tema e escrevo o roteiro.</li>
-            <li>Te respondo com a sugestão de quantas cenas ele pede e o valor fechado.</li>
-            <li>A gente acerta isso junto. Nada é produzido antes do seu ok.</li>
+            <li>A gente troca ideia sobre o tema e fecha o roteiro e a narração.</li>
+            <li>Você recebe o PDF com as cenas e a narração pra aprovar.</li>
+            <li>Aprovou, você paga 50% e eu entrego em 2 dias úteis. Os outros 50% na entrega.</li>
           </ol>
           <p class="hd3">Resposta em até um dia útil, no e-mail que você deixou.</p>
         </div>
@@ -1364,8 +1382,8 @@ html:not(.js) .gcta-sw .s2{display:none}
     <div class="acc">
       <details name="faq"><summary><span>Por que o valor muda de um vídeo pro outro?</span><span class="plus" aria-hidden="true"></span></summary><p>Porque o trabalho muda com a ideia. Um vídeo de 40 segundos com 10 cenas dá muito mais trabalho que um de 40 segundos com 4 cenas, mesmo tendo a mesma duração.</p></details>
       <details name="faq"><summary><span>Por que o Vídeo Pulsar vem como faixa?</span><span class="plus" aria-hidden="true"></span></summary><p>Porque o mesmo número de cenas pode exigir ferramentas diferentes. Uma pessoa falando precisa de sincronia labial; o mesmo personagem em oito cenas precisa de continuidade. Esses modelos custam, por segundo gerado, até vinte vezes mais que os simples. Depois que eu leio o seu tema eu te digo o número fechado, e você aprova antes de começar.</p></details>
-      <details name="faq"><summary><span>Em quanto tempo fica pronto?</span><span class="plus" aria-hidden="true"></span></summary><p>O prazo padrão é de 6 dias úteis contados da aprovação do roteiro, não do dia do pedido. Se precisar mais rápido dá, com acréscimo, porque significa furar a fila de outro projeto.</p></details>
-      <details name="faq"><summary><span>E se eu não gostar?</span><span class="plus" aria-hidden="true"></span></summary><p>O roteiro vai pra sua aprovação antes de qualquer cena ser gerada, que é onde a mudança sai de graça. Depois da entrega você tem duas rodadas de ajuste inclusas. Trocar o tema é outro vídeo.</p></details>
+      <details name="faq"><summary><span>Em quanto tempo fica pronto?</span><span class="plus" aria-hidden="true"></span></summary><p>Em 2 dias úteis contados da aprovação do PDF com as cenas e a narração, não do dia do pedido. Todos os vídeos do pedido saem nesse prazo.</p></details>
+      <details name="faq"><summary><span>E se eu não gostar?</span><span class="plus" aria-hidden="true"></span></summary><p>O roteiro, a narração e o PDF com as cenas vão pra sua aprovação antes de qualquer cena ser gerada, que é onde a mudança sai de graça. Depois da entrega você tem duas rodadas de ajuste inclusas. Trocar o tema é outro vídeo.</p></details>
       <details name="faq"><summary><span>O vídeo sai assinado por mim?</span><span class="plus" aria-hidden="true"></span></summary><p>Sai. Ele vai pra sua página, com a sua voz editorial, e nada é publicado com meu nome sem você pedir. Por isso a checagem é rigorosa: quem responde pelo conteúdo publicado é você.</p></details>
       <details name="faq"><summary><span>O que é o collab?</span><span class="plus" aria-hidden="true"></span></summary><p>O vídeo sai também no @pulsar.science, em publicação conjunta, e sua página aparece pra uma audiência que já existe. Nesse caso o número de cenas e o corte editorial são definidos por mim.</p></details>
     </div>
@@ -1397,15 +1415,26 @@ html:not(.js) .gcta-sw .s2{display:none}
 
 <div class="md" id="md" role="dialog" aria-modal="true" aria-label="O que é motion">
   <div class="md-box">
-    <div class="md-stage">
-      <video class="md-vid" id="mdVid" muted loop playsinline preload="none" poster="assets/motion-hernia.jpg" data-src="assets/motion-hernia.mp4" aria-label="Trecho do vídeo da hérnia de disco: os nomes vértebra, disco, núcleo, hérnia e raiz do nervo ciático aparecem animados por cima da imagem"></video>
-      <button type="button" class="md-snd" id="mdSnd" aria-pressed="false"><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg><span id="mdSndT">Ouvir com som</span></button>
+    <div class="md-stage" id="mdStage">
+      <img class="md-img" id="mdImg" src="assets/motion-hernia-img.jpg" alt="Disco da coluna em 3D, com o gel escapando por uma fissura em direção à raiz do nervo" width="720" height="1274" loading="lazy" decoding="async">
+      <svg class="md-svg" viewBox="0 0 720 1274" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g class="md-k" data-k="0"><path class="md-ln" d="M500 300 L520 182"/><circle class="md-rg" cx="500" cy="300" r="9"/><circle class="md-dt" cx="500" cy="300" r="3.5"/></g>
+        <g class="md-k" data-k="1"><path class="md-ln" d="M286 598 L170 462"/><circle class="md-rg" cx="286" cy="598" r="9"/><circle class="md-dt" cx="286" cy="598" r="3.5"/></g>
+        <g class="md-k" data-k="2"><path class="md-ln" d="M336 656 L410 690"/><circle class="md-rg" cx="336" cy="656" r="9"/><circle class="md-dt" cx="336" cy="656" r="3.5"/></g>
+        <g class="md-k" data-k="3"><path class="md-ln" d="M228 862 L370 904"/><circle class="md-rg" cx="228" cy="862" r="9"/><circle class="md-dt" cx="228" cy="862" r="3.5"/></g>
+      </svg>
+      <span class="md-lb a-b am" data-k="0" style="left:72.2%;top:14%">anel fibroso</span>
+      <span class="md-lb a-bl" data-k="1" style="left:6.4%;top:35.8%">núcleo pulposo <i>· o gel</i></span>
+      <span class="md-lb a-l big" data-k="2" style="left:58%;top:54.3%">Hérnia</span>
+      <span class="md-lb a-l" data-k="3" style="left:52.4%;top:71%">raiz do nervo</span>
+      <span class="md-wm" id="mdWm" style="left:50%;top:94.6%">pulsar.science<i class="md-ul" id="mdUl"></i></span>
     </div>
-    <div class="md-cap">
-      <p><b>Isto é motion.</b>Texto, linha e destaque animados por cima da imagem.</p>
-      <p class="md-src">Trecho do meu vídeo da hérnia de disco.</p>
+    <div class="md-step" aria-hidden="true"><span class="on" id="mdS1">Só o motion</span><span id="mdS2">Motion sobre a imagem</span></div>
+    <div class="md-cap" aria-live="polite">
+      <p class="on" id="mdC1"><b>Isto é motion.</b>Texto, linha e destaque se mexendo, ainda sem imagem.</p>
+      <p id="mdC2"><b>Agora por cima da imagem.</b>O Pulsar Motion é isso: elementos gráficos animados sobre a imagem.</p>
     </div>
-    <div class="md-acts"><button type="button" class="btn btn-s" id="mdPause" aria-pressed="false">Pausar</button><button type="button" class="btn btn-s" id="mdAgain">Ver de novo</button></div>
+    <div class="md-acts"><button type="button" class="btn btn-s" id="mdAgain">Ver de novo</button></div>
   </div>
   <button type="button" class="md-x" id="mdClose" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
 </div>
@@ -1450,6 +1479,9 @@ window.NUMEROS = {
     { nome: "Renan Horisawa",      area: "Eu mesmo, no @horisawa. Cresci só fazendo collab, sem produzir nenhum vídeo.", antes: "5 mil", hoje: "22,2 mil" }
   ]
 };
+/* arquivos refeitos: o numero da versao obriga o celular a baixar de novo (sobe 1 a cada troca) */
+window.VERSAO = { "cir-colostomia": 2, "cir-histerectomia": 2 };
+window.arq = function(k, ext){ var v = window.VERSAO[k]; return "assets/" + k + ext + (v ? "?v=" + v : ""); };
 /* ==================== FIM DOS NUMEROS ==================== */
 (function(){
   var N = window.NUMEROS;
@@ -1920,9 +1952,12 @@ try { lgnav($("bar")); } catch (e){ var lgb = document.querySelector(".lg-bar");
       .to({}, { duration: .5 });
   }, hero);
   // a doca aparece so depois que o hero inteiro passou
-  ScrollTrigger.create({ trigger: hero.parentNode.classList.contains("pin-spacer") ? hero.parentNode : hero, start: "top top", end: "bottom 30%",
-    onToggle: function(s){ window.setInHero(s.isActive); } });
-  if (window.scrollY < 10) window.setInHero(true);
+  // (pela posicao, nao por evento de entrada: vale tambem quando a pagina abre ja rolada ou pula direto pra uma tela)
+  var heroBox = hero.parentNode.classList.contains("pin-spacer") ? hero.parentNode : hero, hRaf = 0;
+  function heroCheck(){ hRaf = 0; window.setInHero(heroBox.getBoundingClientRect().bottom > innerHeight * 0.3); }
+  addEventListener("scroll", function(){ if (!hRaf) hRaf = requestAnimationFrame(heroCheck); }, { passive: true });
+  addEventListener("resize", heroCheck);
+  heroCheck();
   // o encaixe da rolagem sai enquanto o ScrollTrigger mede a pagina, senao ele mede no lugar errado
   var html = document.documentElement;
   ScrollTrigger.addEventListener("refreshInit", function(){ html.classList.remove("snap"); });
@@ -1949,7 +1984,7 @@ try { lgnav($("bar")); } catch (e){ var lgb = document.querySelector(".lg-bar");
   var m = document.getElementById("pvModal"), v = document.getElementById("pvVideo"), t = document.getElementById("pvTitle"), last = null;
   window.pvOpen = function(k, titulo, sub, de){
     last = de || null;
-    v.poster = "assets/" + k + ".jpg";
+    v.poster = window.arq(k, ".jpg");
     v.src = "assets/" + k + ".mp4";
     v.muted = false;
     t.innerHTML = titulo + "<span>" + (sub || "") + "</span>";
@@ -2150,21 +2185,23 @@ var TIPOS = [
          ["cir-medula","Doar medula","39 s"], ["cir-vesicula","Vesícula e diarreia","37 s"], ["cir-cordao","Cordão e placenta","1,5 mi de views"],
          ["cir-histerectomia","Histerectomia","1 min 45"], ["cir-sleeve","Bariátrica sleeve","59 s"] ] },
   { id:"mv", nome:"Motion + Vídeo", palavra:"Motion+", curto:"abre com cena",
-    kind:"Abre com cena, explica com motion.",
+    kind:"Mais em conta, pra você postar sempre. Abre com uma cena em vídeo e o resto é imagem com motion.",
     titulo:"Motion + Vídeo", campo:"Motion + Vídeo",
-    desc:"A primeira cena é vídeo acontecendo, pra prender nos primeiros segundos. O resto é imagem com motion explicando enquanto a narração fala.",
-    preco:{ valor:"Valor combinado pela ideia", nota:"Me conta o tema e eu te passo o valor fechado." },
-    itens:[ "A primeira cena é vídeo acontecendo", "O resto é imagem com motion", "Explica enquanto a narração fala" ],
+    desc:"Um vídeo mais em conta pra você manter o ritmo de postagem no Instagram. A primeira cena é vídeo de verdade, pra prender nos primeiros segundos; o resto é imagem com motion explicando enquanto a narração fala. Por causa dessa cena de abertura, sai um pouco acima do Pulsar Motion.",
+    preco:{ nota:"Um pouco acima do Pulsar Motion, pela cena de abertura em vídeo.",
+      pacotes:[ { nome:"15 vídeos", valor:"R$ 1.200", por:"R$ 80 por vídeo" },
+                { nome:"30 vídeos", valor:"R$ 2.160", por:"R$ 72 por vídeo, 10% a menos" } ] },
+    itens:[ "Mais em conta, pra postar sempre", "Abre com uma cena em vídeo", "O resto é imagem com motion" ],
     ex:[ ["mv-triangulo","Triângulo do perigo","66 s"], ["mv-vista","Vista escurecendo","28 s"],
          ["mv-espirro","Espirro com sol","29 s"], ["mv-meconio","Mecônio","1 mi de views"] ] },
   { id:"mo", nome:"Pulsar Motion", extra:"(elementos gráficos animados)", palavra:"Motion", curto:"só imagem",
-    kind:"Só imagem, com o motion por cima. Pra postar toda semana.",
+    kind:"Também mais em conta, pra você postar sempre. Aqui toda cena é imagem com motion, sem cena em vídeo.",
     titulo:"Pulsar Motion", campo:"Pulsar Motion (só imagem, elementos gráficos animados)",
-    desc:"Só imagem do começo ao fim. Quem se mexe é o motion: texto, seta, linha, zoom. O jeito mais em conta de manter o perfil postando.",
-    preco:{ nota:"Vídeos de até 45 segundos.",
+    desc:"O jeito mais em conta de manter o seu perfil postando. Diferente do Motion + Vídeo, aqui não tem cena em vídeo: toda cena é imagem, e quem se mexe é o motion, com texto, seta, linha e zoom.",
+    preco:{ nota:"Vídeos de até 45 segundos.", limite:"vídeos de até 45 s",
       pacotes:[ { nome:"15 vídeos", valor:"R$ 800",   por:"R$ 53,33 por vídeo" },
                 { nome:"30 vídeos", valor:"R$ 1.440", por:"R$ 48 por vídeo, 10% a menos" } ] },
-    itens:[ "Só imagem do começo ao fim", "Texto, seta, linha e zoom se mexendo", "Pra postar toda semana" ],
+    itens:[ "O mais em conta, pra postar sempre", "Toda cena é imagem com motion", "Texto, seta, linha e zoom animados" ],
     ex:[ ["mo-soluco","Soluço","28 s"], ["mo-aguaviva","Água-viva","30 s"],
          ["mo-tranco","Tranco ao dormir","28 s"], ["mo-hioide","Hioide","52 s"] ] },
   { id:"cine", nome:NOME_CINEMA, palavra:"Cinema", curto:"você no vídeo",
@@ -2211,7 +2248,7 @@ var TIPOS = [
   /* ---------- o que vai pro e-mail ---------- */
   function faixa(){
     var t = TIPOS[A], p = t.preco;
-    if (p.pacotes){ var k = p.pacotes[PK]; return { longo: t.nome + ": pacote de " + k.nome + " por " + k.valor + " (" + k.por + "), vídeos de até 45 s", curto: k.nome + " por " + k.valor }; }
+    if (p.pacotes){ var k = p.pacotes[PK]; return { longo: t.nome + ": pacote de " + k.nome + " por " + k.valor + " (" + k.por + ")" + (p.limite ? ", " + p.limite : ""), curto: k.nome + " por " + k.valor }; }
     if (p.sub) return { longo: t.nome + ": " + p.valor + " " + p.sub, curto: p.valor + " " + p.sub };
     return { longo: t.nome + ": valor combinado pela ideia", curto: p.valor };
   }
@@ -2237,7 +2274,7 @@ var TIPOS = [
   function packs(){
     var box = $("ppPacks"), p = TIPOS[A].preco;
     if (!p.pacotes){ box.hidden = true; box.innerHTML = ""; return; }
-    box.hidden = false;
+    box.hidden = false; box.setAttribute("aria-label", "Pacotes do " + TIPOS[A].nome);
     box.innerHTML = p.pacotes.map(function(k, j){
       return '<button type="button" class="pp-pack" role="radio" aria-checked="' + (j === PK) + '" tabindex="' + (j === PK ? 0 : -1) + '"><span><b>' + k.nome + '</b><small>' + k.por.split(", ")[0] + '</small></span><i aria-hidden="true">' + OK + '</i></button>';
     }).join("");
@@ -2259,7 +2296,7 @@ var TIPOS = [
     var t = TIPOS[A], p = t.preco;
     $("ppName").textContent = t.nome; $("ppKind").textContent = t.kind;
     $("ppCardN").innerHTML = t.nome + "<small>" + (t.extra || t.curto) + "</small>";
-    $("ppTh").src = "assets/" + t.ex[0][0] + ".jpg";
+    $("ppTh").src = window.arq(t.ex[0][0], ".jpg");
     packs();
     var val = p.pacotes ? p.pacotes[PK].valor : p.valor, per = p.pacotes ? p.pacotes[PK].por : (p.sub || "");
     setPrice(val, anim);
@@ -2277,8 +2314,8 @@ var TIPOS = [
 
   /* ---------- video grande ---------- */
   function setStage(){
-    var e = TIPOS[A].ex[EX], src = "assets/" + e[0] + "-loop.mp4";
-    poster.src = "assets/" + e[0] + ".jpg"; refl.src = poster.src; vid.poster = poster.src;
+    var e = TIPOS[A].ex[EX], src = window.arq(e[0], "-loop.mp4");
+    poster.src = window.arq(e[0], ".jpg"); refl.src = poster.src; vid.poster = poster.src;
     if (vid.getAttribute("src") !== src){
       vid.classList.add("fade");
       vid.src = src;
@@ -2290,7 +2327,7 @@ var TIPOS = [
   function moreMask(){ var t = $("tpThumbs"); t.classList.toggle("more", t.scrollWidth - t.clientWidth - t.scrollLeft > 6); }
   function thumbs(){
     var t = TIPOS[A], s = "";
-    t.ex.forEach(function(e,i){ s += '<button type="button" class="tp-thumb" aria-current="'+(i===EX)+'" aria-label="Exemplo: '+e[1]+'"><img src="assets/'+e[0]+'.jpg" alt="" width="540" height="960" loading="lazy"></button>'; });
+    t.ex.forEach(function(e,i){ s += '<button type="button" class="tp-thumb" aria-current="'+(i===EX)+'" aria-label="Exemplo: '+e[1]+'"><img src="'+window.arq(e[0], ".jpg")+'" alt="" width="540" height="960" loading="lazy"></button>'; });
     $("tpThumbs").innerHTML = s; $("tpThumbs").scrollLeft = 0;
     bindThumbs(); moreMask();
   }
@@ -2436,43 +2473,67 @@ var TIPOS = [
 })();
 
 /* ============================================================
-   O QUE E MOTION: o trecho do video da hernia de disco toca mudo
-   assim que abre (sem movimento reduzido); o botao liga o som.
+   O QUE E MOTION, no estilo do motion do Renan: linha branca fina
+   que sai de um anel no ponto da anatomia, nome em branco com a
+   palavra curta em ambar, entrada rapida com escala. Primeiro so os
+   graficos no palco escuro; depois a imagem entra por baixo e os
+   mesmos graficos voltam por cima dela. GSAP.
    ============================================================ */
 (function(){
   var md = document.getElementById("md"), btn = document.getElementById("tpWhat");
   if (!md || !btn) return;
   var $ = function(id){ return document.getElementById(id); };
-  var v = $("mdVid"), snd = $("mdSnd"), last = null;
-  function sound(on){
-    v.muted = !on; snd.setAttribute("aria-pressed", on ? "true" : "false");
-    $("mdSndT").textContent = on ? "Com som" : "Ouvir com som";
-  }
-  function play(fromStart){
-    if (!v.getAttribute("src")) v.src = v.dataset.src;
-    if (fromStart) v.currentTime = 0;
-    var p = v.play(); if (p && p.catch) p.catch(function(){});
+  var keys = [].slice.call(md.querySelectorAll(".md-k")), lbs = [].slice.call(md.querySelectorAll(".md-lb"));
+  var img = $("mdImg"), wm = $("mdWm"), ul = $("mdUl"), tl = null, last = null;
+  function cap(n){ $("mdC1").classList.toggle("on", n === 1); $("mdC2").classList.toggle("on", n === 2); $("mdS1").classList.toggle("on", n === 1); $("mdS2").classList.toggle("on", n === 2); }
+  function len(p){ try { return Math.ceil(p.getTotalLength()) + 2; } catch (e){ return 300; } }
+  function play(){
+    if (tl){ tl.kill(); tl = null; }
+    if (!window.gsap || REDUCE){ cap(2); return; }
+    var parts = keys.map(function(g, k){ return { ln: g.querySelector(".md-ln"), rg: g.querySelector(".md-rg"), dt: g.querySelector(".md-dt"), lb: lbs[k] }; });
+    function reset(){
+      parts.forEach(function(p){ var L = len(p.ln); gsap.set(p.ln, { strokeDasharray: L, strokeDashoffset: L }); gsap.set([p.rg, p.dt], { scale: 0, transformOrigin: "50% 50%" }); gsap.set(p.lb, { autoAlpha: 0, scale: .6 }); });
+      gsap.set(ul, { scaleX: 0 }); gsap.set(wm, { autoAlpha: 0, y: 6 });
+    }
+    function draw(t){
+      parts.forEach(function(p, k){
+        var a = t + k * 0.55;
+        tl.to(p.rg, { scale: 1, duration: .35, ease: "back.out(3)" }, a)
+          .to(p.dt, { scale: 1, duration: .25, ease: "power2.out" }, a + .05)
+          .to(p.ln, { strokeDashoffset: 0, duration: .45, ease: "power2.inOut" }, a + .15)
+          .to(p.lb, { autoAlpha: 1, scale: 1, duration: .4, ease: "back.out(2.4)" }, a + .5);
+      });
+      tl.to(wm, { autoAlpha: .9, y: 0, duration: .5, ease: "power2.out" }, t + 2.4)
+        .to(ul, { scaleX: 1, duration: .5, ease: "power2.inOut" }, t + 2.55);
+    }
+    function out(t){
+      tl.to(lbs.concat([wm]), { autoAlpha: 0, scale: .9, duration: .3, ease: "power2.in" }, t)
+        .to(parts.map(function(p){ return p.ln; }), { strokeDashoffset: function(i, el){ return len(el); }, duration: .35, ease: "power2.in" }, t)
+        .to(ul, { scaleX: 0, duration: .3, ease: "power2.in" }, t)
+        .to(parts.map(function(p){ return p.rg; }).concat(parts.map(function(p){ return p.dt; })), { scale: 0, duration: .25, ease: "power2.in" }, t + .1);
+    }
+    reset(); cap(1);
+    gsap.set(img, { autoAlpha: 0, scale: 1.08 });
+    tl = gsap.timeline();
+    draw(.35);
+    out(3.9);
+    tl.call(function(){ cap(2); }, null, 4.35)
+      .to(img, { autoAlpha: 1, scale: 1, duration: 1.3, ease: "power2.out" }, 4.35);
+    draw(5.3);
   }
   function open(){
     last = document.activeElement;
-    sound(false);
     md.classList.add("open"); document.documentElement.style.overflow = "hidden";
-    if (!REDUCE) play(true); else if (!v.getAttribute("src")){ v.preload = "metadata"; v.src = v.dataset.src; }
-    pauseUi();
-    setTimeout(function(){ snd.focus({ preventScroll: true }); }, 60);
+    play();
+    setTimeout(function(){ $("mdAgain").focus({ preventScroll: true }); }, 60);
   }
   function close(){
     md.classList.remove("open"); document.documentElement.style.overflow = "";
-    v.pause(); sound(false);
+    if (tl){ tl.kill(); tl = null; }
     if (last) last.focus({ preventScroll: true });
   }
-  var pz = $("mdPause");
-  function pauseUi(){ var p = v.paused; pz.textContent = p ? (v.currentTime > 0 ? "Continuar" : "Tocar") : "Pausar"; pz.setAttribute("aria-pressed", p ? "true" : "false"); }
-  v.addEventListener("play", pauseUi); v.addEventListener("pause", pauseUi);
-  pz.addEventListener("click", function(){ if (v.paused) play(false); else v.pause(); });
   btn.addEventListener("click", open);
-  snd.addEventListener("click", function(){ sound(v.muted); play(false); });
-  $("mdAgain").addEventListener("click", function(){ play(true); });
+  $("mdAgain").addEventListener("click", play);
   $("mdClose").addEventListener("click", close);
   md.addEventListener("click", function(e){ if (e.target === md) close(); });
   addEventListener("keydown", function(e){ if (e.key === "Escape" && md.classList.contains("open")) close(); });
