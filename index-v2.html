@@ -1087,6 +1087,7 @@ html:not(.js) .gcta-sw .s2{display:none}
 .ch-scroll{display:inline-flex;flex-direction:column;align-items:center;gap:var(--space-xs);color:var(--color-muted);font-size:var(--text-sm)}
 .ch-scroll i{display:block;width:1px;height:40px;background:linear-gradient(var(--color-accent),transparent);transform-origin:50% 0;animation:chscroll 1.8s var(--ease-in-out) 4 both}
 @keyframes chscroll{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+.ch-scroll-q i{height:48px;animation-iteration-count:infinite}
 @media (prefers-reduced-motion:reduce){.ch-scroll i{animation:none}}
 </style>
 </head>
@@ -1202,10 +1203,10 @@ html:not(.js) .gcta-sw .s2{display:none}
     </div>
   </section>
 
-  <section class="ch-cta" aria-label="Agora é o seu perfil">
-    <h2 id="chCtaH">Agora é o seu perfil.</h2>
-    <p>Primeiro os números, depois os tipos de vídeo, os exemplos e a sua cotação.</p>
-    <div class="ch-btns ch-btns-cue"><span class="ch-scroll" aria-hidden="true">role pra ver os números<i></i></span></div>
+  <section class="ch-cta" aria-label="Agora é a sua vez">
+    <h2 id="chCtaH">Agora é a sua vez.</h2>
+    <p>O próximo perfil a crescer com esses vídeos pode ser o seu.</p>
+    <div class="ch-btns ch-btns-cue"><span class="ch-scroll ch-scroll-q" aria-hidden="true"><i></i></span></div>
     <a class="tlink" href="https://wa.me/5511961751481?text=Oi!%20Vim%20pela%20p%C3%A1gina%20de%20cota%C3%A7%C3%A3o%20de%20v%C3%ADdeo%20da%20Pulsar." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Prefere conversar? Chama no WhatsApp</a>
   </section>
 </div>
