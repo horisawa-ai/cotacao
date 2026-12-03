@@ -173,7 +173,7 @@ button{cursor:pointer}
 @media (prefers-reduced-transparency:reduce){.bg-lit,.bg-grain{display:none}}
 
 /* cada tela: uma pagina so, encaixada na rolagem */
-.scr{position:relative;min-height:100vh;min-height:100svh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;
+.scr{position:relative;min-height:100vh;min-height:100svh;min-height:100dvh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;
   padding:var(--scr-top) 0 var(--bar-space);overflow:clip}
 .scr>.container{flex:none}
 .nm-grid,.fn-grid,.deal-grid,.faq-grid,.vr-hd{grid-template-columns:minmax(0,1fr)}
@@ -757,7 +757,7 @@ details[open]>summary .plus{transform:rotate(45deg)}
 /* ============================================================
    RODAPE
    ============================================================ */
-.foot{scroll-snap-align:start;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--scr-top) 0 calc(var(--bar-space) + var(--space-xl));border-top:var(--rule-hair) solid var(--color-rule)}
+.foot{scroll-snap-align:start;min-height:100svh;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--scr-top) 0 calc(var(--bar-space) + var(--space-xl));border-top:var(--rule-hair) solid var(--color-rule)}
 .foot .mark{display:block;font-size:clamp(3rem,9vw,7.5rem);line-height:1;letter-spacing:-0.05em}
 .foot-row{display:grid;gap:var(--space-lg);margin-top:var(--space-xl)}
 @media (min-width:48rem){.foot-row{grid-template-columns:minmax(0,1fr) auto;align-items:end}}
@@ -953,6 +953,56 @@ details[open]>summary .plus{transform:rotate(45deg)}
 .tp-what i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--color-accent);color:var(--color-accent-ink)}
 .tp-what i svg{width:12px;height:12px;margin-left:var(--space-3xs)}
 .tp[data-t="mo"] .tp-what,.tp[data-t="mv"] .tp-what{display:inline-flex}
+.tp-slot{display:contents}
+.tp-hint{display:none}
+
+/* ============================================================
+   TIPOS NO CELULAR: uma grade rigida que ocupa a tela inteira e
+   nao se mexe quando o tipo muda. Linha 1 o titulo (com o lugar
+   da legenda reservado), a frase do tipo em duas linhas fixas e o
+   lugar do "O que e motion?" reservado em todo tipo; linha 2 o
+   video grande e a pilha de vidro dividindo a largura toda e
+   esticando ate o fim; linha 3 os exemplos; linha 4, sempre no
+   mesmo lugar logo acima da barra, o botao pro valor.
+   A tela mede a altura real do Safari (dvh), entao a proxima tela
+   nao aparece embaixo da barra nem sobra faixa vazia.
+   ============================================================ */
+@media (max-width:39.99rem){
+  .tp.scr{height:100svh;height:100dvh;min-height:0;justify-content:flex-start;padding-top:calc(var(--space-sm) + env(safe-area-inset-top));padding-bottom:calc(var(--dock-h) + var(--space-sm) + var(--space-sm) + env(safe-area-inset-bottom))}
+  .tp.scr>.container{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+  .tp-grid{flex:1 1 auto;min-height:0;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;column-gap:var(--space-sm);row-gap:var(--space-sm);align-items:stretch}
+  .tp-head{grid-row:1;gap:var(--space-2xs)}
+  .tp-names{font-size:clamp(2rem,9.4vw,2.5rem);line-height:1.02}
+  .tp-names small{margin-top:var(--space-3xs);font-size:var(--text-xs);min-height:1.3em}
+  .tp-kind{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;height:2.7em;font-size:0.875rem;line-height:1.35;max-width:none}
+  .tp-slot{display:grid;align-items:center;justify-items:start;height:36px}
+  .tp-slot>*{grid-area:1/1}
+  .tp-what{min-height:36px;padding-right:var(--space-sm);font-size:var(--text-xs)}
+  .tp-what i{width:24px;height:24px}
+  .tp:not([data-t="mo"]):not([data-t="mv"]) .tp-hint{display:flex}
+  .tp-hint{align-items:center;gap:var(--space-xs);font-size:var(--text-xs);color:var(--color-muted)}
+  .tp-hint svg{width:12px;height:12px;color:var(--color-accent)}
+  .tp-stage{grid-row:2;grid-column:1;height:auto;aspect-ratio:auto;min-height:0}
+  .tp-card{inset:0}
+  .tp-refl{display:none}
+  .tp-side{grid-row:2;grid-column:2;display:flex;flex-direction:column;align-items:stretch;align-self:stretch;gap:var(--space-xs);min-height:0}
+  .tp-pile{--pw:auto;width:auto;flex:1 1 auto;min-height:0;aspect-ratio:auto;margin:0 var(--space-2xs) 0 0}
+  .pc{gap:var(--space-2xs);padding:var(--space-2xs)}
+  .pc b{font-size:var(--text-sm);padding-top:var(--space-3xs)}
+  .pc small{font-size:var(--text-xs)}
+  .tp-pilel{flex:none;max-width:none;height:2.7em;font-size:var(--text-xs);line-height:1.35;text-align:left;color:var(--color-ink-2)}
+  .tp-ex{grid-row:3}
+  .tp-thumbs{padding-block:var(--space-2xs)}
+  .tp-thumb{width:clamp(44px,5.6svh,56px)}
+  .tp-exl{font-size:var(--text-xs);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* o botao pro valor: secundario, centrado, sempre no mesmo lugar logo acima da barra */
+  .tp-go{grid-row:4;justify-self:center;align-self:end;min-height:44px;min-width:0;padding:0 var(--space-md) 0 var(--space-lg);gap:var(--space-xs);font-size:var(--text-sm);font-weight:600;color:var(--color-ink);
+    background:var(--gcta-bg);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px var(--tint-accent-3),inset 0 1px 0 var(--glass-hi-2)}
+  .tp-go i{width:auto;height:auto;background:none;color:var(--color-accent)}
+  .tp-go i svg{width:16px;height:16px;animation:tpGo 2.4s var(--ease-in-out) 3}
+  .tp-go:hover{transform:none;box-shadow:inset 0 0 0 1px var(--color-accent),inset 0 1px 0 var(--glass-hi-2)}
+}
+@media (max-width:39.99rem) and (max-height:800px){.tp-grid{row-gap:var(--space-xs)}}
 
 /* o rotulo do botao da barra troca de "Pedir cotação" pra "Enviar cotação" quando o formulario esta na tela */
 .gcta-sw{display:grid}
@@ -1204,7 +1254,7 @@ html:not(.js) .gcta-sw .s2{display:none}
         <div class="tp-head">
           <h2 id="tpH"><span class="vh">Escolha o tipo de vídeo: </span><span class="tp-names" id="tpNames"><span class="on" data-chroma>Vídeo Pulsar</span><span aria-hidden="true">Motion + Vídeo</span><span aria-hidden="true">Pulsar Motion<small>(elementos gráficos animados)</small></span><span aria-hidden="true" class="nm-cine">Pulsar Cinema</span></span></h2>
           <p class="tp-kind" id="tpKind">100% animado. Cirurgia, o corpo por dentro, doenças e estética.</p>
-          <button type="button" class="tp-what" id="tpWhat"><i><svg aria-hidden="true"><use href="#i-play"/></svg></i>O que é motion?</button>
+          <div class="tp-slot"><button type="button" class="tp-what" id="tpWhat"><i><svg aria-hidden="true"><use href="#i-play"/></svg></i>O que é motion?</button><p class="tp-hint"><svg aria-hidden="true"><use href="#i-play"/></svg>Toque no vídeo pra ver com som</p></div>
           <p class="tp-desc" id="tpDesc">Toda cena é vídeo acontecendo: a cirurgia, o corpo por dentro, a doença, o procedimento estético do começo ao fim. Com narração, trilha e legenda.</p>
         </div>
         <div class="tp-ex">
@@ -1242,7 +1292,7 @@ html:not(.js) .gcta-sw .s2{display:none}
           <div class="pc" data-i="2"><div class="pv-v"><img src="assets/mo-aguaviva.jpg" alt="" width="540" height="960" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/mo-aguaviva-loop.mp4" poster="assets/mo-aguaviva.jpg"></video></div><b class="pc-n">Pulsar Motion</b><small>só imagem</small></div>
           <div class="pc" data-i="3"><div class="pv-v"><img src="assets/pr-infarto.jpg" alt="" width="540" height="960" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/pr-infarto-loop.mp4" poster="assets/pr-infarto.jpg"></video></div><b class="pc-n nm-cine">Pulsar Cinema</b><small>você no vídeo</small></div>
         </div>
-        <p class="tp-pilel">O próximo tipo. Toque pra ver</p>
+        <p class="tp-pilel">Toque no cartão pra ver o próximo tipo</p>
       </div>
     </div>
   </div>
@@ -2373,7 +2423,7 @@ var TIPOS = [
          ["cir-medula","Doar medula","39 s"], ["cir-vesicula","Vesícula e diarreia","37 s"], ["cir-cordao","Cordão e placenta","1,5 mi de views"],
          ["cir-histerectomia","Histerectomia","1 min 45"], ["cir-sleeve","Bariátrica sleeve","59 s"] ] },
   { id:"mv", nome:"Motion + Vídeo", palavra:"Motion+", curto:"abre com cena",
-    kind:"Mais em conta, pra você postar sempre. Abre com uma cena em vídeo e o resto é imagem com motion.",
+    kind:"Mais em conta, pra postar sempre. Abre com uma cena em vídeo; o resto é imagem com motion.",
     titulo:"Motion + Vídeo", campo:"Motion + Vídeo",
     desc:"Um vídeo mais em conta pra você manter o ritmo de postagem no Instagram. A primeira cena é vídeo de verdade, pra prender nos primeiros segundos; o resto é imagem com motion explicando enquanto a narração fala. Por causa dessa cena de abertura, sai um pouco acima do Pulsar Motion.",
     preco:{ nota:"Um pouco acima do Pulsar Motion, pela cena de abertura em vídeo.", limite:"vídeos de até 45 s",
@@ -2383,7 +2433,7 @@ var TIPOS = [
     ex:[ ["mv-triangulo","Triângulo do perigo","66 s"], ["mv-vista","Vista escurecendo","28 s"],
          ["mv-espirro","Espirro com sol","29 s"], ["mv-meconio","Mecônio","1 mi de views"] ] },
   { id:"mo", nome:"Pulsar Motion", extra:"(elementos gráficos animados)", palavra:"Motion", curto:"só imagem",
-    kind:"Também mais em conta, pra você postar sempre. Aqui toda cena é imagem com motion, sem cena em vídeo.",
+    kind:"Também mais em conta, pra postar sempre. Toda cena é imagem com motion, sem cena em vídeo.",
     titulo:"Pulsar Motion", campo:"Pulsar Motion (só imagem, elementos gráficos animados)",
     desc:"O jeito mais em conta de manter o seu perfil postando. Diferente do Motion + Vídeo, aqui não tem cena em vídeo: toda cena é imagem, e quem se mexe é o motion, com texto, seta, linha e zoom.",
     preco:{ nota:"", limite:"vídeos de até 45 s",
@@ -2586,7 +2636,8 @@ var TIPOS = [
   var order = orderFor(A), seq = 0;
   // o quarto lugar e o tipo que esta no video grande: escondido atras da pilha
   var SLOT = [ {x:-6,y:0,r:-6,s:1,o:1}, {x:8,y:7,r:2,s:.94,o:1}, {x:20,y:14,r:7,s:.88,o:1}, {x:24,y:16,r:8,s:.8,o:0} ];
-  function tf(s){ var k = innerWidth < 1024 ? .55 : 1; return "translate(" + (s.x * k).toFixed(1) + "px," + s.y + "px) rotate(" + s.r + "deg) scale(" + s.s + ")"; }
+  // no celular o cartao da frente e grande: a pilha inclina menos e os de tras abrem menos de lado
+  function tf(s){ var ph = innerWidth < 640, k = ph ? .3 : innerWidth < 1024 ? .55 : 1, kr = ph ? .4 : 1; return "translate(" + (s.x * k).toFixed(1) + "px," + (ph ? s.y * .5 : s.y) + "px) rotate(" + (s.r * kr).toFixed(2) + "deg) scale(" + s.s + ")"; }
   function playFront(){
     cards.forEach(function(c){
       var v = c.querySelector("video"), front = c === cards[order[0]];
