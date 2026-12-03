@@ -2285,7 +2285,7 @@ try { lgnav($("bar")); } catch (e){ var lgb = document.querySelector(".lg-bar");
     gsap.set(".ch-cta", { autoAlpha: 0, scale: .9, filter: "blur(18px)" });
 
     htl = gsap.timeline({
-      scrollTrigger: { trigger: hero, start: "top top", end: mobile ? "+=3000" : "+=4600", pin: true, scrub: 1.3, anticipatePin: 1 }
+      scrollTrigger: { trigger: hero, start: "top top", end: mobile ? "+=3000" : "+=4600", pin: true, scrub: 0.6, anticipatePin: 1 }
     })
       .to(".ch-txt", { scale: 1.08, filter: "blur(14px)", opacity: .15, ease: "power2.inOut", duration: 2 }, 0)
       .to(".ch-nav", { autoAlpha: 0, duration: .6 }, 0)
@@ -2341,6 +2341,54 @@ try { lgnav($("bar")); } catch (e){ var lgb = document.querySelector(".lg-bar");
   ScrollTrigger.addEventListener("refreshInit", function(){ html.classList.remove("snap"); });
   ScrollTrigger.addEventListener("refresh", function(){ html.classList.add("snap"); });
   html.classList.add("snap");
+
+  /* rolagem guiada no topo (abertura + celular): o Safari encaixava sozinho e atravessava duas telas num piscar.
+     Aqui o gesto so diz a direcao; a pagina anda ate a proxima parada num tempo fixo e macio, um passo por gesto.
+     Depois do fecho "Agora e a sua vez" a rolagem volta a ser a normal do aparelho. */
+  var busy = false, quietUntil = 0;
+  function pageY(el){ return Math.round(el.getBoundingClientRect().top + scrollY); }
+  function points(){
+    var P = [0].concat(stops.map(pageY)), end = P[P.length - 1];
+    var nx = [].find.call(document.querySelectorAll(".scr,.foot"), function(el){ return pageY(el) > end + 10; });
+    if (nx) P.push(pageY(nx));
+    return P;
+  }
+  function inZone(){ var P = points(); return scrollY <= P[stops.length] + 4; }
+  function go(dir){
+    var P = points(), y = scrollY, cur = 0;
+    P.forEach(function(p, k){ if (Math.abs(p - y) < Math.abs(P[cur] - y)) cur = k; });
+    var to = Math.max(0, Math.min(P.length - 1, cur + dir));
+    if (to === cur && Math.abs(P[cur] - y) < 4) return;
+    busy = true; html.classList.remove("snap");
+    var dist = Math.abs(P[to] - y), o = { y: y };
+    gsap.to(o, { y: P[to], duration: Math.min(1.8, Math.max(1.05, dist / 1000)), ease: "power2.inOut",
+      onUpdate: function(){ window.scrollTo(0, o.y); },
+      onComplete: function(){ busy = false; quietUntil = performance.now() + 350; html.classList.add("snap"); } });
+  }
+  window.__heroGo = go;
+  var t0 = 0, x0 = 0, own = false, fired = false;
+  addEventListener("touchstart", function(e){
+    if (e.touches.length > 1){ own = false; return; }
+    t0 = e.touches[0].clientY; x0 = e.touches[0].clientX; fired = false; own = inZone();
+  }, { passive: true });
+  addEventListener("touchmove", function(e){
+    if (!own || e.touches.length > 1) return;
+    e.preventDefault();
+    if (busy || fired || performance.now() < quietUntil) return;
+    var dy = t0 - e.touches[0].clientY;
+    if (Math.abs(dy) > 18 && Math.abs(dy) > Math.abs(e.touches[0].clientX - x0)){ fired = true; go(dy > 0 ? 1 : -1); }
+  }, { passive: false });
+  addEventListener("wheel", function(e){
+    if (!inZone() || e.ctrlKey) return;
+    e.preventDefault();
+    if (busy || performance.now() < quietUntil || Math.abs(e.deltaY) < 4) { if (!busy) quietUntil = performance.now() + 200; return; }
+    go(e.deltaY > 0 ? 1 : -1);
+  }, { passive: false });
+  addEventListener("keydown", function(e){
+    if (!inZone() || /input|textarea|select/i.test(e.target.tagName)) return;
+    var d = { ArrowDown: 1, PageDown: 1, " ": 1, ArrowUp: -1, PageUp: -1 }[e.key];
+    if (!d) return; e.preventDefault(); if (!busy) go(d);
+  });
 })();
 
 /* sem zoom: o Safari do iPhone ignora o user-scalable, entao o gesto de pinça e o toque duplo sao barrados aqui */
@@ -2991,7 +3039,7 @@ var TIPOS = [
   function rotOn(v){ clearInterval(rT); if (v && !RM) rT = setInterval(next, 2200); }
   function play(){ var p = vid.play(); if (p && p.catch) p.catch(function(){}); }
   if ("IntersectionObserver" in window) new IntersectionObserver(function(es){ var v = es[0].isIntersecting; if (v) play(); else vid.pause(); rotOn(v); }, { threshold: .15 }).observe(root);
-  document.getElementById("ehGo").addEventListener("click", function(e){ e.preventDefault(); document.getElementById("topo").scrollIntoView({ behavior: "smooth" }); });
+  document.getElementById("ehGo").addEventListener("click", function(e){ e.preventDefault(); if (window.__heroGo) window.__heroGo(1); else document.getElementById("topo").scrollIntoView({ behavior: "smooth" }); });
 })();
 </script>
 </body>
