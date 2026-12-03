@@ -98,7 +98,7 @@
   --shadow-phglass:inset 0 0 0 1px oklch(98% 0.005 90 / 0.04),inset 0 10px 20px oklch(3% 0.003 85 / 0.35),inset 0 -8px 16px oklch(3% 0.003 85 / 0.28);
   --pt-3:3px; --pt-5:5px; --pt-6:6px; --pt-7:7px; --pt-10:10px; --pt-11:11px; --pt-14:14px; --pt-17:17px; --pt-18:18px; --pt-32:32px; --pt-52:52px;
   --font-ig:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;
-  --ig-bg:oklch(5% 0.003 260); --ig-ink:oklch(96.5% 0.003 260); --ig-mute:oklch(66% 0.004 260); --ig-line:oklch(22% 0.004 260); --ig-line-2:oklch(36% 0.004 260); --ig-btn:oklch(27% 0.005 260); --ig-blue:oklch(54% 0.2 255); --ig-link:oklch(88% 0.05 245); --ig-bolt:oklch(85% 0.17 90);
+  --ig-bg:oklch(5% 0.003 260); --ig-ink:oklch(96.5% 0.003 260); --ig-mute:oklch(66% 0.004 260); --ig-line:oklch(22% 0.004 260); --ig-line-2:oklch(36% 0.004 260); --ig-btn:oklch(27% 0.005 260); --ig-blue:oklch(54% 0.2 255); --ig-verified:oklch(65% 0.165 254); --ig-link:oklch(88% 0.05 245); --ig-bolt:oklch(85% 0.17 90);
   --ig-ring:linear-gradient(45deg,oklch(86% 0.16 85),oklch(66% 0.21 35),oklch(55% 0.22 355));
   --shadow-ig-txt:0 1px 2px oklch(3% 0.003 85 / 0.55);
   --gcta-shimmer:oklch(94% 0.08 92 / 0.85); --gcta-bg:oklch(84% 0.155 88 / 0.1); --gcta-av-ring:oklch(96% 0.012 90 / 0.14);
@@ -196,16 +196,12 @@ button{cursor:pointer}
 .tlink:active{opacity:.8}
 
 /* numeros que sobem rolando (porte do "Rolling Digits", edwinvakayil, 21st.dev 19158): cada digito entra
-   de baixo com mola e o anterior sai por cima; no fim, um estouro de particulas douradas
-   (porte do "Particle Burst", infiniterraetincelle, 21st.dev 47556), uma vez por vista */
+   de baixo com mola e o anterior sai por cima; no fim, uma faixa de luz passa uma vez pelo numero
+   (porte do "Text Shimmer", ibelick, 21st.dev 1641), uma vez por vista */
 .od{position:relative;display:inline-flex;align-items:flex-start;white-space:nowrap}
 .rd-c{display:inline-grid;overflow:hidden;height:1.06em;line-height:1.06;vertical-align:top;font-variant-numeric:tabular-nums}
 .rd-c>span{grid-area:1/1;display:block}
 .rd-x{display:inline-block;height:1.06em;line-height:1.06;white-space:pre}
-.pb{position:absolute;left:50%;top:50%;z-index:3;width:0;height:0;pointer-events:none}
-.pb>span{position:absolute;display:block;border-radius:50%}
-.pb>span.st{border-radius:1px}
-.pb>span.rg{border:1px solid var(--color-accent);background:none !important;box-shadow:none !important}
 
 /* ============================================================
    HERO CINEMATOGRAFICO (porte do "Cinematic Landing Hero",
@@ -280,8 +276,7 @@ button{cursor:pointer}
 .ig-nav{flex:none;height:46px;display:flex;align-items:center;gap:var(--space-xs);padding:0 var(--space-md) 0 var(--pt-10)}
 .ig-nav>svg{width:28px;height:28px}
 .ig-nav b{display:flex;align-items:center;gap:var(--pt-5);font-size:21px;font-weight:700;letter-spacing:-0.025em}
-.ig-vf{width:17px;height:17px;color:var(--ig-blue)}
-.ig-vf path+path{stroke:var(--ig-ink)}
+.ig-vf{flex:none;width:18px;height:18px;margin-top:1px;color:var(--ig-verified);stroke:var(--ig-bg)}
 .ig-nav .rt{margin-left:auto;display:flex;gap:var(--space-lg)}
 .ig-nav .rt svg{width:27px;height:27px}
 .ig-hd{position:relative;z-index:3;flex:none;display:flex;align-items:center;gap:var(--space-lg);padding:var(--space-xs) var(--pt-18) 0 var(--space-md)}
@@ -1076,7 +1071,7 @@ html:not(.js) .gcta-sw .s2{display:none}
   <symbol id="i-ar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-dn" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M6 13l6 6 6-6"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></g></symbol>
-  <symbol id="i-vf" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3.1 1 3-2.6 1.9-1 3-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3L2.6 15.8l1-3-1-3.1 2.6-1.9 1-3 3.2.1z"/><path d="M8 12.2l2.6 2.6L16.2 9" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-vf" viewBox="0 0 24 24"><path fill="currentColor" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" d="M14.90 1.18 16.75 3.77 19.92 4.08 20.23 7.25 22.82 9.10 21.50 12.00 22.82 14.90 20.23 16.75 19.92 19.92 16.75 20.23 14.90 22.82 12.00 21.50 9.10 22.82 7.25 20.23 4.08 19.92 3.77 16.75 1.18 14.90 2.50 12.00 1.18 9.10 3.77 7.25 4.08 4.08 7.25 3.77 9.10 1.18 12.00 2.50Z"/><path d="M7.9 12.3l2.8 2.8 5.5-5.6" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
 <!-- ===================== HERO CINEMATOGRAFICO ===================== -->
@@ -1581,8 +1576,8 @@ window.arq = function(k, ext){ var v = window.VERSAO[k]; return "assets/" + k + 
    muda, o novo entra de baixo com mola (rigidez 170, amortecimento
    10, como no original) e o velho sai por cima. Pra contar, o
    valor passa por varios passos ate o final (a fila do original).
-   No fim pode soltar o estouro de particulas douradas, porte do
-   "Particle Burst" (infiniterraetincelle, 21st.dev 47556).
+   No fim passa uma faixa de luz pelo numero, porte do "Text Shimmer"
+   (ibelick, 21st.dev 1641).
    ============================================================ */
 (function(){
   var RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1639,34 +1634,21 @@ window.arq = function(k, ext){ var v = window.VERSAO[k]; return "assets/" + k + 
     return { pre: m[1], suf: m[3], dec: dec, grp: grp, val: parseFloat(m[2].replace(/\./g, "").replace(",", ".")) };
   }
   function fmt(P, v){ return P.pre + v.toLocaleString("pt-BR", { minimumFractionDigits: P.dec, maximumFractionDigits: P.dec, useGrouping: P.grp }) + P.suf; }
-  /* o estouro: particulas e aneis dourados saindo do centro do numero */
-  window.burst = function(el, o){
+  /* o brilho: uma faixa de luz dourada passa uma vez pelo numero parado (porte do "Text Shimmer", ibelick, 21st.dev 1641) */
+  window.burst = function(el){
     if (RM || !el || !el.animate) return;
-    o = o || {};
-    var cs = getComputedStyle(document.documentElement), pal = ["--color-accent", "--color-accent-hi", "--color-amber", "--color-accent-lo", "--color-white"].map(function(v){ return cs.getPropertyValue(v).trim(); });
-    var w = el.offsetWidth, h = el.offsetHeight, R = o.radius || Math.max(70, Math.min(230, Math.max(w * 0.62, h * 1.3))), N = o.count || 30, sz = o.size || Math.max(4, Math.min(7, h / 14));
-    var box = document.createElement("span"); box.className = "pb"; box.setAttribute("aria-hidden", "true");
-    if (getComputedStyle(el).position === "static") el.style.position = "relative";
-    el.appendChild(box);
-    var shapes = ["c", "sp", "st", "c"], dur = 1300;
-    for (var i = 0; i < N; i++){
-      var ang = i / N * Math.PI * 2 + (i % 3) * 0.07, spread = 0.72 + ((i * 37) % 23) / 80, d = R * spread, tx = Math.cos(ang) * d, ty = Math.sin(ang) * d * 0.8 + 18 * (0.7 + ((i * 7) % 11) / 10);
-      var shp = shapes[i % shapes.length], col = pal[i % pal.length], s = sz * (0.72 + ((i * 13) % 11) / 24), pw = shp === "sp" ? Math.max(2, s * 0.42) : s, ph = shp === "sp" ? Math.max(4, s * 2.1) : s;
-      var p = document.createElement("span"); if (shp === "st") p.className = "st";
-      p.style.cssText = "left:" + (-pw / 2) + "px;top:" + (-ph / 2) + "px;width:" + pw + "px;height:" + ph + "px;background:" + col;
-      box.appendChild(p);
-      var rot = shp === "sp" ? " rotate(" + (ang * 180 / Math.PI + 90) + "deg)" : shp === "st" ? " rotate(45deg)" : "";
-      p.animate([{ transform: "translate(0,0) scale(0)" + rot, opacity: 0 }, { transform: "translate(" + (tx * .55).toFixed(1) + "px," + (Math.sin(ang) * d * .44).toFixed(1) + "px) scale(1)" + rot, opacity: 1 }, { transform: "translate(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px) scale(0)" + rot, opacity: 0 }],
-        { duration: dur, delay: i * 12, easing: "cubic-bezier(.16,1,.3,1)", fill: "both" });
-    }
-    for (var r = 0; r < 2; r++){
-      var ring = document.createElement("span"); ring.className = "rg"; ring.style.cssText = "left:" + (-R) + "px;top:" + (-R * .8) + "px;width:" + (2 * R) + "px;height:" + (1.6 * R) + "px;border-color:" + pal[r];
-      box.appendChild(ring);
-      ring.animate([{ transform: "scale(.1)", opacity: 0 }, { transform: "scale(1.05)", opacity: .45 }, { transform: "scale(1.25)", opacity: 0 }], { duration: dur * 1.25, delay: r * 220, easing: "ease-out", fill: "both" });
-    }
-    setTimeout(function(){ box.remove(); }, dur + N * 12 + 900);
+    var base = getComputedStyle(el).color, hi = getComputedStyle(document.documentElement).getPropertyValue("--color-accent-hi").trim() || "white";
+    var st = el.style;
+    if (el._sh){ el._sh.cancel(); base = el._shBase; } else { el._shKeep = [st.getPropertyValue("color"), st.getPropertyPriority("color")]; el._shBase = base; }
+    var keep = el._shKeep[0], keepP = el._shKeep[1];
+    st.backgroundImage = "linear-gradient(100deg," + base + " 0 38%," + hi + " 50%," + base + " 62% 100%)";
+    st.backgroundSize = "260% 100%"; st.backgroundRepeat = "no-repeat";
+    st.webkitBackgroundClip = "text"; st.backgroundClip = "text"; st.setProperty("color", "transparent", "important");
+    var a = el._sh = el.animate([{ backgroundPosition: "100% 0" }, { backgroundPosition: "0 0" }], { duration: 1150, easing: "cubic-bezier(.45,0,.2,1)" });
+    function done(){ if (el._sh !== a) return; el._sh = null; ["background-image","background-size","background-repeat","-webkit-background-clip","background-clip","color"].forEach(function(k){ st.removeProperty(k); }); if (keep) st.setProperty("color", keep, keepP); }
+    a.onfinish = done; a.oncancel = done;
   };
-  /* roll(el, texto, { conta: sobe do zero; estoura: particulas no fim }) */
+  /* roll(el, texto, { conta: sobe do zero; estoura: faixa de luz no fim }) */
   window.roll = function(el, text, o){
     o = o || {}; text = String(text);
     if (!el._rd) render(el, "", false);
@@ -2139,9 +2121,9 @@ try { lgnav($("bar")); } catch (e){ var lgb = document.querySelector(".lg-bar");
     ztl = gsap.timeline({ onComplete: function(){ gsap.set(countEl, { clearProps: "transform,color" }); gsap.set(rest, { clearProps: "opacity" }); } })
       .to(veil, { opacity: 1, duration: .45, ease: "power2.out" }, 0)
       .to(rest, { opacity: .18, duration: .35, ease: "power2.out" }, 0)
-      .to(countEl, { x: dx, y: dy, scale: 4.2, color: gold, duration: .6, ease: "back.out(1.5)" }, 0)
-      .call(function(){ if (window.burst) window.burst(countEl, { radius: 46, count: 26, size: 3 }); }, null, .45)
-      .to({}, { duration: .75 })
+      .to(countEl, { x: dx, y: dy, scale: 3.2, color: gold, duration: .7, ease: "power3.out" }, 0)
+      .call(function(){ if (window.burst) window.burst(countEl); }, null, .6)
+      .to({}, { duration: 1.1 })
       .to(countEl, { x: 0, y: 0, scale: 1, color: ink, duration: .7, ease: "power3.inOut" })
       .to(veil, { opacity: 0, duration: .5, ease: "power2.inOut" }, "<0.1")
       .to(rest, { opacity: 1, duration: .5, ease: "power2.inOut" }, "<");
@@ -2195,7 +2177,7 @@ try { lgnav($("bar")); } catch (e){ var lgb = document.querySelector(".lg-bar");
   html.classList.add("snap");
 })();
 
-/* contadores que rolam quando a tela aparece: sobem do zero e, nos de seguidores, estouram no fim (uma vez por vista) */
+/* contadores que rolam quando a tela aparece: sobem do zero e, nos de seguidores, brilham no fim (uma vez por vista) */
 (function(){
   var els = document.querySelectorAll("[data-odo]");
   els.forEach(function(el){ el._final = el.textContent.trim(); if (!REDUCE) window.rollZero(el, el._final); else window.roll(el, el._final); });
