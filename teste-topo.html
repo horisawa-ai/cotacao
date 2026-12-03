@@ -1458,7 +1458,6 @@ html:not(.js) .gcta-sw .s2{display:none}
           </ul>
           <p class="pp-deal">O prazo conta da aprovação da narração. 50% ao aprovar, 50% na entrega.</p>
           <p class="pp-month" id="ppMonth">Fechando um pacote mensal, cada vídeo sai mais em conta. <a href="https://wa.me/5511961751481?text=Oi!%20Quero%20montar%20um%20pacote%20mensal%20de%20V%C3%ADdeo%20Pulsar." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Me chama pra montar</a></p>
-          <a class="gcta" href="#enviar" id="ppCta"><span class="gcta-ring" aria-hidden="true"></span><span class="gcta-bg" aria-hidden="true"></span><span class="gcta-in"><img class="gcta-av" src="assets/renan-avatar.jpg?v=4" alt="" width="320" height="320"><span class="gcta-t">Pedir cotação</span><span class="gcta-ic" aria-hidden="true"><svg><use href="#i-ar"/></svg></span></span></a>
         </div>
     </div>
   </div>
@@ -1905,7 +1904,8 @@ window.irProForm = function(auto){
 $("cta").onclick = ev => {
   ev.preventDefault();
   if (state.noForm){ $("form").requestSubmit(); return; }
-  window.irProForm(true); // pela barra: nao marca como escolhido, o tipo so fica a mostra
+  var vr = $("valor").getBoundingClientRect(), naValor = vr.top < innerHeight / 2 && vr.bottom > innerHeight / 2;
+  window.irProForm(!naValor); // pela barra: so marca como escolhido se a pessoa estava vendo o valor
 };
 
 /* ============================================================
@@ -2698,7 +2698,7 @@ var TIPOS = [
     }).join("");
     var bs = box.querySelectorAll(".pp-pack");
     bs.forEach(function(b, j){
-      b.addEventListener("click", function(){ if (PK === j) return; PK = j; packState(); });
+      b.addEventListener("click", function(){ if (PK === j) return; PK = j; packState(); window.escolherTipo(); });
       b.addEventListener("keydown", function(e){
         if (/Arrow/.test(e.key)){ e.preventDefault(); PK = (PK + (/Right|Down/.test(e.key) ? 1 : -1) + bs.length) % bs.length; packState(); bs[PK].focus(); }
       });
@@ -2753,11 +2753,6 @@ var TIPOS = [
     });
     card.addEventListener("pointercancel", function(){ sw = null; });
   })();
-  $("ppCta").addEventListener("click", function(e){
-    e.preventDefault();
-    toast("Anotado: " + TIPOS[A].nome);
-    setTimeout(window.irProForm, reduce ? 0 : 500);
-  });
   (function(){
     var chip = $("tipoChip"), pk = $("tipoPick"), opts = $("tipoOpts");
     opts.innerHTML = TIPOS.map(function(t, k){
@@ -2821,7 +2816,7 @@ var TIPOS = [
     if (window.chroma) window.chroma(names[n]);
     $("tpKind").textContent = t.kind; $("tpDesc").textContent = t.desc;
     thumbs(); setStage(); sweep();
-    renderPrice(true, dir);
+    renderPrice(true, dir); window.escolherTipo();
     if (window.chroma) window.chroma($("ppHt"), 200);
   }
   // escolher um tipo pelo painel de valor: a pilha de vidro e o video grande acompanham
