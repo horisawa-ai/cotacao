@@ -1112,7 +1112,7 @@ html:not(.js) .gcta-sw .s2{display:none}
 .eh-say span.on{opacity:1;transform:none;filter:none}
 .eh-say span.k{color:var(--color-accent)}
 .eh-say.gone{opacity:0}
-.eh-copy{position:absolute;left:0;right:0;bottom:calc(var(--space-lg) + env(safe-area-inset-bottom));z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 var(--gutter)}
+.eh-copy{position:absolute;left:0;right:0;bottom:calc(var(--space-xl) + env(safe-area-inset-bottom));z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 var(--gutter)}
 .eh-title{max-width:13ch;font-size:clamp(2.3rem,7.4vw,5.4rem);line-height:.95;letter-spacing:-0.04em;font-weight:700;color:var(--color-white);text-wrap:balance}
 .eh-title em{font-style:normal;color:var(--color-accent)}
 .eh-sub{margin-top:var(--space-xs);max-width:36ch;font-size:var(--text-md);line-height:1.5;color:var(--color-ink);text-wrap:pretty}
@@ -1131,6 +1131,15 @@ html:not(.js) .gcta-sw .s2{display:none}
 .eh.done .eh-rise{opacity:1;transform:none;pointer-events:auto}
 .eh.done .eh-rise.d1{transition-delay:.15s}.eh.done .eh-rise.d2{transition-delay:.3s}.eh.done .eh-rise.d3{transition-delay:.45s}
 .eh .ch-nav{z-index:4}
+.ch.ch-live .ch-nav{display:none}
+/* a palavra de cima gira (porte do texto que troca da landing da Pulsar); a caixa tem a largura da palavra mais longa, nada pula */
+.eh-title>span{display:block}
+.eh-title>.eh-rot{display:grid;justify-items:center}
+.eh-rot>span{grid-area:1/1;opacity:0;transform:translateY(.45em);filter:blur(6px);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.7,.2,1),filter .45s ease}
+.eh-rot>span.on{opacity:1;transform:none;filter:none}
+.eh-rot>span.out{opacity:0;transform:translateY(-.45em);filter:blur(6px)}
+@media (min-width:64rem){.eh-title>.eh-rot{justify-items:start}}
+@media (prefers-reduced-motion:reduce){.eh-rot>span{transition:none}}
 /* o hero do celular comeca direto no cartao: a tela de texto dele veio pra abertura */
 .ch.ch-live .ch-txt{visibility:hidden}
 .pin-spacer{scroll-snap-align:none}
@@ -1165,7 +1174,7 @@ html:not(.js) .gcta-sw .s2{display:none}
 <!-- TESTE: abertura com o video do AVC inteiro, sem som, e a frase por cima (junta a tela "Video que prende" com a do video) -->
 <section class="eh" id="inicio" aria-label="Pulsar">
   <div class="eh-stage">
-    <video class="eh-v" id="ehVid" src="assets/eh-avc.mp4" poster="assets/pr-avc.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+    <video class="eh-v" id="ehVid" src="assets/eh-reel.mp4" poster="assets/pr-avc.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
     <div class="eh-shade" aria-hidden="true"></div>
   </div>
   <nav class="ch-nav" aria-label="Pulsar">
@@ -1173,7 +1182,7 @@ html:not(.js) .gcta-sw .s2{display:none}
     <a class="tlink" href="https://wa.me/5511961751481?text=Oi!%20Vim%20pela%20p%C3%A1gina%20de%20cota%C3%A7%C3%A3o%20de%20v%C3%ADdeo%20da%20Pulsar." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
   </nav>
   <div class="eh-copy">
-    <h1 class="eh-title eh-rise d1">Ciência que <em>engaja.</em></h1>
+    <h1 class="eh-title eh-rise d1"><span class="vh">Ciência que engaja.</span><span class="eh-rot" id="ehRot" aria-hidden="true"><span class="on">Ciência</span><span>Autoridade</span><span>Medicina</span><span>Fisioterapia</span><span>Odontologia</span><span>Nutrição</span><span>Psicologia</span></span><span aria-hidden="true">que <em>engaja.</em></span></h1>
     <p class="eh-sub eh-rise d2">Vídeos de saúde que prendem até o fim.</p>
     <div class="eh-ctas eh-rise d3">
       <a class="gcta" href="#topo" id="ehGo"><span class="gcta-ring" aria-hidden="true"></span><span class="gcta-bg" aria-hidden="true"></span><span class="gcta-in"><img class="gcta-av" src="assets/renan-avatar.jpg?v=4" alt="" width="320" height="320"><span class="gcta-t">Quero meu perfil assim</span><span class="gcta-ic" aria-hidden="true"><svg><use href="#i-dn"/></svg></span></span></a>
@@ -2967,8 +2976,12 @@ var TIPOS = [
   var root = document.getElementById("inicio"); if (!root) return;
   var vid = document.getElementById("ehVid");
   requestAnimationFrame(function(){ root.classList.add("done"); });
+  // a palavra de cima troca a cada 2,2 s, so com a tela a vista
+  var rot = [].slice.call(document.querySelectorAll("#ehRot > span")), ri = 0, rT = 0, RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function next(){ var a = rot[ri]; ri = (ri + 1) % rot.length; var b = rot[ri]; a.classList.remove("on"); a.classList.add("out"); b.classList.remove("out"); b.classList.add("on"); setTimeout(function(){ a.classList.remove("out"); }, 600); }
+  function rotOn(v){ clearInterval(rT); if (v && !RM) rT = setInterval(next, 2200); }
   function play(){ var p = vid.play(); if (p && p.catch) p.catch(function(){}); }
-  if ("IntersectionObserver" in window) new IntersectionObserver(function(es){ if (es[0].isIntersecting) play(); else vid.pause(); }, { threshold: .15 }).observe(root);
+  if ("IntersectionObserver" in window) new IntersectionObserver(function(es){ var v = es[0].isIntersecting; if (v) play(); else vid.pause(); rotOn(v); }, { threshold: .15 }).observe(root);
   document.getElementById("ehGo").addEventListener("click", function(e){ e.preventDefault(); document.getElementById("topo").scrollIntoView({ behavior: "smooth" }); });
 })();
 </script>
