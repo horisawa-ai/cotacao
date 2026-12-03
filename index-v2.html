@@ -15,7 +15,7 @@
 <meta property="og:locale"      content="pt_BR">
 <meta property="og:url"         content="https://horisawa-ai.github.io/cotacao/">
 <meta property="og:title"       content="Cotação de vídeo · @pulsar.science">
-<meta property="og:description" content="Veja os exemplos de cada tipo de vídeo e monte a sua cotação em um minuto.">
+<meta property="og:description" content="Veja os exemplos de cada tipo de vídeo e peça a sua cotação.">
 <meta property="og:image"       content="https://horisawa-ai.github.io/cotacao/preview.jpg?v=2">
 <meta property="og:image:width"  content="1200">
 <meta property="og:image:height" content="630">
@@ -36,9 +36,8 @@
  * paper: oklch(14.5% 0.009 85) · accent: oklch(84% 0.155 88) · display: Schibsted Grotesk · body: Schibsted Grotesk · hero: Poster, a pinned cinematic scroll kept by request · nav: edge-aligned wordmark and one WhatsApp link inside the hero · footer: statement · signature: the glass pile of video types beside the playing example
  * axes: dark/grotesk-heavy/warm · posture: Restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a quote page argues little; it leads with the real account, the reels and the clients' own profiles instead of claims */
-/* Hallmark · waive 39b · the tall control is the playing example itself, and the reveal button is the summary slot · tapping the big cotação video opens it with sound, so the whole frame is the hit target */
+/* Hallmark · waive 39b · the tall control is the playing example itself · tapping the big video in the tipos section opens it with sound, so the whole frame is the hit target */
 /* Hallmark · waive 72 · the boxes it measures are closed details bodies, collapsed at render time · the FAQ and the faixa explanation only show text once opened */
-/* Hallmark · waive 24b · one optical nudge, the range thumb centred on its 6px track · the cotação slider thumb sits centred on the scene track */
 /* Hallmark · waive 77 · the closing frame of the pinned hero is one line and two actions, shown flat only without motion · Agora é o seu perfil closes the cinematic hero before the números */
 /* Hallmark · dismissed 59 · three of the counted sections are the frames of one pinned hero, shown flat only without motion */
 /* Hallmark · dismissed 29 · the glass is the owner's Liquid Glass look from his other site, on the type pile, the hero badges, the bar and the player */
@@ -68,7 +67,7 @@
   --color-accent:oklch(84% 0.155 88); --color-accent-hi:oklch(92% 0.09 92); --color-accent-lo:oklch(72% 0.15 80);
   --color-accent-ink:oklch(20% 0.03 85); --color-focus:oklch(88% 0.17 92);
   --color-success:oklch(78% 0.15 150); --color-success-ink:oklch(20% 0.04 150);
-  --color-wa:oklch(77% 0.19 150); --color-verified:oklch(68% 0.15 250);
+  --color-wa:oklch(77% 0.19 150); --color-cine:oklch(74% 0.14 30); --tint-cine:oklch(74% 0.14 30 / 0.11); --color-verified:oklch(68% 0.15 250);
   --color-scrim:oklch(9% 0.006 85 / 0.9); --color-veil:oklch(9% 0.006 85 / 0.55); --color-shade:oklch(9% 0.006 85 / 0.86);
   --color-bar:oklch(15% 0.009 85 / 0.94);
   --glass-fill:oklch(96% 0.012 90 / 0.075); --glass-fill-2:oklch(96% 0.012 90 / 0.03);
@@ -188,16 +187,17 @@ button{cursor:pointer}
 .ch-glare{position:absolute;inset:0;z-index:40;pointer-events:none;background:var(--grad-glare)}
 .ch-island{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:100px;height:28px;background:var(--color-deep);z-index:50;border-radius:14px}
 .ch-app{position:relative;height:100%;padding:var(--space-2xl) var(--space-md) var(--space-lg);display:flex;flex-direction:column;gap:var(--space-xs)}
-.ch-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-sm)}
-.ch-head small{display:block;font-size:12px;color:var(--color-muted)}
-.ch-head b{display:flex;align-items:center;gap:var(--space-2xs);font-size:17px;font-weight:600}
+.ch-head{display:flex;justify-content:space-between;align-items:center;gap:var(--space-xs);margin-bottom:var(--space-sm)}
+.ch-head small{display:block;font-size:12px;color:var(--color-muted);margin-top:var(--space-3xs)}
+.ch-head b{display:flex;align-items:center;gap:var(--space-2xs);font-size:16px;font-weight:600;white-space:nowrap}
 .ch-head b svg{width:15px;height:15px;color:var(--color-verified)}
 .ch-head b svg path+path{stroke:var(--color-ink)}
-.ch-av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--color-accent-ink);background:var(--grad-gold)}
+.ch-av{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px var(--color-deep),0 0 0 3.5px var(--color-accent)}
+.ch-av img{width:100%;height:100%;object-fit:cover;transform:scale(1.14)}
 .ch-ring{position:relative;width:170px;height:170px;margin:0 auto var(--space-sm);display:grid;place-items:center}
 .ch-ring svg{position:absolute;inset:0;width:100%;height:100%}
 .ch-ring .trk{stroke:var(--color-paper-3)}
-.ch-prog{stroke:var(--color-accent);transform:rotate(-90deg);transform-origin:center;stroke-dasharray:402;stroke-dashoffset:60;stroke-linecap:round}
+.ch-prog{stroke:var(--color-accent);stroke-linecap:round}
 .ch-ring div{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center}
 .ch-count{font-family:var(--font-display);font-size:25px;font-weight:700;letter-spacing:-0.04em;line-height:1;white-space:nowrap}
 .ch-ring small{font-size:12px;color:var(--color-accent);margin-top:var(--space-2xs)}
@@ -295,15 +295,15 @@ button{cursor:pointer}
 .it-track::-webkit-scrollbar{display:none}
 .pv{scroll-snap-align:start;margin:0;display:flex;flex-direction:column;border-radius:var(--radius-card);overflow:hidden;background:var(--color-paper-2);
   box-shadow:inset 0 0 0 1px var(--color-rule)}
-.pv-top{display:grid;gap:var(--space-2xs);padding:var(--space-lg) var(--space-lg) var(--space-md)}
-.pv-n{font-family:var(--font-display);font-size:clamp(2.25rem,2.6vw + 1rem,3.25rem);line-height:1;letter-spacing:-0.04em;color:var(--color-accent);white-space:nowrap}
-.pv-n small{font-family:var(--font-body);font-size:var(--text-md);letter-spacing:0;font-weight:600;color:var(--color-ink);margin-left:var(--space-xs)}
-.pv-g{font-size:var(--text-sm);color:var(--color-ink-2)}
-.pv-g b{color:var(--color-ink);font-weight:600}
+.pv-top{display:grid;gap:var(--space-3xs);padding:var(--space-lg) var(--space-lg) var(--space-md)}
+.pv-de{font-size:var(--text-md);color:var(--color-ink-2)}
+.pv-de b{color:var(--color-ink);font-weight:600}
+.pv-n{font-family:var(--font-display);font-size:clamp(2.25rem,2.6vw + 1rem,3.25rem);line-height:1.05;letter-spacing:-0.04em;color:var(--color-accent);white-space:nowrap}
+.pv-g{font-size:var(--text-md);font-weight:600;color:var(--color-ink)}
 .pv figcaption{display:grid;gap:var(--space-3xs);padding:0 var(--space-lg) var(--space-lg);font-size:var(--text-sm);color:var(--color-muted)}
 .pv figcaption b{font-size:var(--text-md);color:var(--color-ink);font-weight:600}
-.pv-img{margin-top:auto;aspect-ratio:33/20;overflow:hidden;border-top:var(--rule-hair) solid var(--color-rule)}
-.pv-img img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pv-img{margin-top:auto;border-top:var(--rule-hair) solid var(--color-rule)}
+.pv-img img{width:100%;height:auto}
 .pv.me{background:var(--color-paper-3)}
 .it-nav{display:flex;align-items:center;justify-content:center;gap:var(--space-xs);margin-top:var(--space-md)}
 .it-btn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:transparent;border:1px solid var(--color-rule-2);color:var(--color-ink-2);
@@ -320,8 +320,6 @@ button{cursor:pointer}
   .it-track{grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible;padding:0;gap:var(--space-md)}
   .pv{grid-column:span 2}
   .pv:nth-child(-n+2){grid-column:span 3}
-  .pv:nth-child(-n+2) .pv-top{grid-template-columns:auto minmax(0,1fr);align-items:end;column-gap:var(--space-lg)}
-  .pv:nth-child(-n+2) .pv-g{padding-bottom:var(--space-2xs)}
   .it-nav{display:none}
   .it-c{display:none}
 }
@@ -339,11 +337,16 @@ button{cursor:pointer}
 .tp-names>span{grid-area:1/1;transition:transform var(--dur-long) var(--ease-out),opacity var(--dur-short) var(--ease-out)}
 .js .tp-names>span:not(.on){opacity:0;transform:translateY(55%)}
 .js .tp-names>span.out{opacity:0;transform:translateY(-55%)}
-.tp-kind{font-size:var(--text-lead);color:var(--color-accent);font-weight:600}
+.tp-kind{font-size:var(--text-lead);color:var(--color-accent);font-weight:600;transition:color var(--dur-long) var(--ease-out)}
+.tp[data-t="cine"] .tp-kind{color:var(--color-cine)}
+.tp[data-t="cine"] .tp-word.on{color:var(--tint-cine)}
+.pc[data-i="3"] b::after{content:"";display:inline-block;width:8px;height:8px;margin-left:var(--space-2xs);border-radius:2px;background:var(--color-cine);transform:rotate(45deg) translateY(-1px)}
 .tp-desc{color:var(--color-ink-2);max-width:40ch}
 .tp-ex{display:grid;gap:var(--space-xs);margin-top:var(--space-md)}
-.tp-thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-xs);max-width:340px}
-.tp-thumb{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;padding:0;border:0;background:var(--color-paper-2);opacity:.5;
+.tp-thumbs{display:flex;gap:var(--space-xs);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:var(--space-2xs) var(--space-2xs) var(--space-xs);margin-inline:calc(var(--space-2xs) * -1)}
+.tp-thumbs::-webkit-scrollbar{display:none}
+.tp-thumbs.more{-webkit-mask-image:linear-gradient(90deg,black 82%,transparent);mask-image:linear-gradient(90deg,black 82%,transparent)}
+.tp-thumb{flex:none;width:68px;scroll-snap-align:start;position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;padding:0;border:0;background:var(--color-paper-2);opacity:.5;
   box-shadow:inset 0 0 0 1px var(--color-rule-2);transition:opacity var(--dur-short) var(--ease-out),transform var(--dur-short) var(--ease-out)}
 .tp-thumb img{width:100%;height:100%;object-fit:cover}
 .tp-thumb:hover{opacity:.85}
@@ -382,9 +385,10 @@ button{cursor:pointer}
   background:var(--glass-fill);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);box-shadow:var(--shadow-glass);
   transform-origin:50% 60%;transition:transform 340ms var(--ease-out),opacity var(--dur-short) var(--ease-out);will-change:transform}
 .pc.drag{transition:none}
-.pc:nth-child(1){z-index:50;transform:translate(-8px,0) rotate(-6deg)}
-.pc:nth-child(2){z-index:40;transform:translate(10px,8px) rotate(3deg) scale(.94)}
-.pc:nth-child(3){z-index:30;transform:translate(24px,16px) rotate(8deg) scale(.88)}
+.pc:nth-child(1){z-index:50;transform:translate(-6px,0) rotate(-6deg)}
+.pc:nth-child(2){z-index:40;transform:translate(8px,7px) rotate(2deg) scale(.94)}
+.pc:nth-child(3){z-index:30;transform:translate(20px,14px) rotate(7deg) scale(.88)}
+.pc:nth-child(4){z-index:20;transform:translate(30px,20px) rotate(11deg) scale(.83)}
 html:not(.js) .tp-names>span:not(.on),html:not(.js) .tp-word:not(.on),html:not(.js) .tp-cta-busy,html:not(.js) .tp-cta-done{display:none}
 .pc .pv-v{position:relative;flex:1;border-radius:var(--radius-in);overflow:hidden;background:var(--color-deep)}
 .pc .pv-v img,.pc .pv-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -395,18 +399,24 @@ html:not(.js) .tp-names>span:not(.on),html:not(.js) .tp-word:not(.on),html:not(.
 
 .tp-buy{display:grid;gap:var(--space-md)}
 .tp-l{font-size:var(--text-sm);color:var(--color-muted)}
-.tp-sizes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--space-xs)}
-.tp-size{min-height:44px;border-radius:var(--radius-pill);border:1px solid var(--color-rule-2);background:transparent;font-size:var(--text-sm);font-weight:600;white-space:nowrap;
-  transition:background-color var(--dur-short) var(--ease-out),color var(--dur-short) var(--ease-out),border-color var(--dur-short) var(--ease-out)}
-.tp-size:hover{border-color:var(--color-muted)}
-.tp-size:active{transform:scale(.97)}
-.tp-size[aria-pressed="true"]{background:var(--color-ink);color:var(--color-paper);border-color:var(--color-ink)}
-.tp-rows{display:grid;border-top:var(--rule-hair) solid var(--color-rule)}
-.tp-row{display:flex;justify-content:space-between;align-items:baseline;padding-block:var(--space-sm);border-bottom:var(--rule-hair) solid var(--color-rule)}
-.tp-row>span{color:var(--color-muted);font-size:var(--text-sm)}
-.tp-row b{font-family:var(--font-display);font-size:var(--text-xl);letter-spacing:-0.02em}
-.tp-row b small{font-family:var(--font-body);font-size:var(--text-sm);font-weight:400;color:var(--color-ink-2);letter-spacing:0;margin-left:var(--space-2xs)}
-#tpCenas{display:inline-block}
+.tp-price{display:grid;gap:var(--space-xs);padding-block:var(--space-md);border-block:var(--rule-hair) solid var(--color-rule)}
+.tp-val{font-family:var(--font-display);font-size:var(--text-2xl);line-height:1.1;letter-spacing:-0.025em}
+.tp-val small{display:block;font-family:var(--font-body);font-size:var(--text-sm);font-weight:400;letter-spacing:0;color:var(--color-ink-2);margin-top:var(--space-2xs)}
+.tp-val.soft{font-size:var(--text-xl)}
+.tp-pnote{font-size:var(--text-sm);color:var(--color-ink-2);max-width:38ch}
+.tp-packs{display:grid;gap:var(--space-xs)}
+.tp-pack{display:flex;align-items:center;gap:var(--space-sm);min-height:52px;padding:var(--space-xs) var(--space-md);border-radius:16px;border:1px solid var(--color-rule-2);background:transparent;text-align:left;
+  transition:background-color var(--dur-short) var(--ease-out),border-color var(--dur-short) var(--ease-out),color var(--dur-short) var(--ease-out)}
+.tp-pack:hover{border-color:var(--color-muted)}
+.tp-pack:active{transform:scale(.99)}
+.tp-pack i{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--color-muted);display:grid;place-items:center}
+.tp-pack i svg{width:12px;height:12px;opacity:0}
+.tp-pack b{flex:1;font-weight:600;line-height:1.25}
+.tp-pack b small{display:block;font-size:var(--text-sm);font-weight:400;opacity:.8}
+.tp-pack span{font-family:var(--font-display);font-size:var(--text-lg);letter-spacing:-0.02em}
+.tp-pack[aria-checked="true"]{background:var(--color-ink);color:var(--color-paper);border-color:var(--color-ink)}
+.tp-pack[aria-checked="true"] i{border-color:var(--color-paper);background:var(--color-paper);color:var(--color-ink)}
+.tp-pack[aria-checked="true"] i svg{opacity:1}
 .tp-cta{position:relative;display:grid;place-items:center;width:100%;min-height:52px;overflow:hidden}
 .tp-cta>span{grid-area:1/1;display:inline-flex;align-items:center;gap:var(--space-xs);transition:opacity var(--dur-short) var(--ease-out),transform var(--dur-long) var(--ease-out)}
 .js .tp-cta-busy,.js .tp-cta-done{opacity:0;transform:translateY(70%)}
@@ -416,7 +426,7 @@ html:not(.js) .tp-names>span:not(.on),html:not(.js) .tp-word:not(.on),html:not(.
 .tp-cta-busy i{width:20px;height:20px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .tp-cta-done svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.tp-note{font-size:var(--text-sm);color:var(--color-muted);text-align:center}
+.tp-note{font-size:var(--text-sm);color:var(--color-muted);text-align:center;max-width:40ch;justify-self:center}
 .tp-toast{position:fixed;left:50%;bottom:calc(var(--bar-h) + var(--space-lg) + env(safe-area-inset-bottom));z-index:var(--z-toast);transform:translate(-50%,12px);
   display:flex;align-items:center;gap:var(--space-xs);padding:var(--space-sm) var(--space-lg);border-radius:var(--radius-pill);background:var(--color-ink);color:var(--color-paper);
   font-size:var(--text-sm);font-weight:600;white-space:nowrap;box-shadow:var(--shadow-deep);opacity:0;visibility:hidden;
@@ -466,88 +476,6 @@ html:not(.js) .tp-names>span:not(.on),html:not(.js) .tp-word:not(.on),html:not(.
 .stmt p.big b{display:block;color:var(--color-accent);font-weight:700}
 .stmt .lead{margin-top:var(--space-lg)}
 
-/* ============================================================
-   COTACAO (calculadora)
-   ============================================================ */
-.calc{background:var(--color-paper)}
-.calc-grid{display:grid;gap:var(--space-2xl)}
-@media (min-width:64rem){.calc-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:var(--space-3xl);align-items:start}.calc-aside{position:sticky;top:var(--space-xl)}}
-.tipo-chip{display:flex;align-items:center;gap:var(--space-sm);margin-top:var(--space-lg);padding:var(--space-sm) var(--space-md);border-radius:16px;text-decoration:none;background:var(--tint-accent);min-height:52px}
-.tipo-chip span{font-size:var(--text-sm);color:var(--color-ink-2)}
-.tipo-chip b{flex:1;color:var(--color-ink);font-weight:600}
-.tipo-chip i{font-style:normal;font-size:var(--text-sm);color:var(--color-ink-2);text-decoration:underline}
-.field{margin-top:var(--space-xl);padding-top:var(--space-xl);border-top:var(--rule-hair) solid var(--color-rule)}
-.field:first-of-type{border-top:0;padding-top:0}
-.fld-h{font-size:var(--text-lg);margin-bottom:var(--space-md)}
-.hint{font-size:var(--text-sm);color:var(--color-muted);margin-top:var(--space-sm);max-width:56ch}
-.hint b{color:var(--color-ink)}
-.stepper{display:flex;align-items:center;gap:var(--space-md);padding:var(--space-md);border-radius:var(--radius-card);background:var(--color-paper-2)}
-.stepper button{flex:none;width:52px;height:52px;border-radius:50%;border:1px solid var(--color-rule-2);background:var(--color-paper-3);color:var(--color-ink);font-size:26px;line-height:1;display:grid;place-items:center;
-  transition:background-color var(--dur-micro) var(--ease-out),color var(--dur-micro) var(--ease-out)}
-.stepper button:hover{border-color:var(--color-muted)}
-.stepper button:active{background:var(--color-accent);color:var(--color-accent-ink)}
-.stepper button:disabled{opacity:.35;cursor:not-allowed;background:transparent}
-.stepper .val{flex:1;text-align:center}
-.stepper .val b{display:block;font-family:var(--font-display);font-size:var(--text-3xl);letter-spacing:-0.03em;line-height:1.05}
-.stepper .val span{display:block;font-size:var(--text-sm);color:var(--color-muted)}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;margin:var(--space-sm) 0 0;height:44px;background:transparent;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--color-rule-2)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--color-accent);border:3px solid var(--color-paper);margin-top:-11px}
-input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--color-rule-2)}
-input[type=range]::-moz-range-thumb{width:22px;height:22px;border:3px solid var(--color-paper);border-radius:50%;background:var(--color-accent)}
-input[type=range]:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
-
-.opts{display:grid;border-top:var(--rule-hair) solid var(--color-rule)}
-.opt{position:relative;display:flex;gap:var(--space-sm);align-items:flex-start;padding:var(--space-md) var(--space-sm);border-bottom:var(--rule-hair) solid var(--color-rule);cursor:pointer;
-  transition:background-color var(--dur-short) var(--ease-out)}
-.opt:hover{background:var(--color-paper-2)}
-.opt.on{background:var(--color-paper-2)}
-.opt:active{background:var(--color-paper-3)}
-.opt:focus-visible{outline:2px solid var(--color-focus);outline-offset:-2px}
-.opt .box{flex:none;width:24px;height:24px;margin-top:var(--space-3xs);border-radius:7px;border:1.5px solid var(--color-muted);display:grid;place-items:center;
-  transition:background-color var(--dur-micro) var(--ease-out),border-color var(--dur-micro) var(--ease-out)}
-.opt.rad .box{border-radius:50%}
-.opt.on .box{border-color:var(--color-accent);background:var(--color-accent);color:var(--color-accent-ink)}
-.opt .box svg{width:14px;height:14px;opacity:0;transition:opacity var(--dur-micro) var(--ease-out)}
-.opt.on .box svg{opacity:1}
-.opt .txt{flex:1;min-width:0}
-.opt .txt b{display:block;font-weight:600}
-.opt .txt span{display:block;font-size:var(--text-sm);color:var(--color-muted);margin-top:var(--space-3xs)}
-.opt .px{flex:none;font-size:var(--text-sm);font-weight:600;color:var(--color-ink-2);white-space:nowrap;margin-top:var(--space-3xs)}
-.opt.on .px{color:var(--color-accent)}
-.maxnote{margin-top:var(--space-md);padding:var(--space-md) var(--space-lg);border-radius:16px;background:var(--tint-accent)}
-.maxnote b{display:block;margin-bottom:var(--space-2xs)}
-.maxnote span{display:block;color:var(--color-ink-2);font-size:var(--text-sm)}
-
-.reveal{display:block;width:100%;padding:var(--space-xl) var(--space-lg);border-radius:var(--radius-card);border:1.5px dashed var(--color-rule-2);background:var(--color-paper-2);text-align:center;
-  transition:border-color var(--dur-short) var(--ease-out),background-color var(--dur-short) var(--ease-out)}
-.reveal:hover{border-color:var(--color-accent)}
-.reveal:active{background:var(--color-paper-3)}
-.reveal b{display:block;font-family:var(--font-display);font-size:var(--text-xl);color:var(--color-accent)}
-.reveal span{display:block;color:var(--color-ink-2);font-size:var(--text-sm);margin-top:var(--space-xs)}
-.sum{border-radius:var(--radius-card);overflow:hidden;background:var(--color-paper-2)}
-.sum .row{display:flex;justify-content:space-between;gap:var(--space-md);padding:var(--space-sm) var(--space-lg);border-bottom:var(--rule-hair) solid var(--color-rule);font-size:var(--text-sm)}
-.sum .row span:first-child{color:var(--color-ink-2)}
-.sum .row span:last-child{font-weight:600;white-space:nowrap}
-.sum .row.neg span:last-child{color:var(--color-success)}
-.sum span i{font-style:normal;color:var(--color-muted);font-weight:400}
-.sum .row.sub{background:var(--color-paper-3)}
-.sum .row.tot{flex-direction:column;gap:var(--space-2xs);border-bottom:0;background:var(--color-paper-3);padding:var(--space-lg)}
-.sum .row.tot span:first-child{color:var(--color-ink);font-weight:600}
-.sum .row.tot span:last-child{font-family:var(--font-display);font-size:var(--text-2xl);color:var(--color-accent);letter-spacing:-0.02em;white-space:normal}
-.sum .row.tot span i{color:var(--color-ink-2)}
-.perscene{padding:0 var(--space-lg) var(--space-lg);background:var(--color-paper-3);color:var(--color-muted);font-size:var(--text-sm)}
-.why{margin-top:var(--space-md);border-radius:var(--radius-card);background:var(--color-paper-2)}
-.why summary{display:flex;justify-content:space-between;align-items:center;gap:var(--space-md);min-height:52px;padding:var(--space-sm) var(--space-lg);font-weight:600;cursor:pointer;list-style:none}
-.why summary::-webkit-details-marker{display:none}
-.why summary:hover{color:var(--color-accent)}
-.why summary:active{opacity:.85}
-.why .why-b{padding:0 var(--space-lg) var(--space-lg);color:var(--color-ink-2);font-size:var(--text-sm);display:grid;gap:var(--space-sm)}
-.why .why-b b{color:var(--color-ink)}
-.tools{display:grid;margin:0;border-top:var(--rule-hair) solid var(--color-rule)}
-.tools div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:var(--space-sm);padding-block:var(--space-xs);border-bottom:var(--rule-hair) solid var(--color-rule)}
-.tools dt{color:var(--color-accent);font-weight:600}
-.tools dd{margin:0}
 .plus{flex:none;width:20px;height:20px;position:relative;color:var(--color-accent);transition:transform var(--dur-short) var(--ease-out)}
 .plus::before,.plus::after{content:"";position:absolute;left:3px;top:9px;width:14px;height:2px;background:currentColor;border-radius:2px}
 .plus::after{transform:rotate(90deg)}
@@ -558,6 +486,7 @@ details[open]>summary .plus{transform:rotate(45deg)}
    ============================================================ */
 .send-s{background:var(--color-paper-2)}
 .send-grid{display:grid;gap:var(--space-2xl)}
+@media (max-width:63.99rem){.send-grid{row-gap:var(--space-md)}.send-grid>div:first-child{display:contents}.send-grid h2{order:1}.send-grid>div>.lead{order:2;margin-top:0 !important}.form-w{order:3;margin-top:var(--space-lg)}.after{order:4;margin-top:var(--space-xl)}}
 @media (min-width:64rem){.send-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--space-3xl);align-items:start}}
 .after{margin-top:var(--space-xl)}
 .after ol{list-style:none;margin:0;padding:0;display:grid;counter-reset:et;border-top:var(--rule-hair) solid var(--color-rule-2)}
@@ -568,6 +497,12 @@ details[open]>summary .plus{transform:rotate(45deg)}
 .seal{margin-top:var(--space-lg);font-size:var(--text-sm);color:var(--color-ink-2)}
 .seal b{display:block;color:var(--color-accent);font-size:var(--text-md);margin-bottom:var(--space-2xs)}
 .form-w{padding:var(--space-lg);border-radius:var(--radius-card);background:var(--color-paper)}
+.tipo-chip{display:flex;align-items:center;gap:var(--space-sm);margin-bottom:var(--space-lg);padding:var(--space-sm) var(--space-md);border-radius:16px;text-decoration:none;background:var(--tint-accent);min-height:52px}
+.tipo-chip span{display:grid;flex:1;min-width:0}
+.tipo-chip small{font-size:var(--text-sm);color:var(--color-ink-2)}
+.tipo-chip b{color:var(--color-ink);font-weight:600}
+.tipo-chip i{font-style:normal;font-size:var(--text-sm);color:var(--color-ink-2);text-decoration:underline}
+.tipo-chip:hover i{color:var(--color-ink)}
 @media (min-width:40rem){.form-w{padding:var(--space-xl)}}
 .flabel{display:block;font-size:var(--text-sm);font-weight:600;margin-top:var(--space-lg)}
 .flabel:first-of-type{margin-top:0}
@@ -642,13 +577,13 @@ ul.chk.no li{color:var(--color-ink-2)}
 .bar .in{max-width:var(--container);margin-inline:auto;display:flex;align-items:center;gap:var(--space-sm);min-height:56px}
 .bar .v{flex:1;min-width:0}
 .bar .v small{display:block;color:var(--color-muted);font-size:12px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar .v b{display:block;font-family:var(--font-display);font-size:var(--text-lg);letter-spacing:-0.02em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar.idle .v b{font-family:var(--font-body);font-size:var(--text-md);font-weight:600;color:var(--color-ink-2);letter-spacing:0}
+.bar .v b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;font-weight:600;line-height:1.25}
+@media (min-width:40rem){.bar .v b{font-family:var(--font-display);font-size:var(--text-lg);letter-spacing:-0.02em;-webkit-line-clamp:1}}
 .bar a.wa{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--color-wa);border:1px solid var(--color-rule-2);text-decoration:none}
 .bar a.wa:hover{border-color:var(--color-muted)}
 .bar a.wa:active{background:var(--color-paper-2)}
 .bar a.wa svg{width:22px;height:22px}
-.bar #cta{min-height:48px}
+.bar #cta{min-height:48px;padding-inline:var(--space-md)}
 
 /* ============================================================
    PLAYER COM SOM
@@ -708,17 +643,17 @@ ul.chk.no li{color:var(--color-ink-2)}
 
         <div class="ch-mock">
           <div class="ch-scale">
-            <div class="ch-phone" id="chPhone" role="img" aria-label="Perfil da @pulsar.science: 159 mil seguidores, 23,8 milhões de visualizações em 90 dias">
+            <div class="ch-phone" id="chPhone" role="img" aria-label="Perfil do Dr. Renan Horisawa, @pulsar.science: 159 mil seguidores, 23,8 milhões de visualizações em 90 dias">
               <div class="ch-screen" aria-hidden="true">
                 <div class="ch-glare"></div>
                 <div class="ch-island"></div>
                 <div class="ch-app">
                   <div class="ch-head ch-w">
-                    <div><small>Perfil</small><b>pulsar.science <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3.1 1 3-2.6 1.9-1 3-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3L2.6 15.8l1-3-1-3.1 2.6-1.9 1-3 3.2.1z"/><path d="M8 12.2l2.6 2.6L16.2 9" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></b></div>
-                    <div class="ch-av">P</div>
+                    <div><b>Dr. Renan Horisawa <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3.1 1 3-2.6 1.9-1 3-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3L2.6 15.8l1-3-1-3.1 2.6-1.9 1-3 3.2.1z"/><path d="M8 12.2l2.6 2.6L16.2 9" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small>@pulsar.science</small></div>
+                    <div class="ch-av"><img src="assets/renan-avatar.jpg" alt="" width="240" height="240"></div>
                   </div>
                   <div class="ch-ring ch-w">
-                    <svg viewBox="0 0 176 176"><circle class="trk" cx="88" cy="88" r="64" fill="none" stroke-width="12"/><circle class="ch-prog" cx="88" cy="88" r="64" fill="none" stroke-width="12"/></svg>
+                    <svg viewBox="0 0 176 176"><circle class="trk" cx="88" cy="88" r="64" fill="none" stroke-width="12"/><circle class="ch-prog" id="chProg" cx="88" cy="88" r="64" fill="none" stroke-width="12" stroke-dasharray="402" stroke-dashoffset="60" transform="rotate(-90 88 88)"/></svg>
                     <div><span class="ch-count" id="chCount" data-n="pulsar.seguidores">159 mil</span><small>seguidores</small><em>começou do zero</em></div>
                   </div>
                   <div class="ch-wid ch-w">
@@ -745,7 +680,7 @@ ul.chk.no li{color:var(--color-ink-2)}
             </div>
             <div class="ch-badge ch-b2">
               <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg></div>
-              <div><p><span data-n="clientes.0.ganho">+12 mil</span> seguidores</p><p>Dr. Alex Tanaka, com o método</p></div>
+              <div><p>de <span data-n="clientes.0.antes">19 mil</span> para <span data-n="clientes.0.hoje">45,6 mil</span></p><p>seguidores do Dr. Alex Tanaka</p></div>
             </div>
           </div>
         </div>
@@ -761,10 +696,10 @@ ul.chk.no li{color:var(--color-ink-2)}
 
   <section class="ch-cta" aria-label="Agora é o seu perfil">
     <h2>Agora é o seu perfil.</h2>
-    <p>Escolha o tipo de vídeo, veja os exemplos e monte a sua cotação em um minuto.</p>
+    <p>Escolha o tipo de vídeo, veja os exemplos e peça a sua cotação.</p>
     <div class="ch-btns">
       <a href="#tipos" class="btn btn-p js-go">Ver os tipos de vídeo</a>
-      <a href="#cotacao" class="btn btn-s js-go">Montar cotação</a>
+      <a href="#enviar" class="btn btn-s js-go">Pedir cotação</a>
     </div>
     <a class="tlink" href="https://wa.me/5511961751481?text=Oi!%20Vim%20pela%20p%C3%A1gina%20de%20cota%C3%A7%C3%A3o%20de%20v%C3%ADdeo%20da%20Pulsar." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Prefere conversar? Chama no WhatsApp</a>
   </section>
@@ -807,29 +742,29 @@ ul.chk.no li{color:var(--color-ink-2)}
       <span class="it-c it-c-bl" aria-hidden="true"></span><span class="it-c it-c-br" aria-hidden="true"></span>
       <div class="it-track" id="itTrack" role="region" aria-label="Perfis de quem já usa" tabindex="0">
         <figure class="pv">
-          <div class="pv-top"><p class="pv-n" data-n="clientes.0.total">45,6 mil<small>seguidores</small></p><p class="pv-g"><b data-n="clientes.0.ganho">+12 mil</b> com a Pulsar</p></div>
+          <div class="pv-top"><p class="pv-de">de <b data-n="clientes.0.antes">19 mil</b> para</p><p class="pv-n" data-n="clientes.0.hoje">45,6 mil</p><p class="pv-g">seguidores</p></div>
           <figcaption><b data-n="clientes.0.nome">Alex Sato Tanaka</b><span data-n="clientes.0.area">Urologista pediátrico</span></figcaption>
           <div class="pv-img"><img src="assets/cli-alex.jpg" alt="Perfil de Alex Sato Tanaka no Instagram" loading="lazy" decoding="async" width="1320" height="805"></div>
         </figure>
         <figure class="pv">
-          <div class="pv-top"><p class="pv-n" data-n="clientes.1.total">23,9 mil<small>seguidores</small></p><p class="pv-g"><b data-n="clientes.1.ganho">+5 mil</b> com a Pulsar</p></div>
+          <div class="pv-top"><p class="pv-de">de <b data-n="clientes.1.antes">4 mil</b> para</p><p class="pv-n" data-n="clientes.1.hoje">23,9 mil</p><p class="pv-g">seguidores</p></div>
           <figcaption><b data-n="clientes.1.nome">Master Clínica</b><span data-n="clientes.1.area">Centro de urologia</span></figcaption>
           <div class="pv-img"><img src="assets/cli-master.jpg" alt="Perfil da Master Clínica no Instagram" loading="lazy" decoding="async" width="1320" height="781"></div>
         </figure>
         <figure class="pv">
-          <div class="pv-top"><p class="pv-n" data-n="clientes.2.total">8.986<small>seguidores</small></p><p class="pv-g"><b data-n="clientes.2.ganho">+2.400</b> com a Pulsar</p></div>
+          <div class="pv-top"><p class="pv-de">de <b data-n="clientes.2.antes">4 mil</b> para</p><p class="pv-n" data-n="clientes.2.hoje">8.986</p><p class="pv-g">seguidores</p></div>
           <figcaption><b data-n="clientes.2.nome">Safira Castro</b><span data-n="clientes.2.area">Proctologista</span></figcaption>
           <div class="pv-img"><img src="assets/cli-safira.jpg" alt="Perfil de Safira Castro no Instagram" loading="lazy" decoding="async" width="1320" height="791"></div>
         </figure>
         <figure class="pv">
-          <div class="pv-top"><p class="pv-n" data-n="clientes.3.total">8.612<small>seguidores</small></p><p class="pv-g"><b data-n="clientes.3.ganho">+2.300</b> com a Pulsar</p></div>
+          <div class="pv-top"><p class="pv-de">de <b data-n="clientes.3.antes">5 mil</b> para</p><p class="pv-n" data-n="clientes.3.hoje">8.612</p><p class="pv-g">seguidores</p></div>
           <figcaption><b data-n="clientes.3.nome">Carollyne Rodovalho</b><span data-n="clientes.3.area">Cirurgia do Ap. Digestivo, Campinas</span></figcaption>
           <div class="pv-img"><img src="assets/cli-carol.jpg" alt="Perfil de Carollyne Rodovalho (@dracarollyneguerra) no Instagram" loading="lazy" decoding="async" width="1320" height="834"></div>
         </figure>
         <figure class="pv me">
-          <div class="pv-top"><p class="pv-n" data-n="clientes.4.total">+17 mil<small>seguidores</small></p><p class="pv-g" data-n="clientes.4.nota">sem gravar nada, só marcado em collab</p></div>
-          <figcaption><b data-n="clientes.4.nome">Renan Horisawa</b><span data-n="clientes.4.area">eu mesmo</span></figcaption>
-          <div class="pv-img"><img src="assets/cli-renan.jpg" alt="Perfil de Renan Horisawa no Instagram" loading="lazy" decoding="async" width="1290" height="678"></div>
+          <div class="pv-top"><p class="pv-de">de <b data-n="clientes.4.antes">5 mil</b> para</p><p class="pv-n" data-n="clientes.4.hoje">22,2 mil</p><p class="pv-g">seguidores</p></div>
+          <figcaption><b data-n="clientes.4.nome">Renan Horisawa</b><span data-n="clientes.4.area">@horisawa, sem gravar nada, só marcado em collab</span></figcaption>
+          <div class="pv-img"><img src="assets/cli-renan.jpg" alt="Perfil de Renan Horisawa (@horisawa) no Instagram" loading="lazy" decoding="async" width="1290" height="678"></div>
         </figure>
       </div>
       <div class="it-nav" id="itNav" hidden>
@@ -842,32 +777,36 @@ ul.chk.no li{color:var(--color-ink-2)}
 </section>
 
 <!-- ===================== TIPOS DE VIDEO ===================== -->
-<section class="sec tp" id="tipos" aria-labelledby="tpH">
+<section class="sec tp" id="tipos" data-t="anim" aria-labelledby="tpH">
   <div class="container">
     <div class="tp-grid">
       <div class="tp-info">
-        <h2 id="tpH"><span class="vh">Escolha o tipo de vídeo: </span><span class="tp-names" id="tpNames"><span class="on">Vídeo Pulsar</span><span aria-hidden="true">Motion + Vídeo</span><span aria-hidden="true">Pulsar Motion</span></span></h2>
-        <p class="tp-kind" id="tpKind">100% animado. Cirurgia e procedimento.</p>
-        <p class="tp-desc" id="tpDesc">Toda cena é vídeo acontecendo: a cirurgia, o corpo por dentro, o procedimento do começo ao fim. Com narração, trilha e legenda.</p>
+        <h2 id="tpH"><span class="vh">Escolha o tipo de vídeo: </span><span class="tp-names" id="tpNames"><span class="on">Vídeo Pulsar</span><span aria-hidden="true">Motion + Vídeo</span><span aria-hidden="true">Pulsar Motion</span><span aria-hidden="true" class="nm-cine">Pulsar Cinema</span></span></h2>
+        <p class="tp-kind" id="tpKind">100% animado. Cirurgia, o corpo por dentro, doenças e estética.</p>
+        <p class="tp-desc" id="tpDesc">Toda cena é vídeo acontecendo: a cirurgia, o corpo por dentro, a doença, o procedimento estético do começo ao fim. Com narração, trilha e legenda.</p>
         <div class="tp-ex">
           <div class="tp-thumbs" id="tpThumbs" role="group" aria-label="Exemplos deste tipo">
             <button type="button" class="tp-thumb" aria-current="true" aria-label="Exemplo: Lifting facial"><img src="assets/cir-lifting.jpg" alt="" width="540" height="960" loading="lazy"></button>
+            <button type="button" class="tp-thumb" aria-current="false" aria-label="Exemplo: Colostomia"><img src="assets/cir-colostomia.jpg" alt="" width="540" height="960" loading="lazy"></button>
+            <button type="button" class="tp-thumb" aria-current="false" aria-label="Exemplo: Verme no olho"><img src="assets/cir-verme.jpg" alt="" width="540" height="960" loading="lazy"></button>
+            <button type="button" class="tp-thumb" aria-current="false" aria-label="Exemplo: Doar medula"><img src="assets/cir-medula.jpg" alt="" width="540" height="960" loading="lazy"></button>
+            <button type="button" class="tp-thumb" aria-current="false" aria-label="Exemplo: Vesícula e diarreia"><img src="assets/cir-vesicula.jpg" alt="" width="540" height="960" loading="lazy"></button>
             <button type="button" class="tp-thumb" aria-current="false" aria-label="Exemplo: Cordão e placenta"><img src="assets/cir-cordao.jpg" alt="" width="540" height="960" loading="lazy"></button>
             <button type="button" class="tp-thumb" aria-current="false" aria-label="Exemplo: Histerectomia"><img src="assets/cir-histerectomia.jpg" alt="" width="540" height="960" loading="lazy"></button>
             <button type="button" class="tp-thumb" aria-current="false" aria-label="Exemplo: Bariátrica sleeve"><img src="assets/cir-sleeve.jpg" alt="" width="540" height="960" loading="lazy"></button>
           </div>
-          <p class="tp-exl" id="tpExl" aria-live="polite">Exemplo: <b>Lifting facial</b>, 50 s</p>
+          <p class="tp-exl" id="tpExl" aria-live="polite">Exemplo: <b>Lifting facial</b>, 42 s</p>
         </div>
       </div>
 
       <div class="tp-pair">
         <div class="tp-stage" id="tpStage" role="button" tabindex="0" aria-label="Ver o exemplo com som">
-          <div class="tp-words" aria-hidden="true"><span class="tp-word on">Animado</span><span class="tp-word">Motion+</span><span class="tp-word">Motion</span></div>
+          <div class="tp-words" aria-hidden="true"><span class="tp-word on">Animado</span><span class="tp-word">Motion+</span><span class="tp-word">Motion</span><span class="tp-word">Cinema</span></div>
           <div class="tp-tilt" id="tpTilt">
             <div class="tp-card">
               <img src="assets/cir-lifting.jpg" alt="" id="tpPoster" width="540" height="960">
               <video id="tpVideo" muted loop playsinline preload="none" poster="assets/cir-lifting.jpg"></video>
-                            <span class="tp-play"><svg aria-hidden="true"><use href="#i-play"/></svg>com som</span>
+              <span class="tp-play"><svg aria-hidden="true"><use href="#i-play"/></svg>com som</span>
             </div>
             <div class="tp-refl" aria-hidden="true"><img src="assets/cir-lifting.jpg" alt="" id="tpRefl" width="540" height="960"></div>
           </div>
@@ -876,32 +815,26 @@ ul.chk.no li{color:var(--color-ink-2)}
         <div class="tp-col">
           <div class="tp-side">
             <div class="tp-pile" id="tpPile" tabindex="0" role="group" aria-roledescription="pilha" aria-label="Tipos de vídeo. Toque ou use as setas pra trocar">
-              <div class="pc" data-i="0"><div class="pv-v"><img src="assets/cir-cordao.jpg" alt="" width="540" height="960" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/cir-cordao-loop.mp4" poster="assets/cir-cordao.jpg"></video></div><b>Vídeo Pulsar</b><small>100% animado</small></div>
-              <div class="pc" data-i="1"><div class="pv-v"><img src="assets/mv-triangulo.jpg" alt="" width="540" height="960" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/mv-triangulo-loop.mp4" poster="assets/mv-triangulo.jpg"></video></div><b>Motion + Vídeo</b><small>abre com cena</small></div>
-              <div class="pc" data-i="2"><div class="pv-v"><img src="assets/mo-aguaviva.jpg" alt="" width="540" height="960" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/mo-aguaviva-loop.mp4" poster="assets/mo-aguaviva.jpg"></video></div><b>Pulsar Motion</b><small>só imagem</small></div>
+              <div class="pc" data-i="0"><div class="pv-v"><img src="assets/cir-colostomia.jpg" alt="" width="540" height="960" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/cir-colostomia-loop.mp4" poster="assets/cir-colostomia.jpg"></video></div><b class="pc-n">Vídeo Pulsar</b><small>100% animado</small></div>
+              <div class="pc" data-i="1"><div class="pv-v"><img src="assets/mv-vista.jpg" alt="" width="540" height="960" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/mv-vista-loop.mp4" poster="assets/mv-vista.jpg"></video></div><b class="pc-n">Motion + Vídeo</b><small>abre com cena</small></div>
+              <div class="pc" data-i="2"><div class="pv-v"><img src="assets/mo-aguaviva.jpg" alt="" width="540" height="960" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/mo-aguaviva-loop.mp4" poster="assets/mo-aguaviva.jpg"></video></div><b class="pc-n">Pulsar Motion</b><small>só imagem</small></div>
+              <div class="pc" data-i="3"><div class="pv-v"><img src="assets/pr-infarto.jpg" alt="" width="540" height="960" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/pr-infarto-loop.mp4" poster="assets/pr-infarto.jpg"></video></div><b class="pc-n nm-cine">Pulsar Cinema</b><small>você no vídeo</small></div>
             </div>
             <p class="tp-pilel">Toque no cartão pra trocar o tipo</p>
           </div>
 
           <div class="tp-buy">
-            <p class="tp-l" id="tpDurL">Duração</p>
-            <div class="tp-sizes" role="group" aria-labelledby="tpDurL" id="tpSizes">
-              <button type="button" class="tp-size" aria-pressed="false">15 s</button>
-              <button type="button" class="tp-size" aria-pressed="true">30 s</button>
-              <button type="button" class="tp-size" aria-pressed="false">45 s</button>
-              <button type="button" class="tp-size" aria-pressed="false">60 s</button>
-              <button type="button" class="tp-size" aria-pressed="false">90 s</button>
-            </div>
-            <div class="tp-rows">
-              <div class="tp-row"><span>Cenas</span><b><span id="tpCenas">6</span></b></div>
-              <div class="tp-row"><span>Entrega</span><b>6<small>dias úteis</small></b></div>
+            <div class="tp-price" id="tpPrice" aria-live="polite">
+              <p class="tp-l">Valor</p>
+              <p class="tp-val">R$ 550 a R$ 800<small>por vídeo</small></p>
+              <p class="tp-pnote">O valor depende da ideia, do tamanho e da dificuldade do vídeo.</p>
             </div>
             <button type="button" class="btn btn-p tp-cta" id="tpCta" data-state="idle">
-              <span class="tp-cta-idle">Montar cotação</span>
+              <span class="tp-cta-idle">Pedir cotação</span>
               <span class="tp-cta-busy" aria-hidden="true"><i></i></span>
               <span class="tp-cta-done" aria-hidden="true"><svg><use href="#i-ok"/></svg>Pronto</span>
             </button>
-            <p class="tp-note">Você vê o valor na hora, logo abaixo.</p>
+            <p class="tp-note">Metade na aprovação do roteiro e do valor, metade na entrega do arquivo.</p>
           </div>
         </div>
       </div>
@@ -938,76 +871,7 @@ ul.chk.no li{color:var(--color-ink-2)}
   </div>
   <div class="container stmt">
     <p class="big">3 descartadas<b>pra cada 1 aprovada.</b></p>
-    <p class="lead">Cena de IA não sai de primeira. A mão cresce um dedo, o rótulo vira letra inventada. Por isso o preço é por cena aprovada, não por minuto.</p>
-  </div>
-</section>
-
-<!-- ===================== COTACAO ===================== -->
-<section class="sec calc" id="cotacao" aria-labelledby="calcH">
-  <div class="container calc-grid">
-    <div>
-      <h2 id="calcH">Monte a sua cotação</h2>
-      <a class="tipo-chip" id="tipoChip" href="#tipos" hidden><span>Tipo escolhido</span><b id="tipoChipN"></b><i>trocar</i></a>
-
-      <div class="field" style="margin-top:var(--space-xl)">
-        <h3 class="fld-h">Número de cenas</h3>
-        <div class="stepper">
-          <button type="button" id="minus" aria-label="Menos uma cena">&minus;</button>
-          <div class="val"><b id="scenesN">0</b><span id="scenesD">toque no + pra começar</span></div>
-          <button type="button" id="plus" aria-label="Mais uma cena">+</button>
-        </div>
-        <input type="range" id="scenes" min="3" max="18" step="1" value="3" aria-label="Número de cenas">
-        <div class="maxnote" id="maxNote" hidden>
-          <b>90 segundos é o teto desta cotação.</b>
-          <span>Vídeo mais longo eu faço, mas acima de um minuto e meio a estrutura vira outra coisa e o preço muda de lógica. Descreve no campo <b style="display:inline">Sua ideia</b> aqui embaixo o que você tem em mente e o tamanho que imagina, que eu te mando uma cotação à parte.</span>
-        </div>
-        <p class="hint">Cada cena tem de 4 a 6 segundos. O projeto mínimo é de 3 cenas, 15 segundos. <b>Não precisa acertar esse número.</b> Antes de começar eu leio o seu tema e te mando a sugestão de quantas cenas ele pede.</p>
-      </div>
-
-      <div class="field">
-        <h3 class="fld-h">Prazo de entrega</h3>
-        <div class="opts" id="prazo"></div>
-      </div>
-
-      <div class="field">
-        <h3 class="fld-h">Uso e exclusividade</h3>
-        <div class="opts" id="licenca"></div>
-      </div>
-
-      <div class="field">
-        <h3 class="fld-h">Adicionais</h3>
-        <div class="opts" id="extras"></div>
-      </div>
-
-      <div class="field">
-        <h3 class="fld-h">Frequência</h3>
-        <div class="opts" id="pacote"></div>
-      </div>
-    </div>
-
-    <aside class="calc-aside" aria-label="Resumo da cotação">
-      <div class="sum" id="resumo"></div>
-
-      <details class="why">
-        <summary>Por que é uma faixa e não um número cravado<span class="plus" aria-hidden="true"></span></summary>
-        <div class="why-b">
-          <p>Porque não existe uma IA que faça tudo. Existem várias, cada uma boa numa coisa, e é o seu tema que decide quais eu vou precisar usar.</p>
-          <dl class="tools">
-            <div><dt>Veo, Kling</dt><dd>fala com sincronia labial</dd></div>
-            <div><dt>Seedance</dt><dd>continuidade entre cenas e o mesmo personagem do início ao fim</dd></div>
-            <div><dt>Higgsfield</dt><dd>movimento de câmera e ação</dd></div>
-            <div><dt>Grok, Gemini</dt><dd>imagem inicial, arte e detalhe</dd></div>
-            <div><dt>ElevenLabs</dt><dd>narração</dd></div>
-          </dl>
-          <p>Não dá pra fazer uma cena de alguém falando num modelo que não tem sincronia labial: a boca não fecha certo e o vídeo inteiro pega aquele ar de coisa mal feita que o público identifica em meio segundo. E não dá pra manter o mesmo personagem em oito cenas seguidas num modelo que gera cada cena isolada, porque o rosto muda no meio do caminho.</p>
-          <p>Aí está a faixa: <b>o segundo gerado nos modelos que resolvem cena difícil custa até vinte vezes mais</b> que nos modelos simples, e ainda leva mais tentativas descartadas até uma passar. Um vídeo de cabeça falando e um vídeo com continuidade, câmera e detalhe podem ter o mesmo número de cenas e custos bem diferentes.</p>
-          <p>O <b>piso</b> é o vídeo que se resolve pelo caminho direto. O <b>teto</b> é o que exige o arsenal completo, e vale dizer: a maioria dos meus vídeos fica na metade de cima, porque é esse acabamento que segura a pessoa até o fim.</p>
-          <p>Onde exatamente o seu cai, a gente <b>fecha junto</b> depois que eu ler o seu tema. Você aprova o valor fechado antes de qualquer coisa começar, e não paga nada até aprovar.</p>
-        </div>
-      </details>
-
-      <p class="hint">Faixa estimada, em reais. Válida por 15 dias. Metade na aprovação do roteiro e do valor, metade na entrega do arquivo.</p>
-    </aside>
+    <p class="lead">Cena de IA não sai de primeira. A mão cresce um dedo, o rótulo vira letra inventada. Cada cena passa pelo meu olho antes de entrar no seu vídeo.</p>
   </div>
 </section>
 
@@ -1029,7 +893,7 @@ ul.chk.no li{color:var(--color-ink-2)}
       </div>
     </div>
 
-    <div class="form-w">
+    <div class="form-w" id="formW">
       <div id="okBox" class="ok" hidden>
         <div class="okmark"><svg aria-hidden="true" width="26" height="26"><use href="#i-ok"/></svg></div>
         <b>Cotação recebida</b>
@@ -1053,19 +917,12 @@ ul.chk.no li{color:var(--color-ink-2)}
         <input type="hidden" name="redirect" id="fNext" value="">
         <input type="checkbox" name="botcheck" style="display:none" tabindex="-1">
 
-        <!-- tudo que a pessoa escolheu na cotacao, um campo por informacao,
-             pra chegar no e-mail como uma linha legivel cada -->
+        <!-- o tipo e o pacote ou a faixa que a pessoa escolheu chegam no e-mail -->
         <input type="hidden" name="Tipo_de_video"   id="cTipo"    value="">
-        <input type="hidden" name="Cenas"           id="cCenas"   value="">
-        <input type="hidden" name="Duracao"         id="cDur"     value="">
-        <input type="hidden" name="Prazo"           id="cPrazo"   value="">
-        <input type="hidden" name="Exclusividade"   id="cExcl"    value="">
-        <input type="hidden" name="Adicionais"      id="cAdd"     value="">
-        <input type="hidden" name="Frequencia"      id="cFreq"    value="">
-        <input type="hidden" name="Valor_por_video" id="cPorVid"  value="">
-        <input type="hidden" name="FAIXA_ESTIMADA"  id="cFaixa"   value="">
+        <input type="hidden" name="Pacote_ou_faixa" id="cPacote"  value="">
         <input type="hidden" name="Enviado_em"      id="cQuando"  value="">
-        <textarea name="Detalhamento" id="cDet" hidden></textarea>
+
+        <a class="tipo-chip" id="tipoChip" href="#tipos" hidden><span><small>Tipo escolhido</small><b id="tipoChipN"></b></span><i>trocar</i></a>
 
         <label class="flabel" for="fNome">Seu nome</label>
         <input type="text" id="fNome" name="Nome" required autocomplete="name" placeholder="Como devo te chamar">
@@ -1079,8 +936,6 @@ ul.chk.no li{color:var(--color-ink-2)}
         <label class="flabel" for="fIdeia">Sua ideia, em poucas linhas</label>
         <textarea id="fIdeia" name="Ideia" required placeholder="Qual o tema, o que você quer que o vídeo explique e pra quem. Não precisa estar pronto, pode ser só a direção."></textarea>
 
-        <label class="flabel" for="fCenas">Quantas cenas você imagina <s>é só um chute, eu ajusto depois</s></label>
-        <input type="number" id="fCenas" min="3" max="18" step="1" placeholder="3" inputmode="numeric">
 
         <div class="form-a">
           <button type="submit" class="btn btn-p send">Enviar cotação</button>
@@ -1128,12 +983,11 @@ ul.chk.no li{color:var(--color-ink-2)}
   <div class="container faq-grid">
     <div><h2 id="faqH">Dúvidas</h2></div>
     <div class="acc">
-      <details><summary><span>Por que o preço é por cena e não por minuto?</span><span class="plus" aria-hidden="true"></span></summary><p>Porque o trabalho é por cena. Um vídeo de 40 segundos com 10 cenas dá muito mais trabalho que um de 40 segundos com 4 cenas, mesmo tendo a mesma duração. Cena é a unidade real de produção.</p></details>
+      <details><summary><span>Por que o valor muda de um vídeo pro outro?</span><span class="plus" aria-hidden="true"></span></summary><p>Porque o trabalho muda com a ideia. Um vídeo de 40 segundos com 10 cenas dá muito mais trabalho que um de 40 segundos com 4 cenas, mesmo tendo a mesma duração.</p></details>
       <details><summary><span>Por que o valor vem como faixa?</span><span class="plus" aria-hidden="true"></span></summary><p>Porque o mesmo número de cenas pode exigir ferramentas completamente diferentes. Uma pessoa falando precisa de um modelo com sincronia labial; o mesmo personagem atravessando oito cenas precisa de um modelo de continuidade; câmera e ação precisam de outro. Esses modelos custam, por segundo gerado, até vinte vezes mais que os simples, e ainda pedem mais tentativas até uma passar. O piso é o caminho direto, o teto é o arsenal completo. Depois que eu leio o seu tema eu te digo o número fechado dentro da faixa, e você aprova antes de começar.</p></details>
-      <details><summary><span>Em quanto tempo fica pronto?</span><span class="plus" aria-hidden="true"></span></summary><p>O prazo padrão é de 6 dias úteis contados da aprovação do roteiro, não do dia do pedido. Se precisar mais rápido dá, com o acréscimo que aparece na cotação, porque significa furar a fila de outro projeto.</p></details>
+      <details><summary><span>Em quanto tempo fica pronto?</span><span class="plus" aria-hidden="true"></span></summary><p>O prazo padrão é de 6 dias úteis contados da aprovação do roteiro, não do dia do pedido. Se precisar mais rápido dá, com acréscimo, porque significa furar a fila de outro projeto.</p></details>
       <details><summary><span>E se eu não gostar?</span><span class="plus" aria-hidden="true"></span></summary><p>O roteiro vai pra sua aprovação antes de qualquer cena ser gerada, que é onde a mudança sai de graça. Depois da entrega você tem duas rodadas de ajuste inclusas. Ajuste é corte, ritmo, troca de frase e troca de cena. Trocar o tema é outro vídeo.</p></details>
       <details><summary><span>O vídeo sai assinado por mim?</span><span class="plus" aria-hidden="true"></span></summary><p>Sai. Ele vai pra sua página, com a sua voz editorial, e nada é publicado com meu nome sem você pedir. Por isso a checagem é rigorosa: quem responde pelo conteúdo publicado é você.</p></details>
-      <details><summary><span>O que é a exclusividade de tema?</span><span class="plus" aria-hidden="true"></span></summary><p>Sem ela, o mesmo tema pode ser produzido para outro perfil depois. Com ela, eu não produzo aquele tema para mais ninguém por 6 meses. O uso do vídeo no seu próprio perfil já é por tempo indeterminado e não tem custo de licença.</p></details>
       <details><summary><span>O que é o collab?</span><span class="plus" aria-hidden="true"></span></summary><p>O vídeo sai também no @pulsar.science, em publicação conjunta, e sua página aparece pra uma audiência que já existe. Nesse caso o número de cenas e o corte editorial são definidos por mim, porque o vídeo também é meu.</p></details>
     </div>
   </div>
@@ -1150,11 +1004,11 @@ ul.chk.no li{color:var(--color-ink-2)}
   </div>
 </footer>
 
-<div class="bar idle" id="bar">
+<div class="bar" id="bar">
   <div class="in">
-    <div class="v"><small id="barLabel">Sua cotação</small><b id="barTotal">Escolha as opções</b></div>
+    <div class="v"><small id="barLabel">Vídeo Pulsar</small><b id="barTotal">R$ 550 a R$ 800 por vídeo</b></div>
     <a class="wa" href="https://wa.me/5511961751481?text=Oi!%20Vim%20pela%20p%C3%A1gina%20de%20cota%C3%A7%C3%A3o%20de%20v%C3%ADdeo%20da%20Pulsar." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
-    <a id="cta" class="btn btn-p" href="#enviar">Enviar</a>
+    <a id="cta" class="btn btn-p" href="#enviar">Pedir cotação</a>
   </div>
 </div>
 
@@ -1178,14 +1032,13 @@ window.NUMEROS = {
     { nome: "Cordão umbilical", seguidores: "+4.100",  views: "1,5 mi" },
     { nome: "Hérnia de disco",  seguidores: "+4 mil",  views: "750 mil" }
   ],
-  // total = seguidores hoje (o numero do print). ganho = o que veio com a Pulsar.
+  // antes = seguidores quando comecou a fazer os videos. hoje = o numero do print.
   clientes: [
-    { nome: "Alex Sato Tanaka",    area: "Urologista pediátrico",               total: "45,6 mil", ganho: "+12 mil" },
-    { nome: "Master Clínica",      area: "Centro de urologia",                  total: "23,9 mil", ganho: "+5 mil"  },
-    { nome: "Safira Castro",       area: "Proctologista",                       total: "8.986",    ganho: "+2.400"  },
-    { nome: "Carollyne Rodovalho", area: "Cirurgia do Ap. Digestivo, Campinas", total: "8.612",    ganho: "+2.300"  },
-    { nome: "Renan Horisawa",      area: "eu mesmo",                            total: "+17 mil",  ganho: "+17 mil",
-      nota: "sem gravar nada, só marcado em collab" }
+    { nome: "Alex Sato Tanaka",    area: "Urologista pediátrico",               antes: "19 mil", hoje: "45,6 mil" },
+    { nome: "Master Clínica",      area: "Centro de urologia",                  antes: "4 mil",  hoje: "23,9 mil" },
+    { nome: "Safira Castro",       area: "Proctologista",                       antes: "4 mil",  hoje: "8.986"    },
+    { nome: "Carollyne Rodovalho", area: "Cirurgia do Ap. Digestivo, Campinas", antes: "5 mil",  hoje: "8.612"    },
+    { nome: "Renan Horisawa",      area: "@horisawa, sem gravar nada, só marcado em collab", antes: "5 mil", hoje: "22,2 mil" }
   ]
 };
 /* ==================== FIM DOS NUMEROS ==================== */
@@ -1205,302 +1058,17 @@ window.NUMEROS = {
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 /* ============================================================
-   CONFIG - MEXA SO AQUI PRA MUDAR PRECO
+   CONFIG DO FORMULARIO
    ============================================================ */
 const CONFIG = {
-
-  // >>> PREENCHA: sua access key do Web3Forms (o UUID que eles te mandam por e-mail).
+  // access key do Web3Forms (o UUID que eles te mandam por e-mail).
   // E ela que roteia a mensagem. Nenhum e-mail aparece nesta pagina.
-  web3formsKey: "3e080b86-f6c9-4c5f-bc96-2fc5878db52f",
-
-  // ---- PRECO ----------------------------------------------------------
-  // O projeto minimo e de 3 cenas (15 segundos) e custa "pacoteMinimo".
-  // Da 4a cena em diante cada cena a mais custa o valor da faixa em que ela cai.
-  // Isso e progressivo: cada cena SEMPRE aumenta o total, e o preco por cena
-  // vai caindo sozinho conforme o video cresce.
-  //
-  // Piso da faixa. 3 cenas 350 · 8 cenas 995 · 12 cenas 1.430 · 18 cenas 2.000
-  cenasMinimas: 3,
-  cenasMaximas: 18,   // 18 cenas = 90 segundos, o teto da cotacao automatica
-  pacoteMinimo: 350,
-  marginais: [
-    { ate: 6,   preco: 135 },   // 4a a 6a cena
-    { ate: 9,   preco: 120 },   // 7a a 9a cena
-    { ate: 12,  preco: 105 },   // 10a a 12a cena
-    { ate: 999, preco:  95 }    // 13a em diante
-  ],
-  // ---------------------------------------------------------------------
-
-  // A cotacao sai como FAIXA, nao como numero unico. O piso e a tabela acima
-  // (video direto, ferramenta mais barata). O teto e o mesmo video com o
-  // acabamento mais elaborado, que e onde a maioria dos videos cai.
-  // 750/350 faz o minimo de 3 cenas ir de R$ 350 a R$ 750.
-  fatorTeto: 2.142857,
-
-  segundosPorCena: 5,
-
-  prazo: [
-    { id:"p6", nome:"Padrão",  desc:"6 dias úteis a partir da aprovação do roteiro", mult:1.00, rotulo:"incluso" },
-    { id:"p2", nome:"Rápido",  desc:"2 dias úteis", mult:1.30, rotulo:"+30%" },
-    { id:"p1", nome:"Urgente", desc:"1 dia útil, fura a fila", mult:1.60, rotulo:"+60%" }
-  ],
-  prazoPadrao: "p6",
-
-  licenca: [
-    { id:"org",  nome:"Uso no seu perfil",     desc:"Por tempo indeterminado, sem custo de licença", mult:1.00, rotulo:"incluso", padrao:true },
-    { id:"excl", nome:"Exclusividade de tema", desc:"Não produzo esse tema pra nenhum outro perfil por 6 meses", mult:1.30, rotulo:"+30%" }
-  ],
-
-  extras: [
-    { id:"collab", nome:"Collab no @pulsar.science", desc:"Publicação conjunta. As cenas e o corte editorial são definidos por mim", valor:1500 },
-    { id:"carr",   nome:"Carrossel de 5 cards",      desc:"Mesmo tema em quadrinho, pro feed", valor:450 },
-    { id:"rev",    nome:"3 rodadas extras de ajuste",desc:"Além das 2 que já vêm inclusas",    valor:200 }
-  ],
-
-  pacote: [
-    { id:"avulso", nome:"Vídeo avulso",    qtd:1, desc:"Um projeto, sem compromisso de recorrência", desc_pct:0,    padrao:true, rotulo:"" },
-    { id:"m4",     nome:"4 vídeos no mês", qtd:4, desc:"Fila reservada e tema planejado no mês",     desc_pct:0.10, rotulo:"-10%" },
-    { id:"m8",     nome:"8 vídeos no mês", qtd:8, desc:"Duas entregas por semana",                   desc_pct:0.15, rotulo:"-15%" }
-  ]
+  web3formsKey: "3e080b86-f6c9-4c5f-bc96-2fc5878db52f"
 };
 /* ==================== FIM DA CONFIG ==================== */
 
-const brl = n => "R$ " + Math.round(n).toLocaleString("pt-BR");
 const $ = id => document.getElementById(id);
-const CHECK = '<svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-
-const state = {
-  touched: false,        // o total so aparece depois do primeiro clique
-  noForm: false,         // true quando o formulario esta visivel na tela
-  scenes: 0,        // 0 = ainda nao escolheu. O + leva pro minimo de 3
-  prazo: CONFIG.prazoPadrao,
-  licenca: new Set(["org"]),
-  extras: new Set(),
-  pacote: "avulso"
-};
-
-function precoBase(n){
-  let total = CONFIG.pacoteMinimo, ja = CONFIG.cenasMinimas;
-  if (n <= ja) return total;
-  for (const f of CONFIG.marginais){
-    if (n <= ja) break;
-    const nesta = Math.min(n, f.ate) - ja;
-    total += nesta * f.preco;
-    ja += nesta;
-  }
-  return total;
-}
-
-function opt(kind, id, nome, desc, rotulo, on){
-  return '<label class="opt ' + (kind === "rad" ? "rad " : "") + (on ? "on" : "") + '" data-id="' + id + '">' +
-         '<span class="box">' + CHECK + '</span>' +
-         '<span class="txt"><b>' + nome + '</b><span>' + desc + '</span></span>' +
-         (rotulo ? '<span class="px">' + rotulo + '</span>' : '') +
-         '</label>';
-}
-
-function render(){
-  $("prazo").innerHTML = CONFIG.prazo.map(p =>
-    opt("rad", p.id, p.nome, p.desc, p.rotulo, state.prazo === p.id)).join("");
-  $("licenca").innerHTML = CONFIG.licenca.map(l =>
-    opt(l.padrao ? "rad" : "chk", l.id, l.nome, l.desc, l.rotulo, state.licenca.has(l.id))).join("");
-  $("extras").innerHTML = CONFIG.extras.map(e =>
-    opt("chk", e.id, e.nome, e.desc, "+ " + brl(e.valor), state.extras.has(e.id))).join("");
-  $("pacote").innerHTML = CONFIG.pacote.map(p =>
-    opt("rad", p.id, p.nome, p.desc, p.rotulo, state.pacote === p.id)).join("");
-  bind();
-  calc();
-}
-
-function bind(){
-  document.querySelectorAll('#prazo .opt').forEach(el => el.onclick = () => { state.touched = true; state.prazo = el.dataset.id; render(); });
-  document.querySelectorAll('#pacote .opt').forEach(el => el.onclick = () => { state.touched = true; state.pacote = el.dataset.id; render(); });
-  document.querySelectorAll('#licenca .opt').forEach(el => el.onclick = () => {
-    const id = el.dataset.id;
-    state.touched = true;
-    if (id === "org"){ render(); return; }    // orgânico é a base, sempre ligada
-    state.licenca.has(id) ? state.licenca.delete(id) : state.licenca.add(id);
-    render();
-  });
-  document.querySelectorAll('#extras .opt').forEach(el => el.onclick = () => {
-    const id = el.dataset.id;
-    state.touched = true;
-    state.extras.has(id) ? state.extras.delete(id) : state.extras.add(id);
-    render();
-  });
-}
-
-function calc(){
-  const n = state.scenes;
-
-  const vazio = n < CONFIG.cenasMinimas;
-
-  $("scenesN").textContent = vazio ? 0 : n;
-  $("scenesD").textContent = vazio
-    ? "toque no + pra começar"
-    : (n * CONFIG.segundosPorCena) + " segundos de vídeo";
-  $("minus").disabled = n <= CONFIG.cenasMinimas;
-  $("plus").disabled = n >= CONFIG.cenasMaximas;
-  $("maxNote").hidden = n < CONFIG.cenasMaximas;
-  // nao reescreve o campo enquanto a pessoa esta digitando dentro dele,
-  // senao "1" vira "3" e o "0" seguinte monta "30", que estoura pro teto
-  if (document.activeElement !== $("fCenas")) $("fCenas").value = vazio ? "" : n;
-
-  if (!state.touched || vazio){
-    $("resumo").outerHTML = '<button type="button" class="reveal" id="resumo">' +
-      '<b>' + (vazio ? "Ver o valor" : "Ver o valor de " + n + " cenas") + '</b>' +
-      '<span>' + (vazio
-        ? "O vídeo começa em " + CONFIG.cenasMinimas + " cenas, cerca de " +
-          (CONFIG.cenasMinimas * CONFIG.segundosPorCena) + " segundos."
-        : "Ajuste o tamanho, o prazo e os adicionais acima.<br>O valor acompanha cada mudança.") +
-      '</span></button>';
-    $("resumo").onclick = () => {
-      if (state.scenes < CONFIG.cenasMinimas){
-        state.scenes = CONFIG.cenasMinimas;
-        $("scenes").value = state.scenes;
-      }
-      state.touched = true;
-      render();
-    };
-    $("barTotal").textContent = "Monte sua cotação";
-    $("barLabel").textContent = "Sua cotação";
-    $("cta").textContent = "Ver valor";
-    $("bar").classList.add("idle");
-    return;
-  }
-  if ($("resumo").tagName === "BUTTON"){
-    $("resumo").outerHTML = '<div class="sum" id="resumo"></div>';
-  }
-  $("bar").classList.remove("idle");
-  $("cta").textContent = state.noForm ? "Enviar cotação" : "Enviar";
-
-  const baseMin = precoBase(n);
-  const baseMax = baseMin * CONFIG.fatorTeto;
-  const piso = (n <= CONFIG.cenasMinimas);
-
-  // cada linha e [rotulo, minimo, maximo, e_desconto]
-  const linhas = [];
-  linhas.push(["Produção, " + n + " cenas" + (piso ? " (projeto mínimo)" : ""), baseMin, baseMax, false]);
-
-  let subMin = baseMin, subMax = baseMax;
-
-  const p = CONFIG.prazo.find(x => x.id === state.prazo);
-  if (p.mult !== 1){
-    const a = baseMin * (p.mult - 1), z = baseMax * (p.mult - 1);
-    linhas.push(["Prazo " + p.nome.toLowerCase() + " (" + p.rotulo + ")", a, z, false]);
-    subMin += a; subMax += z;
-  }
-
-  CONFIG.licenca.forEach(l => {
-    if (l.mult !== 1 && state.licenca.has(l.id)){
-      const a = baseMin * (l.mult - 1), z = baseMax * (l.mult - 1);
-      linhas.push([l.nome + " (" + l.rotulo + ")", a, z, false]);
-      subMin += a; subMax += z;
-    }
-  });
-
-  const prodMin = subMin, prodMax = subMax;   // producao, sem os adicionais fixos
-
-  // adicional de valor fixo nao entra na faixa: ele custa o mesmo nos dois extremos
-  CONFIG.extras.forEach(e => {
-    if (state.extras.has(e.id)){
-      linhas.push([e.nome, e.valor, e.valor, false]);
-      subMin += e.valor; subMax += e.valor;
-    }
-  });
-
-  // o desconto de pacote incide so na producao
-  const pk = CONFIG.pacote.find(x => x.id === state.pacote);
-  let totMin = subMin, totMax = subMax;
-  if (pk.desc_pct > 0){
-    const a = prodMin * pk.desc_pct, z = prodMax * pk.desc_pct;
-    linhas.push([pk.nome + " (" + pk.rotulo + " na produção)", a, z, true]);
-    totMin -= a; totMax -= z;
-  }
-
-  const qtd = pk.qtd || 1;
-  const mesMin = totMin * qtd, mesMax = totMax * qtd;
-
-  const faixa = (a, z) => (Math.round(a) === Math.round(z))
-    ? brl(a)
-    : brl(a) + ' <i>a</i> ' + brl(z);
-  const faixaCurta = (a, z) => (Math.round(a) === Math.round(z))
-    ? brl(a)
-    : brl(a) + ' a ' + Math.round(z).toLocaleString("pt-BR");
-
-  $("resumo").innerHTML =
-    linhas.map(l => {
-      const a = Math.abs(l[1]), z = Math.abs(l[2]);
-      const val = l[3]
-        ? (Math.round(a) === Math.round(z) ? "-" + brl(a) : "-" + brl(a) + ' <i>a</i> -' + brl(z))
-        : faixa(a, z);
-      return '<div class="row' + (l[3] ? " neg" : "") + '"><span>' + l[0] + '</span><span>' + val + '</span></div>';
-    }).join("") +
-    (qtd > 1
-      ? '<div class="row sub"><span>Valor por vídeo</span><span>' + faixa(totMin, totMax) + '</span></div>' +
-        '<div class="row sub"><span>Quantidade</span><span>' + qtd + ' vídeos no mês</span></div>'
-      : "") +
-    '<div class="row tot"><span>' + (qtd > 1 ? "Total do mês" : "Total estimado") + '</span><span>' +
-      faixa(mesMin, mesMax) + '</span></div>' +
-    '<div class="perscene">' + faixa(prodMin / n, prodMax / n) + ' por cena de produção</div>';
-
-  $("barTotal").innerHTML = faixaCurta(mesMin, mesMax);
-  $("barLabel").textContent = qtd > 1 ? ("Estimativa de " + qtd + " vídeos no mês") : "Estimativa";
-
-  // ---- tudo que ele escolheu vai pro e-mail, campo por campo ----
-  const txtFaixa = (a, z) => (Math.round(a) === Math.round(z)) ? brl(a) : brl(a) + " a " + brl(z);
-
-  const excl = CONFIG.licenca.filter(l => l.mult !== 1 && state.licenca.has(l.id));
-  const adds = CONFIG.extras.filter(e => state.extras.has(e.id));
-
-  $("cCenas").value  = n + " cenas";
-  $("cDur").value    = "cerca de " + (n * CONFIG.segundosPorCena) + " segundos";
-  $("cPrazo").value  = p.nome + " - " + p.desc + (p.mult !== 1 ? " (" + p.rotulo + ")" : " (incluso)");
-  $("cExcl").value   = excl.length
-    ? excl.map(l => l.nome + " - " + l.desc + " (" + l.rotulo + ")").join(" / ")
-    : "Nao, so uso no perfil dele (incluso)";
-  $("cAdd").value    = adds.length
-    ? adds.map(e => e.nome + " (" + brl(e.valor) + ")").join(" / ")
-    : "Nenhum";
-  $("cFreq").value   = pk.nome + (pk.desc_pct > 0 ? " (" + pk.rotulo + " na producao)" : "");
-  $("cPorVid").value = qtd > 1 ? txtFaixa(totMin, totMax) : "-";
-  $("cFaixa").value  = txtFaixa(mesMin, mesMax) + (qtd > 1 ? "  (" + qtd + " videos no mes)" : "");
-  $("cQuando").value = new Date().toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
-
-  // o detalhamento repete linha a linha o que apareceu na tela dele
-  $("cDet").value = linhas
-      .map(l => {
-        const a = Math.abs(l[1]), z = Math.abs(l[2]);
-        const v = l[3]
-          ? (Math.round(a) === Math.round(z) ? "-" + brl(a) : "-" + brl(a) + " a -" + brl(z))
-          : txtFaixa(a, z);
-        return l[0] + ": " + v;
-      })
-      .join("\n")
-    + (qtd > 1 ? "\nValor por video: " + txtFaixa(totMin, totMax) + "\nQuantidade: " + qtd + " videos no mes" : "")
-    + "\nTOTAL: " + txtFaixa(mesMin, mesMax);
-
-  $("fSubject").value = "Cotacao: " + n + " cenas, " + txtFaixa(mesMin, mesMax) + (qtd > 1 ? " (" + qtd + "/mes)" : "");
-}
-
-$("scenes").addEventListener("input", e => {
-  state.touched = true;
-  state.scenes = Math.max(CONFIG.cenasMinimas, +e.target.value);
-  calc();
-});
-$("minus").onclick = () => {
-  if (state.scenes > CONFIG.cenasMinimas){    // nunca volta pra baixo do minimo
-    state.touched = true; state.scenes--; $("scenes").value = state.scenes; calc();
-  }
-};
-$("plus").onclick = () => {
-  if (state.scenes < CONFIG.cenasMinimas){    // primeiro toque: pula direto pro minimo
-    state.scenes = CONFIG.cenasMinimas;
-  } else if (state.scenes < CONFIG.cenasMaximas){
-    state.scenes++;
-  } else return;
-  state.touched = true; $("scenes").value = state.scenes; calc();
-};
+const state = { noForm: false, escolhido: false };
 
 // formulario: endpoint e retorno
 (function(){
@@ -1513,6 +1081,9 @@ $("plus").onclick = () => {
   if (!CONFIG.web3formsKey){
     f.addEventListener("submit", ev => { ev.preventDefault(); $("formErr").hidden = false; });
   }
+  f.addEventListener("submit", () => {
+    $("cQuando").value = new Date().toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
+  });
 
   const bar = $("bar");
   if (new URLSearchParams(location.search).get("ok") === "1"){
@@ -1526,102 +1097,29 @@ $("plus").onclick = () => {
     $("okAgain").onclick = ev => { ev.preventDefault(); location.href = base; };
   }
 
-  // A barra acompanha a rolagem o tempo todo. Como ela e fixa, o botao "Enviar
-  // cotacao" pode acabar embaixo dela. Em vez de esconder a barra, o botao DELA
-  // passa a enviar o formulario quando o formulario esta na tela: se a pessoa
-  // errar o alvo, acontece a mesma coisa que ela queria.
+  // Quando o formulario esta na tela, o botao da barra envia o formulario.
   if ("IntersectionObserver" in window){
     new IntersectionObserver(es => {
       state.noForm = es[0].isIntersecting;
-      if (state.touched) $("cta").textContent = state.noForm ? "Enviar cotação" : "Enviar";
+      $("cta").textContent = state.noForm ? "Enviar" : "Pedir cotação";
     }, { rootMargin: "0px 0px -20% 0px" }).observe($("enviar"));
   }
 
-  // so sai enquanto o teclado do celular esta aberto, senao ela pula por cima
-  // do campo que a pessoa esta digitando
+  // a barra sai enquanto o teclado do celular esta aberto
   f.addEventListener("focusin",  () => bar.classList.add("away"));
   f.addEventListener("focusout", () => setTimeout(() => {
     if (!f.contains(document.activeElement)) bar.classList.remove("away");
   }, 120));
-
-  // qualquer digitacao no formulario tambem conta como "comecou a cotar"
-  f.addEventListener("input", e => {
-    if (e.target.id === "fCenas"){
-      const cru = e.target.value.trim();
-      if (cru === "") return;                 // deixa apagar pra redigitar
-      const v = parseInt(cru, 10);
-      if (isNaN(v)) return;
-      // so aceita quando o numero ja esta na faixa. "1" no caminho de "10"
-      // nao vira nada ainda; o ajuste final acontece ao sair do campo.
-      if (v < CONFIG.cenasMinimas || v > CONFIG.cenasMaximas) return;
-      state.scenes = v; $("scenes").value = v;
-    }
-    if (!state.touched){ state.touched = true; }
-    calc();
-  });
-
-  // ao sair do campo, arredonda pro que e possivel
-  $("fCenas").addEventListener("blur", () => {
-    const v = parseInt($("fCenas").value, 10);
-    if (isNaN(v)){
-      $("fCenas").value = state.scenes >= CONFIG.cenasMinimas ? state.scenes : "";
-      return;
-    }
-    state.scenes = Math.max(CONFIG.cenasMinimas, Math.min(CONFIG.cenasMaximas, v));
-    $("scenes").value = state.scenes;
-    $("fCenas").value = state.scenes;
-    state.touched = true;
-    calc();
-  });
 })();
 
-// a barra leva pro formulario
-$("cta").removeAttribute("target");
-$("cta").href = "#enviar";
+// a barra: leva pro formulario (com o tipo que esta na tela), ou envia
 $("cta").onclick = ev => {
   ev.preventDefault();
-  if (!state.touched || state.scenes < CONFIG.cenasMinimas){   // primeiro toque: revela o valor
-    if (state.scenes < CONFIG.cenasMinimas){
-      state.scenes = CONFIG.cenasMinimas;
-      $("scenes").value = state.scenes;
-    }
-    state.touched = true;
-    render();
-    document.getElementById("resumo").scrollIntoView({behavior:"smooth", block:"center"});
-    return;
-  }
-  if (state.noForm){                         // formulario ja na tela: envia
-    $("form").requestSubmit();
-    return;
-  }
-  document.getElementById("enviar").scrollIntoView({behavior:"smooth", block:"start"});
+  if (state.noForm){ $("form").requestSubmit(); return; }
+  if (window.escolherTipo) window.escolherTipo(false);
+  document.getElementById("formW").scrollIntoView({behavior:"smooth", block:"start"});
   setTimeout(() => $("fNome").focus({preventScroll:true}), 550);
 };
-
-render();
-
-/* as opcoes da calculadora viram controles de teclado (Tab + Enter/Espaco).
-   Nao mexe na logica: so marca o que o render() desenhou. */
-(function(){
-  var lastId = null;
-  function deco(box){
-    box.querySelectorAll(".opt").forEach(function(el){
-      el.tabIndex = 0;
-      el.setAttribute("role", el.classList.contains("rad") ? "radio" : "checkbox");
-      el.setAttribute("aria-checked", el.classList.contains("on") ? "true" : "false");
-      el.addEventListener("keydown", function(e){
-        if (e.key === "Enter" || e.key === " "){ e.preventDefault(); lastId = box.id + ":" + el.dataset.id; el.click(); }
-      });
-      if (lastId === box.id + ":" + el.dataset.id){ lastId = null; el.focus({preventScroll:true}); }
-    });
-  }
-  ["prazo","licenca","extras","pacote"].forEach(function(id){
-    var box = document.getElementById(id);
-    box.setAttribute("role", id === "licenca" || id === "extras" ? "group" : "radiogroup");
-    deco(box);
-    new MutationObserver(function(){ deco(box); }).observe(box, { childList: true });
-  });
-})();
 </script>
 <script>
 /* ============================================================
@@ -1668,9 +1166,17 @@ render();
   var CLIP_IN = mobile ? "inset(2% 3% 2% 3% round 28px)" : "inset(6% 7% 6% 7% round 40px)";
   var CLIP_FULL = "inset(0% 0% 0% 0% round 0px)";
   var N = (window.NUMEROS && window.NUMEROS.pulsar) || { seguidoresN: 159 };
-  var countEl = document.getElementById("chCount");
+  var countEl = document.getElementById("chCount"), prog = document.getElementById("chProg");
+  // o numero e o anel andam juntos: os dois saem do mesmo valor, de 0 ate 1
+  function drawRing(){
+    var v = counter.v;
+    prog.style.strokeDashoffset = (402 - 342 * v).toFixed(1);
+    countEl.textContent = v >= 0.999 ? (N.seguidores || N.seguidoresN + " mil") : Math.round(N.seguidoresN * v) + " mil";
+  }
 
+  var counter = { v: 0 };
   gsap.context(function(){
+    drawRing();
     gsap.from(".ch-txt h1, .ch-fade", { y: 10, opacity: 0, duration: .7, ease: "power3.out", stagger: .08, delay: .1 });
     gsap.set(".ch-t2", { clipPath: "inset(0 100% 0 0)" });
     gsap.to(".ch-t2", { clipPath: "inset(0 0% 0 0)", duration: 1.1, ease: "power4.inOut", delay: .35 });
@@ -1678,10 +1184,8 @@ render();
     gsap.set(".ch-card", { yPercent: mobile ? 80 : 90, clipPath: CLIP_IN });
     gsap.set([".ch-copy", ".ch-mock", ".ch-badge", ".ch-w"], { autoAlpha: 0 });
     if (!mobile) gsap.set(".ch-brand", { autoAlpha: 0 });
-    gsap.set(".ch-prog", { strokeDashoffset: 402 });
     gsap.set(".ch-cta", { autoAlpha: 0, scale: .9, filter: "blur(18px)" });
 
-    var counter = { v: 0 };
     gsap.timeline({
       scrollTrigger: { trigger: hero, start: "top top", end: mobile ? "+=2600" : "+=4200", pin: true, scrub: 1, anticipatePin: 1,
         onToggle: function(s){ bar.classList.toggle("inhero", s.isActive); },
@@ -1694,9 +1198,7 @@ render();
       .fromTo(".ch-mock", { y: 240, rotationX: 40, rotationY: -24, autoAlpha: 0, scale: .7 },
                           { y: 0, rotationX: 0, rotationY: 0, autoAlpha: 1, scale: 1, ease: "expo.out", duration: 2.2 }, "-=1.3")
       .fromTo(".ch-w", { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: .14, ease: "power3.out", duration: 1.2 }, "-=1.5")
-      .to(".ch-prog", { strokeDashoffset: 60, duration: 2, ease: "power3.inOut" }, "-=1.2")
-      .to(counter, { v: N.seguidoresN, duration: 2, ease: "expo.out", onUpdate: function(){ countEl.textContent = Math.round(counter.v) + " mil"; },
-                     onComplete: function(){ countEl.textContent = N.seguidores || (N.seguidoresN + " mil"); } }, "-=2.0")
+      .to(counter, { v: 1, duration: 2.4, ease: "power2.out", onUpdate: drawRing }, "-=1.2")
       .fromTo(".ch-badge", { y: 70, autoAlpha: 0, scale: .85 }, { y: 0, autoAlpha: 1, scale: 1, ease: "power3.out", duration: 1.4, stagger: .2 }, "-=1.8")
       .fromTo(".ch-copy", { x: -40, autoAlpha: 0 }, { x: 0, autoAlpha: 1, ease: "power4.out", duration: 1.4 }, "-=1.4")
       .fromTo(".ch-brand", { x: mobile ? 0 : 40, autoAlpha: mobile ? 1 : 0 }, { x: 0, autoAlpha: 1, ease: "expo.out", duration: 1.4 }, "<")
@@ -1791,36 +1293,55 @@ render();
 </script>
 <script>
 /* ============================================================
-   ESCOLHA DO TIPO DE VIDEO
-   A pilha de vidro e o porte do "Card Shuffle Deck" (abushaidislam7):
-   o cartao da frente sai pro lado e vai pro fundo, o proximo vem pra frente.
+   TIPOS DE VIDEO E PRECOS - MEXA SO AQUI PRA MUDAR NOME, PRECO OU EXEMPLO
    ============================================================ */
+var NOME_CINEMA = "Pulsar Cinema";     // nome do formato em que voce aparece dentro do video
+var TIPOS = [
+  { id:"anim", nome:"Vídeo Pulsar", palavra:"Animado",
+    kind:"100% animado. Cirurgia, o corpo por dentro, doenças e estética.",
+    titulo:"Vídeo Pulsar 100% animado", campo:"Vídeo Pulsar (100% animado)",
+    desc:"Toda cena é vídeo acontecendo: a cirurgia, o corpo por dentro, a doença, o procedimento estético do começo ao fim. Com narração, trilha e legenda.",
+    preco:{ valor:"R$ 550 a R$ 800", sub:"por vídeo", nota:"O valor depende da ideia, do tamanho e da dificuldade do vídeo." },
+    ex:[ ["cir-lifting","Lifting facial","42 s"], ["cir-colostomia","Colostomia","41 s"], ["cir-verme","Verme no olho","28 s"],
+         ["cir-medula","Doar medula","39 s"], ["cir-vesicula","Vesícula e diarreia","37 s"], ["cir-cordao","Cordão e placenta","1,5 mi de views"],
+         ["cir-histerectomia","Histerectomia","1 min 45"], ["cir-sleeve","Bariátrica sleeve","59 s"] ] },
+  { id:"mv", nome:"Motion + Vídeo", palavra:"Motion+",
+    kind:"Abre com cena, explica com motion.",
+    titulo:"Motion + Vídeo", campo:"Motion + Vídeo",
+    desc:"A primeira cena é vídeo acontecendo, pra prender nos primeiros segundos. O resto é imagem com motion explicando enquanto a narração fala.",
+    preco:{ valor:"Valor combinado pela ideia", nota:"Me conta o tema e eu te passo o valor fechado." },
+    ex:[ ["mv-triangulo","Triângulo do perigo","66 s"], ["mv-vista","Vista escurecendo","28 s"],
+         ["mv-espirro","Espirro com sol","29 s"], ["mv-meconio","Mecônio","1 mi de views"] ] },
+  { id:"mo", nome:"Pulsar Motion", palavra:"Motion",
+    kind:"Só imagem com motion. Pra postar toda semana.",
+    titulo:"Pulsar Motion", campo:"Pulsar Motion (só imagem)",
+    desc:"Só imagem do começo ao fim. Quem se mexe é o motion: texto, zoom, linha, partícula. O jeito mais em conta de manter o perfil postando.",
+    preco:{ nota:"Vídeos de até 45 segundos.",
+      pacotes:[ { nome:"15 vídeos", valor:"R$ 800",   por:"R$ 53,33 por vídeo" },
+                { nome:"30 vídeos", valor:"R$ 1.440", por:"R$ 48 por vídeo, 10% a menos" } ] },
+    ex:[ ["mo-soluco","Soluço","28 s"], ["mo-aguaviva","Água-viva","30 s"],
+         ["mo-arrepio","Arrepio","28 s"], ["mo-hioide","Hioide","52 s"] ] },
+  { id:"cine", nome:NOME_CINEMA, palavra:"Cinema",
+    kind:"Você dentro do vídeo. O formato mais completo.",
+    titulo:NOME_CINEMA, campo:NOME_CINEMA + " (você dentro do vídeo)",
+    desc:"Você aparece dentro da história: o coração em holograma que vira real, o cérebro nas suas mãos, o trombo que viaja da perna até o pulmão.",
+    preco:{ valor:"Valor combinado pela ideia", nota:"Fica acima do Vídeo Pulsar. Me conta a ideia e eu te passo o valor fechado." },
+    ex:[ ["pr-infarto","Infarto","35 s"], ["pr-avc","AVC","41 s"], ["pr-embolia","Embolia no avião","33 s"] ] }
+];
+/* ==================== FIM DOS TIPOS ==================== */
+
+/* A pilha de vidro e o porte do "Card Shuffle Deck" (abushaidislam7):
+   o cartao da frente sai pro lado e vai pro fundo, o proximo vem pra frente. */
 (function(){
-  var TIPOS = [
-    { id:"anim", nome:"Vídeo Pulsar", palavra:"Animado", kind:"100% animado. Cirurgia e procedimento.",
-      titulo:"Vídeo Pulsar 100% animado", campo:"Vídeo Pulsar (100% animado)",
-      desc:"Toda cena é vídeo acontecendo: a cirurgia, o corpo por dentro, o procedimento do começo ao fim. Com narração, trilha e legenda.",
-      ex:[ ["cir-lifting","Lifting facial","50 s"], ["cir-cordao","Cordão e placenta","1,5 mi de views"],
-           ["cir-histerectomia","Histerectomia","1 min 45"], ["cir-sleeve","Bariátrica sleeve","59 s"] ] },
-    { id:"mv", nome:"Motion + Vídeo", palavra:"Motion+", kind:"Abre com cena, explica com motion.",
-      titulo:"Motion + Vídeo", campo:"Motion + Vídeo",
-      desc:"A primeira cena é vídeo acontecendo, pra prender nos primeiros segundos. O resto é imagem com motion explicando enquanto a narração fala.",
-      ex:[ ["mv-meconio","Mecônio","1 mi de views"], ["mv-triangulo","Triângulo do perigo","66 s"],
-           ["mv-vista","Vista escurecendo","28 s"], ["mv-espirro","Espirro com sol","29 s"] ] },
-    { id:"mo", nome:"Pulsar Motion", palavra:"Motion", kind:"Só imagem com motion. Pra postar toda semana.",
-      titulo:"Pulsar Motion", campo:"Pulsar Motion (só imagem)",
-      desc:"Só imagem do começo ao fim. Quem se mexe é o motion: texto, zoom, linha, partícula. O jeito mais em conta de manter o perfil postando.",
-      ex:[ ["mo-soluco","Soluço","28 s"], ["mo-aguaviva","Água-viva","30 s"],
-           ["mo-arrepio","Arrepio","28 s"], ["mo-hioide","Hioide","52 s"] ] }
-  ];
-  var TEMPOS = [ ["15 s",3], ["30 s",6], ["45 s",9], ["60 s",12], ["90 s",18] ];
   var root = document.getElementById("tipos");
   if (!root) return;
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var A = 0, EX = 0, T = 1, busy = false, visible = false;
+  var A = 0, EX = 0, PK = 0, busy = false, visible = false;
   var $ = function(id){ return document.getElementById(id); };
+  document.querySelectorAll(".nm-cine").forEach(function(el){ el.textContent = NOME_CINEMA; });
   var names = $("tpNames").children, words = root.querySelectorAll(".tp-word");
-  var vid = $("tpVideo"), poster = $("tpPoster"), refl = $("tpRefl"), sizes = root.querySelectorAll(".tp-size");
+  var vid = $("tpVideo"), poster = $("tpPoster"), refl = $("tpRefl");
+  var OK = '<svg aria-hidden="true"><use href="#i-ok"/></svg>';
 
   /* ---------- troca com animacao (nome, palavra de fundo) ---------- */
   function swap(list, n){
@@ -1838,6 +1359,55 @@ render();
     var s = root.querySelector(".tp-card"); s.classList.remove("go"); void s.offsetWidth; s.classList.add("go");
   }
 
+  /* ---------- o que vai pro e-mail e pra barra ---------- */
+  function faixa(){
+    var t = TIPOS[A], p = t.preco;
+    if (p.pacotes){ var k = p.pacotes[PK]; return { longo: t.nome + ": pacote de " + k.nome + " por " + k.valor + " (" + k.por + "), vídeos de até 45 s", curto: k.nome + " por " + k.valor }; }
+    if (p.sub) return { longo: t.nome + ": " + p.valor + " " + p.sub, curto: p.valor + " " + p.sub };
+    return { longo: t.nome + ": valor combinado pela ideia", curto: p.valor };
+  }
+  function syncBar(){
+    var f = faixa();
+    $("barLabel").textContent = TIPOS[A].nome;
+    $("barTotal").textContent = f.curto;
+  }
+  window.escolherTipo = function(){
+    var t = TIPOS[A], f = faixa();
+    $("cTipo").value = t.campo;
+    $("cPacote").value = f.longo;
+    $("fSubject").value = "Cotacao: " + t.nome + " - " + f.curto;
+    $("tipoChip").hidden = false;
+    $("tipoChipN").textContent = t.nome + ", " + (t.preco.pacotes || t.preco.sub ? f.curto : f.curto.charAt(0).toLowerCase() + f.curto.slice(1));
+    window.tipoVideo = t.campo;
+  };
+
+  /* ---------- valor de cada tipo ---------- */
+  function price(){
+    var p = TIPOS[A].preco, h = '<p class="tp-l">Valor</p>';
+    if (p.pacotes){
+      h += '<div class="tp-packs" role="radiogroup" aria-label="Pacotes">';
+      p.pacotes.forEach(function(k,i){
+        h += '<button type="button" class="tp-pack" role="radio" aria-checked="' + (i===PK) + '"><i>' + OK + '</i><b>' + k.nome + '<small>' + k.por + '</small></b><span>' + k.valor + '</span></button>';
+      });
+      h += '</div>';
+    } else if (p.sub){
+      h += '<p class="tp-val">' + p.valor + '<small>' + p.sub + '</small></p>';
+    } else {
+      h += '<p class="tp-val soft">' + p.valor + '</p>';
+    }
+    h += '<p class="tp-pnote">' + p.nota + '</p>';
+    $("tpPrice").innerHTML = h;
+    $("tpPrice").querySelectorAll(".tp-pack").forEach(function(b,i){
+      b.addEventListener("click", function(){ PK = i; price(); syncBar(); var n = $("tpPrice").querySelectorAll(".tp-pack")[i]; if (n) n.focus(); });
+      b.addEventListener("keydown", function(e){
+        if (e.key === "ArrowDown" || e.key === "ArrowRight" || e.key === "ArrowUp" || e.key === "ArrowLeft"){
+          e.preventDefault(); PK = (PK + (e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : -1) + p.pacotes.length) % p.pacotes.length;
+          price(); syncBar(); $("tpPrice").querySelectorAll(".tp-pack")[PK].focus();
+        }
+      });
+    });
+  }
+
   /* ---------- video grande ---------- */
   function setStage(){
     var e = TIPOS[A].ex[EX], src = "assets/" + e[0] + "-loop.mp4";
@@ -1850,11 +1420,12 @@ render();
     if (visible){ var p = vid.play(); if (p && p.catch) p.catch(function(){}); } else vid.pause();
     $("tpExl").innerHTML = "Exemplo: <b>" + e[1] + "</b>, " + e[2];
   }
+  function moreMask(){ var t = $("tpThumbs"); t.classList.toggle("more", t.scrollWidth - t.clientWidth - t.scrollLeft > 6); }
   function thumbs(){
     var t = TIPOS[A], s = "";
-    t.ex.forEach(function(e,i){ s += '<button type="button" class="tp-thumb" aria-current="'+(i===EX)+'" aria-label="Exemplo: '+e[1]+'"><img src="assets/'+e[0]+'.jpg" alt="" width="540" height="960"></button>'; });
-    $("tpThumbs").innerHTML = s;
-    bindThumbs();
+    t.ex.forEach(function(e,i){ s += '<button type="button" class="tp-thumb" aria-current="'+(i===EX)+'" aria-label="Exemplo: '+e[1]+'"><img src="assets/'+e[0]+'.jpg" alt="" width="540" height="960" loading="lazy"></button>'; });
+    $("tpThumbs").innerHTML = s; $("tpThumbs").scrollLeft = 0;
+    bindThumbs(); moreMask();
   }
   function bindThumbs(){
     $("tpThumbs").querySelectorAll(".tp-thumb").forEach(function(b,i){ b.addEventListener("click", function(){ pickEx(i); }); });
@@ -1862,25 +1433,31 @@ render();
   function pickEx(i){
     if (i === EX) return;
     EX = i;
-    $("tpThumbs").querySelectorAll(".tp-thumb").forEach(function(b,j){ b.setAttribute("aria-current", j===i); });
+    var bs = $("tpThumbs").querySelectorAll(".tp-thumb");
+    bs.forEach(function(b,j){ b.setAttribute("aria-current", j===i); });
+    var t = $("tpThumbs"), b = bs[i], l = b.offsetLeft - t.offsetLeft;
+    if (l < t.scrollLeft || l + b.offsetWidth > t.scrollLeft + t.clientWidth) t.scrollTo({ left: l - 8, behavior: reduce ? "auto" : "smooth" });
     setStage(); sweep();
   }
-  bindThumbs();
+  bindThumbs(); moreMask();
+  $("tpThumbs").addEventListener("scroll", moreMask, { passive: true });
+  addEventListener("resize", moreMask);
 
   /* ---------- trocar o tipo ---------- */
   function pick(n){
     if (n === A) return;
-    A = n; EX = 0;
+    A = n; EX = 0; PK = 0;
     var t = TIPOS[n];
+    root.setAttribute("data-t", t.id);
     swap(names, n); swap(words, n);
     $("tpKind").textContent = t.kind; $("tpDesc").textContent = t.desc;
-    thumbs(); setStage(); sweep();
+    thumbs(); price(); setStage(); sweep(); syncBar();
   }
 
   /* ---------- a pilha de vidro (Card Shuffle Deck) ---------- */
   var pile = $("tpPile"), cards = Array.prototype.slice.call(pile.querySelectorAll(".pc"));
-  var order = [0,1,2], seq = 0;
-  var SLOT = [ {x:-8,y:0,r:-6,s:1}, {x:10,y:8,r:3,s:.94}, {x:24,y:16,r:8,s:.88} ];
+  var order = cards.map(function(c,i){ return i; }), seq = 0;
+  var SLOT = [ {x:-6,y:0,r:-6,s:1}, {x:8,y:7,r:2,s:.94}, {x:20,y:14,r:7,s:.88}, {x:30,y:20,r:11,s:.83} ];
   function tf(s){ return "translate(" + s.x + "px," + s.y + "px) rotate(" + s.r + "deg) scale(" + s.s + ")"; }
   function playFront(){
     cards.forEach(function(c){
@@ -1945,7 +1522,7 @@ render();
     if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "Enter" || e.key === " "){ e.preventDefault(); next(); }
     else if (e.key === "ArrowLeft" || e.key === "ArrowUp"){ e.preventDefault(); prev(); }
   });
-  lay();
+  lay(); syncBar();
 
   /* ---------- so toca quando aparece na tela ---------- */
   if ("IntersectionObserver" in window){
@@ -1968,30 +1545,12 @@ render();
     stage.addEventListener("pointerleave", function(){ tilt.style.setProperty("--ry","0deg"); tilt.style.setProperty("--rx","0deg"); });
   }
 
-  /* ---------- duracao: o numero de cenas rola ---------- */
-  function setT(n){
-    if (n === T) return;
-    var from = TEMPOS[T][1]; T = n;
-    sizes.forEach(function(b,i){ b.setAttribute("aria-pressed", i===n); });
-    var el = $("tpCenas"), to = TEMPOS[n][1];
-    if (reduce){ el.textContent = to; return; }
-    var t0 = performance.now();
-    (function step(now){
-      var k = Math.min(1, (now - t0) / 600), e = 1 - Math.pow(1 - k, 3);
-      el.textContent = Math.round(from + (to - from) * e);
-      el.style.transform = "translateY(" + ((1 - e) * (to > from ? 8 : -8)).toFixed(1) + "px)";
-      el.style.opacity = (0.4 + 0.6 * e).toFixed(2);
-      if (k < 1) requestAnimationFrame(step);
-    })(t0);
-  }
-  sizes.forEach(function(b,i){ b.addEventListener("click", function(){ setT(i); }); });
-
   /* ---------- abre o exemplo com som ---------- */
   function abre(){ var e = TIPOS[A].ex[EX]; if (window.pvOpen) window.pvOpen(e[0], e[1], TIPOS[A].titulo, stage); }
   stage.addEventListener("click", abre);
   stage.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); abre(); } });
 
-  /* ---------- montar cotacao ---------- */
+  /* ---------- pedir cotacao ---------- */
   var tt = 0;
   function toast(msg){
     var t = $("tpToast"); $("tpToastT").textContent = msg;
@@ -2000,20 +1559,17 @@ render();
   }
   $("tpCta").addEventListener("click", function(){
     if (busy) return; busy = true;
-    var c = $("tpCta"), tipo = TIPOS[A], n = TEMPOS[T][1];
+    var c = $("tpCta");
     c.dataset.state = reduce ? "done" : "busy";
     setTimeout(function(){
       c.dataset.state = "done";
-      // leva a escolha pra calculadora e pro e-mail
-      var f = document.getElementById("cTipo"); if (f) f.value = tipo.campo;
-      var chip = document.getElementById("tipoChip"); if (chip){ chip.hidden = false; document.getElementById("tipoChipN").textContent = tipo.campo; }
-      window.tipoVideo = tipo.campo;
-      try {
-        state.scenes = n; document.getElementById('scenes').value = n; state.touched = true; render();
-      } catch(e){}
-      toast("Cotação montada: " + tipo.nome + ", " + TEMPOS[T][0]);
-      setTimeout(function(){ document.getElementById("cotacao").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block:"start" }); }, 900);
-    }, reduce ? 0 : 650);
+      window.escolherTipo();
+      toast("Anotado: " + TIPOS[A].nome);
+      setTimeout(function(){
+        document.getElementById("formW").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block:"start" });
+        setTimeout(function(){ document.getElementById("fNome").focus({ preventScroll: true }); }, 600);
+      }, 800);
+    }, reduce ? 0 : 600);
     setTimeout(function(){ c.dataset.state = "idle"; busy = false; }, 2400);
   });
 })();
