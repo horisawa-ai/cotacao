@@ -138,7 +138,7 @@
 html,body{overflow-x:clip}
 html{-webkit-text-size-adjust:100%;scrollbar-color:var(--color-rule-2) var(--color-paper)}
 html.snap{scroll-snap-type:y mandatory}
-html{touch-action:pan-x pan-y}
+html,body,body *{touch-action:pan-x pan-y}
 .scr,.foot,.pin-spacer,.ch-stop{scroll-snap-stop:always}
 .ch-stop{position:absolute;left:0;width:1px;height:1px;pointer-events:none;scroll-snap-align:start}
 body{margin:0;background:var(--color-paper);color:var(--color-ink);font-family:var(--font-body);font-size:var(--text-md);line-height:1.5;-webkit-font-smoothing:antialiased;caret-color:var(--color-accent);font-optical-sizing:auto}
@@ -2285,7 +2285,7 @@ try { lgnav($("bar")); } catch (e){ var lgb = document.querySelector(".lg-bar");
     gsap.set(".ch-cta", { autoAlpha: 0, scale: .9, filter: "blur(18px)" });
 
     htl = gsap.timeline({
-      scrollTrigger: { trigger: hero, start: "top top", end: mobile ? "+=3000" : "+=4600", pin: true, scrub: 1, anticipatePin: 1 }
+      scrollTrigger: { trigger: hero, start: "top top", end: mobile ? "+=3000" : "+=4600", pin: true, scrub: 1.3, anticipatePin: 1 }
     })
       .to(".ch-txt", { scale: 1.08, filter: "blur(14px)", opacity: .15, ease: "power2.inOut", duration: 2 }, 0)
       .to(".ch-nav", { autoAlpha: 0, duration: .6 }, 0)
@@ -2327,13 +2327,13 @@ try { lgnav($("bar")); } catch (e){ var lgb = document.querySelector(".lg-bar");
   heroCheck();
   // paradas dentro do hero: cada gesto de rolagem, com a forca que for, para no proximo quadro
   // (pico do grafico, perfil com 159 mil, fecho "Agora e o seu perfil")
-  var stops = ["peak", "perfil", null].map(function(){ var m = document.createElement("i"); m.className = "ch-stop"; m.setAttribute("aria-hidden", "true"); heroBox.appendChild(m); return m; });
+  var stops = ["lift", "peak", "perfil", null].map(function(){ var m = document.createElement("i"); m.className = "ch-stop"; m.setAttribute("aria-hidden", "true"); heroBox.appendChild(m); return m; });
   function placeStops(){
     var st = htl && htl.scrollTrigger; if (!st) return;
     if (getComputedStyle(heroBox).position === "static") heroBox.style.position = "relative";
     var D = htl.duration(), span = st.end - st.start;
-    ["peak", "perfil"].forEach(function(l, i){ stops[i].style.top = Math.round(span * htl.labels[l] / D) + "px"; });
-    stops[2].style.top = Math.round(span) + "px";
+    ["lift", "peak", "perfil"].forEach(function(l, i){ stops[i].style.top = Math.round(span * htl.labels[l] / D) + "px"; });
+    stops[3].style.top = Math.round(span) + "px";
   }
   ScrollTrigger.addEventListener("refresh", placeStops); placeStops();
   // o encaixe da rolagem sai enquanto o ScrollTrigger mede a pagina, senao ele mede no lugar errado
@@ -2345,10 +2345,19 @@ try { lgnav($("bar")); } catch (e){ var lgb = document.querySelector(".lg-bar");
 
 /* sem zoom: o Safari do iPhone ignora o user-scalable, entao o gesto de pinça e o toque duplo sao barrados aqui */
 (function(){
-  ["gesturestart","gesturechange","gestureend"].forEach(function(t){ document.addEventListener(t, function(e){ e.preventDefault(); }, { passive: false }); });
-  document.addEventListener("touchmove", function(e){ if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
-  var lastT = 0;
-  document.addEventListener("touchend", function(e){ var n = Date.now(); if (n - lastT < 320 && !e.target.closest("input,textarea,select,button,a,[role=button],video")) e.preventDefault(); lastT = n; }, { passive: false });
+  var stop = function(e){ e.preventDefault(); }, opt = { passive: false };
+  ["gesturestart","gesturechange","gestureend"].forEach(function(t){ window.addEventListener(t, stop, opt); document.addEventListener(t, stop, opt); });
+  window.addEventListener("touchstart", function(e){ if (e.touches.length > 1) e.preventDefault(); }, opt);
+  window.addEventListener("touchmove", function(e){ if (e.touches.length > 1 || (e.scale && e.scale !== 1)) e.preventDefault(); }, opt);
+  // toque duplo: so barra quando foi toque parado; arrasto rapido nunca e barrado, senao a rolagem trava
+  var lastT = 0, sx = 0, sy = 0;
+  window.addEventListener("touchstart", function(e){ var t = e.touches[0]; sx = t.clientX; sy = t.clientY; }, { passive: true });
+  window.addEventListener("touchend", function(e){
+    var t = e.changedTouches[0], parado = Math.abs(t.clientX - sx) < 10 && Math.abs(t.clientY - sy) < 10, n = Date.now();
+    if (!parado){ lastT = 0; return; }
+    if (n - lastT < 320 && !e.target.closest("input,textarea,select,button,a,[role=button]")) e.preventDefault();
+    lastT = n;
+  }, opt);
 })();
 
 /* contadores que rolam quando a tela aparece: sobem do zero e, nos de seguidores, brilham no fim (uma vez por vista) */
