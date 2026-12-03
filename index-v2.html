@@ -177,7 +177,7 @@ button{cursor:pointer}
 @media (prefers-reduced-transparency:reduce){.bg-lit,.bg-grain{display:none}}
 
 /* cada tela: uma pagina so, encaixada na rolagem */
-.scr{position:relative;min-height:100vh;min-height:100svh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;
+.scr{position:relative;min-height:100vh;min-height:100svh;min-height:100lvh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;
   padding:var(--scr-top) 0 var(--bar-space);overflow:clip}
 .scr>.container{flex:none}
 .nm-grid,.fn-grid,.deal-grid,.faq-grid,.vr-hd{grid-template-columns:minmax(0,1fr)}
@@ -222,7 +222,7 @@ button{cursor:pointer}
 .mark{font-family:var(--font-display);font-weight:700;font-size:var(--text-lg);letter-spacing:-0.03em;text-decoration:none;color:var(--color-ink)}
 .mark i{font-style:normal;color:var(--color-accent)}
 
-.ch-txt{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+.ch-txt{position:relative;min-height:100svh;min-height:100lvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
   padding:var(--space-3xl) var(--gutter) var(--space-2xl)}
 .ch-txt h1{font-size:var(--text-display);line-height:1.02;letter-spacing:-0.035em;max-width:14ch}
 .ch-txt h1 span{display:block}
@@ -230,7 +230,7 @@ button{cursor:pointer}
 .ch-act{margin-top:var(--space-xl);display:flex;flex-direction:column;align-items:center;gap:var(--space-sm)}
 
 .ch-cardwrap{position:relative;padding-inline:var(--space-sm)}
-.ch-card{position:relative;overflow:hidden;border-radius:32px;background:var(--grad-card);min-height:100svh;display:flex}
+.ch-card{position:relative;overflow:hidden;border-radius:32px;background:var(--grad-card);min-height:100svh;min-height:100lvh;display:flex}
 .ch-sheen{position:absolute;inset:0;pointer-events:none;z-index:2;mix-blend-mode:screen;opacity:0;
   background:radial-gradient(700px circle at var(--mx,50%) var(--my,50%),var(--tint-accent),transparent 42%)}
 .ch-in{position:relative;z-index:3;width:100%;max-width:var(--container);margin-inline:auto;
@@ -336,7 +336,7 @@ button{cursor:pointer}
 .ig-tb .me{width:28px;height:28px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px var(--ig-bg),0 0 0 3.5px var(--ig-ink)}
 .ig-tb .me img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 
-.ch-cta{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:var(--space-3xl) var(--gutter);min-height:100svh}
+.ch-cta{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:var(--space-3xl) var(--gutter);min-height:100svh;min-height:100lvh}
 .ch-cta h2{font-size:var(--text-display-s);max-width:16ch}
 .ch-cta p{margin-top:var(--space-md);color:var(--color-ink-2);font-size:var(--text-lead);max-width:min(34ch,100%)}
 .ch-btns{margin-top:var(--space-xl);display:flex;flex-direction:column;gap:var(--space-sm);width:100%;max-width:320px}
@@ -344,7 +344,7 @@ button{cursor:pointer}
 .ch-cta .tlink{margin-top:var(--space-md)}
 
 /* modo cinematografico: so com JS, sem movimento reduzido */
-.ch.ch-live{height:100svh;overflow:hidden}
+.ch.ch-live{height:100svh;height:100lvh;overflow:hidden}
 .ch-live .ch-txt{position:absolute;inset:0;min-height:0;z-index:10}
 .ch-live .ch-cta{position:absolute;inset:0;z-index:10;padding-block:0;opacity:0;visibility:hidden;min-height:0}
 .ch-live .ch-cardwrap{position:absolute;inset:0;z-index:20;padding:0;pointer-events:none}
@@ -776,7 +776,7 @@ details[open]>summary .plus{transform:rotate(45deg)}
 /* ============================================================
    RODAPE
    ============================================================ */
-.foot{scroll-snap-align:start;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--scr-top) 0 calc(var(--bar-space) + var(--space-xl));border-top:var(--rule-hair) solid var(--color-rule)}
+.foot{scroll-snap-align:start;min-height:100svh;min-height:100lvh;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--scr-top) 0 calc(var(--bar-space) + var(--space-xl));border-top:var(--rule-hair) solid var(--color-rule)}
 .foot .mark{display:block;font-size:clamp(3rem,9vw,7.5rem);line-height:1;letter-spacing:-0.05em}
 .foot-row{display:grid;gap:var(--space-lg);margin-top:var(--space-xl)}
 @media (min-width:48rem){.foot-row{grid-template-columns:minmax(0,1fr) auto;align-items:end}}
@@ -985,11 +985,11 @@ details[open]>summary .plus{transform:rotate(45deg)}
    video grande e a pilha de vidro dividindo a largura toda e
    esticando ate o fim; linha 3 os exemplos; linha 4, sempre no
    mesmo lugar logo acima da barra, o botao pro valor.
-   A tela mede a altura fixa da tela (svh), sem mudar quando a barra do Safari some, e a proxima tela
+   A tela mede a altura da tela com a barra do Safari recolhida (lvh), que nao muda durante a rolagem, e a proxima tela
    nao aparece embaixo da barra nem sobra faixa vazia.
    ============================================================ */
 @media (max-width:39.99rem){
-  .tp.scr{height:100svh;min-height:0;justify-content:flex-start;padding-top:calc(var(--space-sm) + env(safe-area-inset-top));padding-bottom:calc(var(--dock-h) + var(--space-sm) + var(--space-sm) + env(safe-area-inset-bottom))}
+  .tp.scr{height:100svh;height:100lvh;min-height:0;justify-content:flex-start;padding-top:calc(var(--space-sm) + env(safe-area-inset-top));padding-bottom:calc(var(--dock-h) + var(--space-sm) + var(--space-sm) + env(safe-area-inset-bottom))}
   .tp.scr>.container{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   .tp-grid{flex:1 1 auto;min-height:0;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;column-gap:var(--space-sm);row-gap:var(--space-sm);align-items:stretch}
   .tp-head{grid-row:1;gap:var(--space-2xs)}
