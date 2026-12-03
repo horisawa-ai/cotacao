@@ -98,7 +98,7 @@
   --shadow-phglass:inset 0 0 0 1px oklch(98% 0.005 90 / 0.04),inset 0 10px 20px oklch(3% 0.003 85 / 0.35),inset 0 -8px 16px oklch(3% 0.003 85 / 0.28);
   --pt-3:3px; --pt-5:5px; --pt-6:6px; --pt-7:7px; --pt-10:10px; --pt-11:11px; --pt-14:14px; --pt-17:17px; --pt-18:18px; --pt-32:32px; --pt-52:52px;
   --font-ig:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;
-  --ig-bg:oklch(5% 0.003 260); --ig-ink:oklch(96.5% 0.003 260); --ig-mute:oklch(66% 0.004 260); --ig-line:oklch(22% 0.004 260); --ig-line-2:oklch(36% 0.004 260); --ig-btn:oklch(27% 0.005 260); --ig-blue:oklch(54% 0.2 255); --ig-on-blue:oklch(99% 0.003 260);
+  --ig-bg:oklch(5% 0.003 260); --ig-ink:oklch(96.5% 0.003 260); --ig-mute:oklch(66% 0.004 260); --ig-line:oklch(22% 0.004 260); --ig-line-2:oklch(36% 0.004 260); --ig-btn:oklch(27% 0.005 260); --ig-blue:oklch(54% 0.2 255); --ig-link:oklch(88% 0.05 245); --ig-bolt:oklch(85% 0.17 90);
   --ig-ring:linear-gradient(45deg,oklch(86% 0.16 85),oklch(66% 0.21 35),oklch(55% 0.22 355));
   --shadow-ig-txt:0 1px 2px oklch(3% 0.003 85 / 0.55);
   --gcta-shimmer:oklch(94% 0.08 92 / 0.85); --gcta-bg:oklch(84% 0.155 88 / 0.1); --gcta-av-ring:oklch(96% 0.012 90 / 0.14);
@@ -267,28 +267,23 @@ button{cursor:pointer}
 .ig-st dd{margin:0;font-size:18px;font-weight:700;line-height:1.25;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ig-st div{display:flex;flex-direction:column-reverse}
 .ig-bio{flex:none;padding:var(--space-sm) var(--space-md) 0;font-size:14.5px;line-height:1.36}
-.ig-bio b{display:block;font-weight:600}
-.ig-btns{flex:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px;gap:var(--pt-6);padding:var(--pt-14) var(--space-md) 0}
-.ig-btns span{height:34px;border-radius:9px;display:grid;place-items:center;font-size:14.5px;font-weight:600;background:var(--ig-btn)}
-.ig-btns span.f{background:var(--ig-blue);color:var(--ig-on-blue)}
+.ig-bio b{display:flex;align-items:center;gap:var(--space-2xs);font-weight:600}
+.ig-bolt{width:15px;height:15px;fill:var(--ig-bolt)}
+.ig-at{color:var(--ig-link)}
+.ig-lk{display:flex;align-items:center;gap:var(--space-2xs);margin-top:var(--space-3xs);font-weight:600;color:var(--ig-link)}
+.ig-lk svg{width:14px;height:14px}
+.ig-btns{flex:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 34px;gap:var(--pt-6);padding:var(--pt-14) var(--space-md) 0}
+.ig-btns span{height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:var(--space-2xs);font-size:14.5px;font-weight:600;background:var(--ig-btn)}
 .ig-btns svg{width:17px;height:17px}
-.ig-hl{flex:none;display:flex;gap:var(--pt-17);padding:var(--space-md) var(--space-md) 0}
-.ig-hl figure{margin:0;width:68px;text-align:center}
-.ig-hl i{display:block;width:68px;height:68px;border-radius:50%;padding:var(--pt-3);box-shadow:inset 0 0 0 1px var(--ig-line-2)}
-.ig-hl img{width:100%;height:100%;border-radius:50%;object-fit:cover}
-.ig-hl i.nw{display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--ig-line-2)}
-.ig-hl i.nw svg{width:26px;height:26px}
-.ig-hl figcaption{margin-top:var(--pt-6);font-size:12px;line-height:1.2;white-space:nowrap}
+.ig-btns span:first-child svg{width:14px;height:14px}
 .ig-tabs{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:46px;margin-top:var(--pt-14)}
 .ig-tabs span{position:relative;display:grid;place-items:center;color:var(--ig-mute)}
 .ig-tabs span.on{color:var(--ig-ink)}
 .ig-tabs span.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--ig-ink)}
 .ig-tabs svg{width:25px;height:25px}
-.ig-grid{flex:1 1 0;min-height:0;overflow:hidden;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:194px;gap:var(--space-3xs);align-content:start}
+.ig-grid{flex:1 1 0;min-height:0;overflow:hidden;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:var(--space-3xs);margin-top:var(--space-3xs)}
 .ig-grid span{position:relative;overflow:hidden}
-.ig-grid img{width:100%;height:100%;object-fit:cover}
-.ig-grid b{position:absolute;z-index:1;left:var(--space-xs);bottom:var(--pt-7);display:flex;align-items:center;gap:var(--space-2xs);font-size:14px;font-weight:600;text-shadow:var(--shadow-ig-txt)}
-.ig-grid b svg{width:15px;height:15px}
+.ig-grid img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 .ig-tb{flex:none;height:84px;display:flex;justify-content:space-around;align-items:flex-start;padding:var(--pt-11) var(--space-sm) 0;background:var(--ig-bg);box-shadow:0 -1px 0 var(--ig-line)}
 .ig-tb svg{width:28px;height:28px}
 .ig-tb .me{width:28px;height:28px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px var(--ig-bg),0 0 0 3.5px var(--ig-ink)}
@@ -995,7 +990,7 @@ html:not(.js) .gcta-sw .s2{display:none}
         </div>
 
         <div class="ch-mock">
-          <div class="ph" id="chPhone" role="img" aria-label="O perfil @pulsar.science no Instagram, num iPhone: 244 publicações, 159 mil seguidores, 57 seguindo e os reels com mais visualizações, Rim com 3,9 milhões e Remela com 2,9 milhões">
+          <div class="ph" id="chPhone" role="img" aria-label="O perfil @pulsar.science no Instagram, num iPhone: 252 publicações, 159 mil seguidores, 61 seguindo e os reels mais vistos, com 6,5 milhões, 5,9 milhões, 5,3 milhões e 4,8 milhões de visualizações">
             <div class="ph-s" aria-hidden="true">
               <span class="ph-btn b1"></span><span class="ph-btn b2"></span><span class="ph-btn b3"></span><span class="ph-btn b4"></span><span class="ph-btn b5"></span>
               <div class="ph-band">
@@ -1014,44 +1009,34 @@ html:not(.js) .gcta-sw .s2{display:none}
                       </span>
                     </div>
                     <div class="ig-hd ch-w">
-                      <div class="ig-av"><span><img src="assets/renan-avatar.jpg?v=3" alt="" width="320" height="320"></span></div>
+                      <div class="ig-av"><span><img src="assets/renan-avatar.jpg?v=4" alt="" width="320" height="320"></span></div>
                       <dl class="ig-st">
-                        <div><dt>publicações</dt><dd>244</dd></div>
+                        <div><dt>publicações</dt><dd>252</dd></div>
                         <div><dt>seguidores</dt><dd id="chCount" data-n="pulsar.seguidores">159 mil</dd></div>
-                        <div><dt>seguindo</dt><dd>57</dd></div>
+                        <div><dt>seguindo</dt><dd>61</dd></div>
                       </dl>
                     </div>
-                    <p class="ig-bio ch-w"><b>Renan Horisawa | PULSAR</b>Um médico, quase engenheiro, que transforma ciência em vídeo.<br>Do roteiro à edição, tudo feito por mim.</p>
-                    <div class="ig-btns ch-w"><span class="f">Seguir</span><span>Mensagem</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="8" r="3.6"/><path d="M3.4 19.4a6.2 6.2 0 0 1 12.2 0M19 8v6M16 11h6"/></svg></span></div>
-                    <div class="ig-hl ch-w">
-                      <figure><i><img src="assets/cir-colostomia.jpg" alt="" width="540" height="960"></i><figcaption>Cirurgia</figcaption></figure>
-                      <figure><i><img src="assets/cir-medula.jpg" alt="" width="540" height="960"></i><figcaption>Anatomia</figcaption></figure>
-                      <figure><i><img src="assets/pr-avc.jpg" alt="" width="540" height="960"></i><figcaption>Doenças</figcaption></figure>
-                      <figure><i><img src="assets/cir-lifting.jpg" alt="" width="540" height="960"></i><figcaption>Estética</figcaption></figure>
-                      <figure><i class="nw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i><figcaption>Novo</figcaption></figure>
-                    </div>
+                    <p class="ig-bio ch-w"><b>Renan Horisawa | PULSAR <svg class="ig-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 2 4.8 13.4h6.1L9.9 22l9.3-11.9h-6.3z"/></svg></b><span class="ig-at">Por @horisawa</span><br>Um médico, quase engenheiro,<br>que transforma ciência em vídeo<br>Do roteiro à edição, tudo feito por mim<span class="ig-lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>pulsarlabz.com.br/academy</span></p>
+                    <div class="ig-btns ch-w"><span>Seguindo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span><span>Mensagem</span><span>Email</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="8" r="3.6"/><path d="M3.4 19.4a6.2 6.2 0 0 1 12.2 0M19 8v6M16 11h6"/></svg></span></div>
                     <div class="ig-tabs ch-w">
-                      <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></span>
-                      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4.5"/><path d="M3.4 8.2h17.2M8.6 3.2l3 5M14.4 3.2l3 5"/><path d="M10.2 11.6v5.2l4.4-2.6z" fill="currentColor"/></svg></span>
+                      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></span>
+                      <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4.5"/><path d="M3.4 8.2h17.2M8.6 3.2l3 5M14.4 3.2l3 5"/><path d="M10.2 11.6v5.2l4.4-2.6z" fill="currentColor"/></svg></span>
                       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 19.5 12 22l2.5-2.5H18a3 3 0 0 0 3-3V5a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v11.5a3 3 0 0 0 3 3z"/><circle cx="12" cy="9.4" r="3"/><path d="M6.8 17.6a5.6 5.6 0 0 1 10.4 0"/></svg></span>
                     </div>
                     <div class="ig-grid ch-w">
-                      <span><img src="assets/vt-rim.jpg" alt="" width="540" height="960"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M7 4.5v15l12.5-7.5z"/></svg><i style="font-style:normal" data-n="virais.1.views">3,9 mi</i></b></span>
-                      <span><img src="assets/vt-remela.jpg" alt="" width="540" height="960"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M7 4.5v15l12.5-7.5z"/></svg><i style="font-style:normal" data-n="virais.2.views">2,9 mi</i></b></span>
-                      <span><img src="assets/vt-cordao.jpg" alt="" width="540" height="960"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M7 4.5v15l12.5-7.5z"/></svg><i style="font-style:normal" data-n="virais.3.views">1,5 mi</i></b></span>
-                      <span><img src="assets/vt-dipirona.jpg" alt="" width="540" height="960"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M7 4.5v15l12.5-7.5z"/></svg><i style="font-style:normal" data-n="virais.0.views">1 mi</i></b></span>
-                      <span><img src="assets/vt-hernia.jpg" alt="" width="540" height="960"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M7 4.5v15l12.5-7.5z"/></svg><i style="font-style:normal" data-n="virais.4.views">750 mil</i></b></span>
-                      <span><img src="assets/cir-verme.jpg" alt="" width="540" height="960"></span>
-                      <span><img src="assets/cir-histerectomia.jpg" alt="" width="540" height="960"></span>
-                      <span><img src="assets/cir-sleeve.jpg" alt="" width="540" height="960"></span>
-                      <span><img src="assets/cir-vesicula.jpg" alt="" width="540" height="960"></span>
+                      <span><img src="assets/ig-1.jpg" alt="" width="300" height="532"></span>
+                      <span><img src="assets/ig-2.jpg" alt="" width="300" height="532"></span>
+                      <span><img src="assets/ig-3.jpg" alt="" width="300" height="532"></span>
+                      <span><img src="assets/ig-10.jpg" alt="" width="300" height="532"></span>
+                      <span><img src="assets/ig-5.jpg" alt="" width="300" height="532"></span>
+                      <span><img src="assets/ig-11.jpg" alt="" width="300" height="532"></span>
                     </div>
                     <div class="ig-tb">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3.5 10.2 12 3.4l8.5 6.8V20a1 1 0 0 1-1 1H15v-6.2H9V21H4.5a1 1 0 0 1-1-1z"/></svg>
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4.5"/><path d="M3.4 8.2h17.2M8.6 3.2l3 5M14.4 3.2l3 5"/><path d="M10.2 11.6v5.2l4.4-2.6z" fill="currentColor"/></svg>
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M21.5 2.5 2.8 9.6l7.6 3.4 3.3 7.8zM10.4 13l5.4-5.2"/></svg>
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.6" cy="10.6" r="7"/><path d="m16 16 5 5"/></svg>
-                      <span class="me"><img src="assets/renan-avatar.jpg?v=3" alt="" width="320" height="320"></span>
+                      <span class="me"><img src="assets/renan-avatar.jpg?v=4" alt="" width="320" height="320"></span>
                     </div>
                   </div>
                   <div class="ph-di"><i></i></div>
@@ -1217,7 +1202,7 @@ html:not(.js) .gcta-sw .s2{display:none}
           <p class="pp-price" id="ppPrice" aria-live="polite">R$ 550 a R$ 800</p>
           <p class="pp-per" id="ppPer">por vídeo</p>
           <p class="pp-note"><svg aria-hidden="true"><use href="#i-info"/></svg><span id="ppNote">O valor depende da ideia, do tamanho e da dificuldade do vídeo.</span></p>
-          <a class="gcta" href="#enviar" id="ppCta"><span class="gcta-ring" aria-hidden="true"></span><span class="gcta-bg" aria-hidden="true"></span><span class="gcta-in"><img class="gcta-av" src="assets/renan-avatar.jpg?v=3" alt="" width="320" height="320"><span class="gcta-t">Pedir cotação</span><span class="gcta-ic" aria-hidden="true"><svg><use href="#i-ar"/></svg></span></span></a>
+          <a class="gcta" href="#enviar" id="ppCta"><span class="gcta-ring" aria-hidden="true"></span><span class="gcta-bg" aria-hidden="true"></span><span class="gcta-in"><img class="gcta-av" src="assets/renan-avatar.jpg?v=4" alt="" width="320" height="320"><span class="gcta-t">Pedir cotação</span><span class="gcta-ic" aria-hidden="true"><svg><use href="#i-ar"/></svg></span></span></a>
           <ul class="pp-feat" id="ppFeat">
             <li><i><svg aria-hidden="true"><use href="#i-ok"/></svg></i>Toda cena é vídeo acontecendo</li>
             <li><i><svg aria-hidden="true"><use href="#i-ok"/></svg></i>Narração, trilha e legenda</li>
@@ -1329,7 +1314,7 @@ html:not(.js) .gcta-sw .s2{display:none}
         <textarea id="fIdeia" name="Ideia" required placeholder="O tema, o que o vídeo explica e pra quem. Pode ser só a direção."></textarea>
 
         <div class="form-a">
-          <button type="submit" class="gcta send"><span class="gcta-ring" aria-hidden="true"></span><span class="gcta-bg" aria-hidden="true"></span><span class="gcta-in"><img class="gcta-av" src="assets/renan-avatar.jpg?v=3" alt="" width="320" height="320"><span class="gcta-t">Enviar cotação</span><span class="gcta-ic" aria-hidden="true"><svg><use href="#i-ar"/></svg></span></span></button>
+          <button type="submit" class="gcta send"><span class="gcta-ring" aria-hidden="true"></span><span class="gcta-bg" aria-hidden="true"></span><span class="gcta-in"><img class="gcta-av" src="assets/renan-avatar.jpg?v=4" alt="" width="320" height="320"><span class="gcta-t">Enviar cotação</span><span class="gcta-ic" aria-hidden="true"><svg><use href="#i-ar"/></svg></span></span></button>
           <a class="tlink wa-alt" href="https://wa.me/5511961751481?text=Oi!%20Vim%20pela%20p%C3%A1gina%20de%20cota%C3%A7%C3%A3o%20de%20v%C3%ADdeo%20da%20Pulsar." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Prefiro falar no WhatsApp</a>
           <span class="mailto" id="formErr" hidden>Não consegui enviar agora. Tente de novo em instantes.</span>
         </div>
@@ -1400,7 +1385,7 @@ html:not(.js) .gcta-sw .s2{display:none}
   <div class="lg-bar"><div class="lg-row">
     <a class="lg-i lg-map" id="mapBtn" href="#numeros" role="button" aria-expanded="false" aria-controls="mapSheet" draggable="false"><span class="lg-ic lg-ring"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="t" cx="12" cy="12" r="10"/><circle class="p lg-rp" cx="12" cy="12" r="10" stroke-dasharray="62.83" stroke-dashoffset="62.83" transform="rotate(-90 12 12)"/><text class="lg-rn" x="12" y="15.6" text-anchor="middle">1</text></svg></span><span class="lg-t">Telas</span></a>
     <a class="lg-i" href="https://wa.me/5511961751481?text=Oi!%20Vim%20pela%20p%C3%A1gina%20de%20cota%C3%A7%C3%A3o%20de%20v%C3%ADdeo%20da%20Pulsar." target="_blank" rel="noopener" draggable="false" aria-label="Falar no WhatsApp"><span class="lg-ic wa lgi-wa"><svg aria-hidden="true"><use href="#i-wa"/></svg></span><span class="lg-t">WhatsApp</span></a>
-    <a class="lg-i lg-cta" id="cta" href="#enviar" aria-current="page" draggable="false"><span class="gcta"><span class="gcta-ring" aria-hidden="true"></span><span class="gcta-bg" aria-hidden="true"></span><span class="gcta-in"><img class="gcta-av" src="assets/renan-avatar.jpg?v=3" alt="" width="320" height="320"><span class="gcta-t gcta-sw"><span class="s1">Pedir cotação</span><span class="s2" aria-hidden="true">Enviar cotação</span></span></span></span></a>
+    <a class="lg-i lg-cta" id="cta" href="#enviar" aria-current="page" draggable="false"><span class="gcta"><span class="gcta-ring" aria-hidden="true"></span><span class="gcta-bg" aria-hidden="true"></span><span class="gcta-in"><img class="gcta-av" src="assets/renan-avatar.jpg?v=4" alt="" width="320" height="320"><span class="gcta-t gcta-sw"><span class="s1">Pedir cotação</span><span class="s2" aria-hidden="true">Enviar cotação</span></span></span></span></a>
   </div></div>
 </nav>
 
