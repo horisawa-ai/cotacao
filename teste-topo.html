@@ -1103,7 +1103,7 @@ html:not(.js) .gcta-sw .s2{display:none}
 .eh-stage{position:absolute;inset:0;overflow:hidden}
 .eh-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:opacity .5s ease}
 .eh-v.off{opacity:0}
-.eh-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,var(--eh-veil-1),transparent 18%,transparent 56%,var(--eh-veil-3) 78%,var(--color-paper) 98%)}
+.eh-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,var(--eh-veil-1),transparent 18%,transparent 64%,var(--eh-veil-3) 84%,var(--color-paper) 99%)}
 .eh-nav{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:calc(var(--space-md) + env(safe-area-inset-top)) var(--gutter) 0}
 .eh-brand{font-weight:600;font-size:var(--text-xs);letter-spacing:.35em;text-transform:uppercase;color:var(--color-ink-2)}
 .eh-at{font-size:var(--text-sm);color:var(--color-ink-2)}
@@ -1112,11 +1112,11 @@ html:not(.js) .gcta-sw .s2{display:none}
 .eh-say span.on{opacity:1;transform:none;filter:none}
 .eh-say span.k{color:var(--color-accent)}
 .eh-say.gone{opacity:0}
-.eh-copy{position:absolute;left:0;right:0;bottom:calc(var(--space-2xl) + env(safe-area-inset-bottom));z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 var(--gutter)}
-.eh-title{max-width:13ch;font-size:clamp(2.6rem,8vw,6.2rem);line-height:.95;letter-spacing:-0.04em;font-weight:700;color:var(--color-white);text-wrap:balance}
+.eh-copy{position:absolute;left:0;right:0;bottom:calc(var(--space-lg) + env(safe-area-inset-bottom));z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 var(--gutter)}
+.eh-title{max-width:13ch;font-size:clamp(2.3rem,7.4vw,5.4rem);line-height:.95;letter-spacing:-0.04em;font-weight:700;color:var(--color-white);text-wrap:balance}
 .eh-title em{font-style:normal;color:var(--color-accent)}
-.eh-sub{margin-top:var(--space-md);max-width:36ch;font-size:var(--text-md);line-height:1.5;color:var(--color-ink);text-wrap:pretty}
-.eh-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-sm);margin-top:var(--space-lg)}
+.eh-sub{margin-top:var(--space-xs);max-width:36ch;font-size:var(--text-md);line-height:1.5;color:var(--color-ink);text-wrap:pretty}
+.eh-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-sm);margin-top:var(--space-md)}
 .eh-pill{display:inline-flex;align-items:center;gap:var(--space-xs);min-height:46px;padding:0 var(--space-lg);border-radius:var(--radius-pill);font:inherit;font-size:var(--text-md);font-weight:600;text-decoration:none;cursor:pointer;transition:transform var(--dur-short) var(--ease-out)}
 .eh-pill:active{transform:scale(.97)}
 .eh-pill svg{width:16px;height:16px}
@@ -1165,7 +1165,7 @@ html:not(.js) .gcta-sw .s2{display:none}
 <!-- TESTE: abertura com o video do AVC inteiro, sem som, e a frase por cima (junta a tela "Video que prende" com a do video) -->
 <section class="eh" id="inicio" aria-label="Pulsar">
   <div class="eh-stage">
-    <video class="eh-v" id="ehVid" src="assets/pr-avc.mp4" poster="assets/pr-avc.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+    <video class="eh-v" id="ehVid" src="assets/eh-avc.mp4" poster="assets/pr-avc.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
     <div class="eh-shade" aria-hidden="true"></div>
   </div>
   <nav class="ch-nav" aria-label="Pulsar">
@@ -1174,9 +1174,9 @@ html:not(.js) .gcta-sw .s2{display:none}
   </nav>
   <div class="eh-copy">
     <h1 class="eh-title eh-rise d1">Ciência que <em>engaja.</em></h1>
-    <p class="eh-sub eh-rise d2">Vídeos de saúde que prendem até o fim e fazem o seu perfil crescer.</p>
+    <p class="eh-sub eh-rise d2">Vídeos de saúde que prendem até o fim.</p>
     <div class="eh-ctas eh-rise d3">
-      <a class="eh-pill eh-go" href="#topo" id="ehGo">Ver como funciona<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a class="gcta" href="#topo" id="ehGo"><span class="gcta-ring" aria-hidden="true"></span><span class="gcta-bg" aria-hidden="true"></span><span class="gcta-in"><img class="gcta-av" src="assets/renan-avatar.jpg?v=4" alt="" width="320" height="320"><span class="gcta-t">Quero meu perfil assim</span><span class="gcta-ic" aria-hidden="true"><svg><use href="#i-dn"/></svg></span></span></a>
     </div>
   </div>
 </section>
