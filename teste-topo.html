@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0C0A06">
-<title>Cotação de vídeo · teste do topo</title>
+<title>Pulsar · Ciência que engaja</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Monte sua cotação de vídeo. Roteiro, produção e edição, do tema ao arquivo pronto pra postar.">
+<meta name="description" content="Vídeos de saúde que prendem até o fim. Veja os tipos de vídeo, os valores e peça a sua cotação.">
 
 <!-- PREVIEW DO LINK (WhatsApp, Instagram, Telegram, X, LinkedIn)
      A imagem PRECISA ser um endereco absoluto e publico. Se um dia mudar o
@@ -15,17 +15,17 @@
 <meta property="og:site_name"   content="@pulsar.science">
 <meta property="og:locale"      content="pt_BR">
 <meta property="og:url"         content="https://horisawa-ai.github.io/cotacao/">
-<meta property="og:title"       content="Cotação de vídeo · @pulsar.science">
-<meta property="og:description" content="Veja os exemplos de cada tipo de vídeo e peça a sua cotação.">
-<meta property="og:image"       content="https://horisawa-ai.github.io/cotacao/preview.jpg?v=2">
+<meta property="og:title"       content="Ciência que engaja · @pulsar.science">
+<meta property="og:description" content="Vídeos de saúde que prendem até o fim. Veja os tipos, os valores e peça a sua cotação.">
+<meta property="og:image"       content="https://horisawa-ai.github.io/cotacao/preview.jpg?v=3">
 <meta property="og:image:width"  content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type"   content="image/jpeg">
-<meta property="og:image:alt"   content="Cotação de vídeo. Renan Horisawa, @pulsar.science.">
+<meta property="og:image:alt"   content="Ciência que engaja. Vídeos de saúde da Pulsar, por Renan Horisawa.">
 <meta name="twitter:card"        content="summary_large_image">
-<meta name="twitter:title"       content="Cotação de vídeo · @pulsar.science">
-<meta name="twitter:description" content="Feito sob medida pra você, do tema ao arquivo pronto pra postar.">
-<meta name="twitter:image"       content="https://horisawa-ai.github.io/cotacao/preview.jpg?v=2">
+<meta name="twitter:title"       content="Ciência que engaja · @pulsar.science">
+<meta name="twitter:description" content="Vídeos de saúde que prendem até o fim. Veja os tipos, os valores e peça a sua cotação.">
+<meta name="twitter:image"       content="https://horisawa-ai.github.io/cotacao/preview.jpg?v=3">
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230A0B0D'/><circle cx='16' cy='16' r='6' fill='%23F5C542'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -82,7 +82,7 @@
   --color-scrim:oklch(9% 0.006 85 / 0.9); --color-veil:oklch(9% 0.006 85 / 0.55); --color-shade:oklch(9% 0.006 85 / 0.86);
   --glass-fill:oklch(96% 0.012 90 / 0.075); --glass-fill-3:oklch(96% 0.012 90 / 0.12);
   --glass-hi:oklch(98% 0.01 90 / 0.5); --glass-hi-2:oklch(98% 0.01 90 / 0.16); --glass-lo:oklch(6% 0.005 85 / 0.55);
-  --tint-accent:oklch(84% 0.155 88 / 0.12); --tint-accent-2:oklch(84% 0.155 88 / 0.3); --tint-accent-3:oklch(84% 0.155 88 / 0.5); --tint-word:oklch(84% 0.155 88 / 0.09);
+  --eh-veil-1:oklch(0% 0 0 / 0.5); --eh-veil-3:oklch(0% 0 0 / 0.72); --color-alert:oklch(72% 0.16 32); --tint-alert:oklch(72% 0.16 32 / 0.14); --tint-accent:oklch(84% 0.155 88 / 0.12); --tint-accent-2:oklch(84% 0.155 88 / 0.3); --tint-accent-3:oklch(84% 0.155 88 / 0.5); --tint-word:oklch(84% 0.155 88 / 0.09);
   --shadow-deep:0 34px 70px -28px oklch(5% 0.005 85 / 0.95),0 14px 28px -14px oklch(5% 0.005 85 / 0.75);
   --shadow-glass:inset 0 0 0 1px var(--glass-hi-2),inset 1.5px 2px 0 -1px var(--glass-hi),inset -1.5px -2px 0 -1px var(--glass-lo),inset 0 -10px 14px -10px var(--glass-lo),0 22px 44px -20px oklch(5% 0.005 85 / 0.9);
   --shadow-phone:drop-shadow(0 40px 50px oklch(3% 0 0 / 0.7)) drop-shadow(0 10px 14px oklch(3% 0 0 / 0.5));
@@ -748,6 +748,9 @@ input:disabled,textarea:disabled{opacity:.55;cursor:not-allowed}
 textarea{min-height:84px;height:min(132px,13svh);resize:vertical;line-height:1.5}
 .form-a{display:grid;gap:var(--space-2xs);margin-top:var(--space-lg);justify-items:center}
 .form-a .btn,.form-a .gcta{width:100%}
+.f-miss{margin:0;padding:var(--space-xs) var(--space-md);border-radius:12px;background:var(--tint-alert);color:var(--color-ink);font-size:var(--text-sm);line-height:1.4;text-align:center;justify-self:stretch}
+.form-w .bad{box-shadow:inset 0 0 0 1px var(--color-alert)}
+.form-w .flabel.bad-l{color:var(--color-alert)}
 .mailto{display:block;text-align:center;font-size:var(--text-sm);color:var(--color-ink-2)}
 .ok{padding:var(--space-md) 0;text-align:center}
 .okmark{width:56px;height:56px;margin:0 auto var(--space-md);border-radius:50%;display:grid;place-items:center;background:var(--color-success);color:var(--color-success-ink)}
@@ -1115,36 +1118,17 @@ html:not(.js) .gcta-sw .s2{display:none}
    3) a fala passa uma vez por visitante; "Ouvir" repete a fala com som
    Videos provisorios (Pulsar Cinema) ate chegarem os gerados.
    ============================================================ */
-.eh{--eh-veil-1:oklch(0% 0 0 / 0.5); --eh-veil-2:oklch(0% 0 0 / 0.1); --eh-veil-3:oklch(0% 0 0 / 0.72); --eh-glass:oklch(99% 0.005 90 / 0.1); --eh-edge:oklch(99% 0.005 90 / 0.22);
-  position:relative;height:100svh;height:100lvh;min-height:560px;overflow:hidden;background:var(--color-black);color:var(--color-white);scroll-snap-align:start;scroll-snap-stop:always}
+.eh{position:relative;padding-bottom:var(--space-md);height:100svh;height:100lvh;min-height:560px;overflow:hidden;background:var(--color-black);color:var(--color-white);scroll-snap-align:start;scroll-snap-stop:always}
 .eh-stage{position:absolute;inset:0;overflow:hidden}
 .eh-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:opacity .5s ease}
 .eh-v.off{opacity:0}
 .eh-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,var(--eh-veil-1),transparent 18%,transparent 64%,var(--eh-veil-3) 84%,var(--color-paper) 99%)}
-.eh-nav{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:calc(var(--space-md) + env(safe-area-inset-top)) var(--gutter) 0}
-.eh-brand{font-weight:600;font-size:var(--text-xs);letter-spacing:.35em;text-transform:uppercase;color:var(--color-ink-2)}
-.eh-at{font-size:var(--text-sm);color:var(--color-ink-2)}
-.eh-say{position:absolute;left:var(--gutter);right:var(--gutter);bottom:calc(var(--space-3xl) + var(--space-3xl) + env(safe-area-inset-bottom));z-index:2;margin:0;text-align:center;font-family:var(--font-display);font-size:clamp(1.9rem,6.4vw,3.4rem);font-weight:700;line-height:1.05;letter-spacing:-0.03em;text-wrap:balance;transition:opacity .4s ease}
-.eh-say span{display:inline-block;opacity:0;transform:translateY(.25em);filter:blur(6px);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1),filter .35s ease}
-.eh-say span.on{opacity:1;transform:none;filter:none}
-.eh-say span.k{color:var(--color-accent)}
-.eh-say.gone{opacity:0}
 .eh-copy{position:absolute;left:0;right:0;bottom:calc(var(--space-xl) + env(safe-area-inset-bottom));z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 var(--gutter)}
 .eh-title{max-width:13ch;font-size:clamp(2.3rem,7.4vw,5.4rem);line-height:.95;letter-spacing:-0.04em;font-weight:700;color:var(--color-white);text-wrap:balance}
 .eh-title em{font-style:normal;color:var(--color-accent)}
 .eh-sub{margin-top:var(--space-xs);max-width:36ch;font-size:var(--text-md);line-height:1.5;color:var(--color-ink);text-wrap:pretty}
 .eh-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-sm);margin-top:var(--space-md)}
-.eh-pill{display:inline-flex;align-items:center;gap:var(--space-xs);min-height:46px;padding:0 var(--space-lg);border-radius:var(--radius-pill);font:inherit;font-size:var(--text-md);font-weight:600;text-decoration:none;cursor:pointer;transition:transform var(--dur-short) var(--ease-out)}
-.eh-pill:active{transform:scale(.97)}
-.eh-pill svg{width:16px;height:16px}
-.eh-go{background:var(--color-accent);color:var(--color-black);border:0}
-.eh-glass{color:var(--color-white);border:1px solid var(--eh-edge);background:var(--eh-glass);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%)}
-.eh-tap{position:absolute;left:50%;bottom:calc(var(--space-xl) + env(safe-area-inset-bottom));z-index:3;translate:-50% 0;transition:opacity .4s ease}
-.eh-tap.gone{opacity:0;pointer-events:none}
-.eh-wm{position:absolute;right:var(--gutter);bottom:calc(var(--space-lg) + env(safe-area-inset-bottom) + 12px);z-index:3;display:flex;align-items:center;gap:.45em;font-family:var(--font-motion);font-size:var(--text-xs);color:var(--color-ink-2)}
-.eh-wm b{font-weight:700;color:var(--color-white)}
-.eh-wm i{width:1px;height:1em;background:currentColor;opacity:.6}
-.eh-rise{opacity:0;transform:translateY(14px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.js .eh-rise{opacity:0;transform:translateY(14px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1);pointer-events:none}
 .eh.done .eh-rise{opacity:1;transform:none;pointer-events:auto}
 .eh.done .eh-rise.d1{transition-delay:.15s}.eh.done .eh-rise.d2{transition-delay:.3s}.eh.done .eh-rise.d3{transition-delay:.45s}
 .eh .ch-nav{z-index:4}
@@ -1152,23 +1136,22 @@ html:not(.js) .gcta-sw .s2{display:none}
 /* a palavra de cima gira (porte do texto que troca da landing da Pulsar); a caixa tem a largura da palavra mais longa, nada pula */
 .eh-title>span{display:block}
 .eh-title>.eh-rot{display:grid;justify-items:center}
-.eh-rot>span{grid-area:1/1;opacity:0;transform:translateY(.45em);filter:blur(6px);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.7,.2,1),filter .45s ease}
-.eh-rot>span.on{opacity:1;transform:none;filter:none}
-.eh-rot>span.out{opacity:0;transform:translateY(-.45em);filter:blur(6px)}
+.eh-rot>span{grid-area:1/1}
+html:not(.js) .eh-rot>span:not(.on){display:none}
+.js .eh-rot>span{opacity:0;transform:translateY(.45em);filter:blur(6px);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.7,.2,1),filter .45s ease}
+.js .eh-rot>span.on{opacity:1;transform:none;filter:none}
+.js .eh-rot>span.out{opacity:0;transform:translateY(-.45em);filter:blur(6px)}
 @media (min-width:64rem){.eh-title>.eh-rot{justify-items:start}}
 @media (prefers-reduced-motion:reduce){.eh-rot>span{transition:none}}
 /* o hero do celular comeca direto no cartao: a tela de texto dele veio pra abertura */
-@media (max-width:40rem){.eh-wm{display:none}}
 /* no computador o video e vertical: ele fica num cartao alto a direita e o texto a esquerda */
 @media (min-width:64rem){
   .eh{background:var(--grad-card)}
-  .eh-stage{inset:auto;right:max(var(--gutter),6vw);top:50%;translate:0 -50%;height:min(84vh,820px);aspect-ratio:9/16;border-radius:32px;box-shadow:var(--shadow-deep)}
+  .eh-stage{inset:auto;right:max(var(--gutter),6vw);top:50%;translate:0 -50%;height:min(84svh,820px);aspect-ratio:9/16;border-radius:32px;box-shadow:var(--shadow-deep)}
   .eh-shade{background:linear-gradient(180deg,transparent 60%,var(--eh-veil-1))}
-  .eh-say{left:max(var(--gutter),6vw);right:auto;bottom:auto;top:50%;translate:0 -50%;width:min(44vw,640px);text-align:left;font-size:clamp(2.6rem,3.6vw,4rem)}
   .eh-copy{left:max(var(--gutter),6vw);right:auto;bottom:auto;top:50%;translate:0 -50%;width:min(44vw,640px);align-items:flex-start;text-align:left;padding:0}
-  .eh-tap{left:max(var(--gutter),6vw);translate:0 0;bottom:var(--space-2xl)}
 }
-@media (prefers-reduced-motion:reduce){.eh-rise,.eh-say span{opacity:1;transform:none;filter:none;transition:none}.eh-v{transition:none}}
+@media (prefers-reduced-motion:reduce){.js .eh-rise{opacity:1;transform:none;filter:none;transition:none}.eh-v{transition:none}}
 </style>
 </head>
 <body>
@@ -1507,7 +1490,7 @@ html:not(.js) .gcta-sw .s2{display:none}
         <a href="#" id="okAgain">Fazer outra cotação</a>
       </div>
 
-      <form id="form" method="POST" action="">
+      <form id="form" method="POST" action="" novalidate>
         <input type="hidden" name="access_key" id="fKey" value="">
         <input type="hidden" name="from_name" value="Cotação de vídeo">
         <input type="hidden" name="subject" id="fSubject" value="Cotacao de video pelo site">
@@ -1533,14 +1516,14 @@ html:not(.js) .gcta-sw .s2{display:none}
         <label class="flabel" for="fEmail">Seu e-mail</label>
         <input type="email" id="fEmail" name="email" required autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="pra eu te responder">
 
-        <label class="flabel" for="fPerfil">Perfil ou empresa <s>opcional</s></label>
-        <input type="text" id="fPerfil" name="Perfil" placeholder="@seuperfil" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <label class="flabel" for="fPerfil">Perfil ou empresa</label>
+        <input type="text" id="fPerfil" name="Perfil" required placeholder="@seuperfil" autocapitalize="off" autocorrect="off" spellcheck="false">
 
         <label class="flabel" for="fIdeia">Sua ideia, em poucas linhas</label>
         <textarea id="fIdeia" name="Ideia" required placeholder="O tema, o que o vídeo explica e pra quem. Pode ser só a direção."></textarea>
 
         <div class="form-a">
-          <button type="submit" class="gcta send"><span class="gcta-ring" aria-hidden="true"></span><span class="gcta-bg" aria-hidden="true"></span><span class="gcta-in"><img class="gcta-av" src="assets/renan-avatar.jpg?v=4" alt="" width="320" height="320"><span class="gcta-t">Enviar cotação</span><span class="gcta-ic" aria-hidden="true"><svg><use href="#i-ar"/></svg></span></span></button>
+          <p class="f-miss" id="fMiss" role="alert" hidden></p>
           <a class="tlink wa-alt" href="https://wa.me/5511961751481?text=Oi!%20Vim%20pela%20p%C3%A1gina%20de%20cota%C3%A7%C3%A3o%20de%20v%C3%ADdeo%20da%20Pulsar." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Prefiro falar no WhatsApp</a>
           <span class="mailto" id="formErr" hidden>Não consegui enviar agora. Tente de novo em instantes.</span>
         </div>
@@ -1858,6 +1841,38 @@ const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const base = location.href.split("?")[0].split("#")[0];
   $("fNext").value = base + "?ok=1";
 
+  /* trava: so envia com os 4 campos preenchidos; o que falta fica marcado e o aviso diz o que e */
+  const CAMPOS = [ ["fNome", "seu nome"], ["fEmail", "seu e-mail"], ["fPerfil", "o perfil ou empresa"], ["fIdeia", "a sua ideia"] ];
+  const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  function marca(id, ruim){
+    const el = $(id), lb = f.querySelector('label[for="' + id + '"]');
+    el.classList.toggle("bad", ruim); el.setAttribute("aria-invalid", ruim ? "true" : "false"); if (lb) lb.classList.toggle("bad-l", ruim);
+  }
+  function confere(){
+    const falta = [];
+    CAMPOS.forEach(([id, nome]) => {
+      const v = $(id).value.trim(), ruim = !v || (id === "fEmail" && !emailOk(v));
+      marca(id, ruim); if (ruim) falta.push(id === "fEmail" && v ? "um e-mail válido" : nome);
+    });
+    return falta;
+  }
+  f.addEventListener("submit", ev => {
+    const falta = confere();
+    if (!falta.length){ $("fMiss").hidden = true; return; }
+    ev.preventDefault(); ev.stopImmediatePropagation();
+    const lista = falta.length > 1 ? falta.slice(0, -1).join(", ") + " e " + falta[falta.length - 1] : falta[0];
+    $("fMiss").textContent = "Falta preencher " + lista + ".";
+    $("fMiss").hidden = false;
+    const primeiro = CAMPOS.find(([id]) => $(id).classList.contains("bad"));
+    $(primeiro[0]).scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "center" });
+    setTimeout(() => $(primeiro[0]).focus({ preventScroll: true }), REDUCE ? 0 : 350);
+  });
+  CAMPOS.forEach(([id]) => $(id).addEventListener("input", () => {
+    if (!$(id).classList.contains("bad")) return;
+    const v = $(id).value.trim(); if (v && (id !== "fEmail" || emailOk(v))) marca(id, false);
+    if (!f.querySelector(".bad")) $("fMiss").hidden = true;
+  }));
+
   f.action = "https://api.web3forms.com/submit";
   $("fKey").value = CONFIG.web3formsKey;
   if (!CONFIG.web3formsKey){
@@ -1884,7 +1899,7 @@ const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
       state.noForm = es[0].isIntersecting;
       bar.classList.toggle("send", state.noForm);
       $("cta").setAttribute("aria-label", state.noForm ? "Enviar cotação" : "Pedir cotação");
-    }, { threshold: .55 }).observe($("enviar"));
+    }, { rootMargin: "-40% 0px -40% 0px" }).observe($("enviar"));
   }
 
   // a doca sai enquanto o teclado do celular esta aberto
