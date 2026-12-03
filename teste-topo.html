@@ -1001,6 +1001,9 @@ details[open]>summary .plus{transform:rotate(45deg)}
 .tp[data-t="mo"] .tp-what,.tp[data-t="mv"] .tp-what{display:inline-flex}
 .tp-slot{display:contents}
 .tp-hint{display:none}
+.tp-dur{display:inline-flex;justify-self:start;align-items:center;gap:var(--space-2xs);min-height:28px;padding:0 var(--space-sm);border-radius:var(--radius-pill);background:var(--glass-fill);color:var(--color-ink);font-size:var(--text-xs);font-weight:600;white-space:nowrap}
+.tp-dur svg{width:14px;height:14px;color:var(--color-accent)}
+.tp[data-t="cine"] .tp-dur svg{color:var(--color-cine)}
 
 /* ============================================================
    TIPOS NO CELULAR: uma grade rigida que ocupa a tela inteira e
@@ -1021,8 +1024,9 @@ details[open]>summary .plus{transform:rotate(45deg)}
   .tp-names{font-size:clamp(2rem,9.4vw,2.5rem);line-height:1.02}
   .tp-names small{margin-top:var(--space-3xs);font-size:var(--text-xs);min-height:1.3em}
   .tp-kind{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;height:2.7em;font-size:0.875rem;line-height:1.35;max-width:none}
-  .tp-slot{display:grid;align-items:center;justify-items:start;height:36px}
-  .tp-slot>*{grid-area:1/1}
+  .tp-slot{display:grid;grid-template-columns:auto auto;column-gap:var(--space-xs);align-items:center;justify-content:space-between;justify-items:start;height:36px}
+  .tp-slot>:not(.tp-dur){grid-area:1/1}
+  .tp-slot>.tp-dur{grid-area:1/2;justify-self:end}
   .tp-what{min-height:36px;padding-right:var(--space-sm);font-size:var(--text-xs)}
   .tp-what i{width:24px;height:24px}
   .tp:not([data-t="mo"]):not([data-t="mv"]) .tp-hint{display:flex}
@@ -1363,7 +1367,7 @@ html:not(.js) .eh-rot>span:not(.on){display:none}
         <div class="tp-head">
           <h2 id="tpH"><span class="vh">Escolha o tipo de vídeo: </span><span class="tp-names" id="tpNames"><span class="on" data-chroma>Vídeo Pulsar</span><span aria-hidden="true">Motion + Vídeo</span><span aria-hidden="true">Pulsar Motion<small>(elementos gráficos animados)</small></span><span aria-hidden="true" class="nm-cine">Pulsar Cinema</span></span></h2>
           <p class="tp-kind" id="tpKind">100% animado. Cirurgia, o corpo por dentro, doenças, medicamentos, procedimentos e muito mais.</p>
-          <div class="tp-slot"><button type="button" class="tp-what" id="tpWhat"><i><svg aria-hidden="true"><use href="#i-play"/></svg></i>O que é motion?</button><p class="tp-hint"><svg aria-hidden="true"><use href="#i-play"/></svg>Toque no vídeo pra ver com som</p></div>
+          <div class="tp-slot"><button type="button" class="tp-what" id="tpWhat"><i><svg aria-hidden="true"><use href="#i-play"/></svg></i>O que é motion?</button><p class="tp-hint"><svg aria-hidden="true"><use href="#i-play"/></svg>Toque no vídeo pra ver com som</p><p class="tp-dur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span class="vh">Duração: </span><span id="tpDur">até 1 min</span></p></div>
           <p class="tp-desc" id="tpDesc">Toda cena é vídeo acontecendo: a cirurgia, o corpo por dentro, a doença, o remédio agindo, o procedimento do começo ao fim. Com narração, trilha e legenda.</p>
         </div>
         <div class="tp-ex">
@@ -2608,7 +2612,7 @@ var TIPOS = [
     preco:{ valor:"R$ 550 a R$ 800", sub:"por vídeo de até 1 minuto", nota:"Depende da ideia. Acima de 1 minuto, a gente conversa e combina o valor à parte." },
     itens:[ "100% animado: toda cena é vídeo acontecendo", "Nenhuma cena de imagem parada", "Cirurgia, corpo por dentro, doenças, medicamentos e procedimentos" ],
     prazo:"2 a 5 dias úteis",
-    mensal:true,
+    mensal:true, dur:"até 1 min",
     ex:[ ["cir-lifting","Lifting facial","42 s"], ["cir-colostomia","Colostomia","41 s"], ["cir-verme","Verme no olho","28 s"],
          ["cir-medula","Doar medula","39 s"], ["cir-vesicula","Vesícula e diarreia","37 s"], ["cir-cordao","Cordão e placenta","1,5 mi de views"],
          ["cir-histerectomia","Histerectomia","1 min 45"], ["cir-sleeve","Bariátrica sleeve","59 s"] ] },
@@ -2616,10 +2620,10 @@ var TIPOS = [
     kind:"Mais em conta, pra postar sempre. Abre com uma cena em vídeo; o resto é imagem com motion.",
     titulo:"Motion + Vídeo", campo:"Motion + Vídeo",
     desc:"Um vídeo mais em conta pra você manter o ritmo de postagem no Instagram. A primeira cena é vídeo de verdade, pra prender nos primeiros segundos; o resto é imagem com motion explicando enquanto a narração fala. Por causa dessa cena de abertura, sai um pouco acima do Pulsar Motion.",
-    preco:{ nota:"Um pouco acima do Pulsar Motion, pela cena de abertura em vídeo.", limite:"vídeos de até 1 minuto",
-      pacotes:[ { nome:"15 vídeos", valor:"R$ 1.200", por:"R$ 80 por vídeo" },
-                { nome:"30 vídeos", valor:"R$ 2.160", por:"R$ 72 por vídeo, 10% a menos" } ] },
-    prazo:"1 dia útil",
+    preco:{ nota:"Um pouco acima do Pulsar Motion, pela cena de abertura em vídeo.",
+      pacotes:[ { nome:"15 vídeos", valor:"R$ 1.200", por:"R$ 80 por vídeo de até 45 s" },
+                { nome:"30 vídeos", valor:"R$ 2.160", por:"R$ 72 por vídeo de até 45 s, 10% a menos" } ] },
+    prazo:"1 dia útil", dur:"até 45 s",
     itens:[ "Mais em conta, pra postar sempre", "Abre com uma cena em vídeo de verdade", "O resto é imagem com motion (elementos gráficos animados)" ],
     ex:[ ["mv-triangulo","Triângulo do perigo","66 s"], ["mv-vista","Vista escurecendo","28 s"],
          ["mv-espirro","Espirro com sol","29 s"], ["mv-meconio","Mecônio","1 mi de views"] ] },
@@ -2627,10 +2631,10 @@ var TIPOS = [
     kind:"Também mais em conta, pra postar sempre. Toda cena é imagem com motion, sem cena em vídeo.",
     titulo:"Pulsar Motion", campo:"Pulsar Motion (só imagem, elementos gráficos animados)",
     desc:"O jeito mais em conta de manter o seu perfil postando. Diferente do Motion + Vídeo, aqui não tem cena em vídeo: toda cena é imagem, e quem se mexe é o motion, com texto, seta, linha e zoom.",
-    preco:{ nota:"", limite:"vídeos de até 1 minuto",
-      pacotes:[ { nome:"15 vídeos", valor:"R$ 800",   por:"R$ 53,33 por vídeo" },
-                { nome:"30 vídeos", valor:"R$ 1.440", por:"R$ 48 por vídeo, 10% a menos" } ] },
-    prazo:"1 dia útil",
+    preco:{ nota:"",
+      pacotes:[ { nome:"15 vídeos", valor:"R$ 800",   por:"R$ 53,33 por vídeo de até 45 s" },
+                { nome:"30 vídeos", valor:"R$ 1.440", por:"R$ 48 por vídeo de até 45 s, 10% a menos" } ] },
+    prazo:"1 dia útil", dur:"até 45 s",
     itens:[ "O mais em conta, pra postar sempre", "Toda cena é imagem com motion (elementos gráficos animados)", "Nenhuma cena em vídeo: quem se mexe é o texto, a seta, a linha e o zoom" ],
     ex:[ ["mo-soluco","Soluço","28 s"], ["mo-aguaviva","Água-viva","30 s"],
          ["mo-tranco","Tranco ao dormir","28 s"], ["mo-hioide","Hioide","52 s"] ] },
@@ -2639,7 +2643,7 @@ var TIPOS = [
     titulo:NOME_CINEMA, campo:NOME_CINEMA + " (você dentro do vídeo)",
     desc:"Você aparece dentro da história: o coração em holograma que vira real, o cérebro nas suas mãos, o trombo que viaja da perna até o pulmão.",
     preco:{ valor:"Valor combinado pela ideia", nota:"Sem limite de tempo nem de ideia. Me conta o que você imagina e eu te passo o valor fechado." },
-    prazo:"4 a 7 dias úteis",
+    prazo:"4 a 7 dias úteis", dur:"sem limite",
     itens:[ "Você aparece dentro do vídeo, na história", "Coração em holograma, cérebro nas suas mãos", "O formato mais completo" ],
     ex:[ ["pr-infarto","Infarto","35 s"], ["pr-avc","AVC","41 s"], ["pr-embolia","Embolia no avião","33 s"] ] }
 ];
@@ -2829,7 +2833,7 @@ var TIPOS = [
     root.setAttribute("data-t", t.id);
     swap(names, n); swap(words, n);
     if (window.chroma) window.chroma(names[n]);
-    $("tpKind").textContent = t.kind; $("tpDesc").textContent = t.desc;
+    $("tpKind").textContent = t.kind; $("tpDesc").textContent = t.desc; $("tpDur").textContent = t.dur;
     thumbs(); setStage(); sweep();
     renderPrice(true, dir); window.escolherTipo();
     if (window.chroma) window.chroma($("ppHt"), 200);
