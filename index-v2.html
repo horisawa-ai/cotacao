@@ -203,7 +203,7 @@ button{cursor:pointer}
    de baixo com mola e o anterior sai por cima; no fim, uma faixa de luz passa uma vez pelo numero
    (porte do "Text Shimmer", ibelick, 21st.dev 1641), uma vez por vista */
 .od{position:relative;display:inline-flex;align-items:flex-start;white-space:nowrap}
-.rd-c{display:inline-grid;overflow:hidden;height:1.06em;line-height:1.06;vertical-align:top;font-variant-numeric:tabular-nums}
+.rd-c{display:inline-grid;overflow:hidden;height:1.1em;line-height:1.1;vertical-align:top;font-variant-numeric:tabular-nums}
 .rd-c>span{grid-area:1/1;display:block}
 .od-w{position:relative;display:inline-block;height:1.1em;line-height:1.1;vertical-align:top;clip-path:inset(0 -0.3em)}
 .od-f{visibility:hidden}
@@ -341,6 +341,7 @@ button{cursor:pointer}
 .ch-cta p{margin-top:var(--space-md);color:var(--color-ink-2);font-size:var(--text-lead);max-width:min(34ch,100%)}
 .ch-btns{margin-top:var(--space-xl);display:flex;flex-direction:column;gap:var(--space-sm);width:100%;max-width:320px}
 @media (min-width:40rem){.ch-btns{flex-direction:row;max-width:none;width:auto}}
+.ch-btns-cue{justify-content:center;align-items:center}
 .ch-cta .tlink{margin-top:var(--space-md)}
 
 /* modo cinematografico: so com JS, sem movimento reduzido */
@@ -637,6 +638,9 @@ html:not(.js) .tp-names>span:not(.on),html:not(.js) .tp-word:not(.on){display:no
 .pp-price .c{display:inline-block;transform-origin:50% 100%;white-space:pre}
 .js .pp-price .c.pop{animation:ppPop 560ms var(--ease-out) both;animation-delay:calc(var(--i) * 32ms)}
 @keyframes ppPop{0%{opacity:0;transform:translateY(0.45em) scale(.6)}62%{opacity:1;transform:translateY(-0.04em) scale(1.03)}100%{opacity:1;transform:none}}
+.pp-eta{display:flex;align-items:center;gap:var(--space-2xs);margin-top:var(--space-xs);font-size:var(--text-sm);color:var(--color-ink-2)}
+.pp-eta svg{flex:none;width:16px;height:16px;color:var(--color-accent)}
+.pp-eta b{font-weight:600;color:var(--color-ink)}
 .pp-per{font-size:var(--text-sm);color:var(--color-ink-2)}
 .pp-note{display:flex;gap:var(--space-xs);font-size:var(--text-sm);color:var(--color-ink-2);line-height:1.4}
 .pp-note svg{flex:none;width:18px;height:18px;margin-top:var(--space-3xs);color:var(--color-accent)}
@@ -1200,11 +1204,8 @@ html:not(.js) .gcta-sw .s2{display:none}
 
   <section class="ch-cta" aria-label="Agora é o seu perfil">
     <h2 id="chCtaH">Agora é o seu perfil.</h2>
-    <p>Escolha o tipo de vídeo, veja os exemplos e peça a sua cotação.</p>
-    <div class="ch-btns">
-      <a class="gcta noav js-go" href="#tipos"><span class="gcta-ring" aria-hidden="true"></span><span class="gcta-bg" aria-hidden="true"></span><span class="gcta-in"><span class="gcta-t">Ver os tipos de vídeo</span><span class="gcta-ic" aria-hidden="true"><svg><use href="#i-dn"/></svg></span></span></a>
-      <a href="#enviar" class="btn btn-s js-go">Pedir cotação</a>
-    </div>
+    <p>Primeiro os números, depois os tipos de vídeo, os exemplos e a sua cotação.</p>
+    <div class="ch-btns ch-btns-cue"><span class="ch-scroll" aria-hidden="true">role pra ver os números<i></i></span></div>
     <a class="tlink" href="https://wa.me/5511961751481?text=Oi!%20Vim%20pela%20p%C3%A1gina%20de%20cota%C3%A7%C3%A3o%20de%20v%C3%ADdeo%20da%20Pulsar." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Prefere conversar? Chama no WhatsApp</a>
   </section>
 </div>
@@ -1287,9 +1288,9 @@ html:not(.js) .gcta-sw .s2{display:none}
       <div class="tp-info">
         <div class="tp-head">
           <h2 id="tpH"><span class="vh">Escolha o tipo de vídeo: </span><span class="tp-names" id="tpNames"><span class="on" data-chroma>Vídeo Pulsar</span><span aria-hidden="true">Motion + Vídeo</span><span aria-hidden="true">Pulsar Motion<small>(elementos gráficos animados)</small></span><span aria-hidden="true" class="nm-cine">Pulsar Cinema</span></span></h2>
-          <p class="tp-kind" id="tpKind">100% animado. Cirurgia, o corpo por dentro, doenças e estética.</p>
+          <p class="tp-kind" id="tpKind">100% animado. Cirurgia, o corpo por dentro, doenças, medicamentos, procedimentos e muito mais.</p>
           <div class="tp-slot"><button type="button" class="tp-what" id="tpWhat"><i><svg aria-hidden="true"><use href="#i-play"/></svg></i>O que é motion?</button><p class="tp-hint"><svg aria-hidden="true"><use href="#i-play"/></svg>Toque no vídeo pra ver com som</p></div>
-          <p class="tp-desc" id="tpDesc">Toda cena é vídeo acontecendo: a cirurgia, o corpo por dentro, a doença, o procedimento estético do começo ao fim. Com narração, trilha e legenda.</p>
+          <p class="tp-desc" id="tpDesc">Toda cena é vídeo acontecendo: a cirurgia, o corpo por dentro, a doença, o remédio agindo, o procedimento do começo ao fim. Com narração, trilha e legenda.</p>
         </div>
         <div class="tp-ex">
           <div class="tp-thumbs" id="tpThumbs" role="group" aria-label="Exemplos deste tipo">
@@ -1337,7 +1338,7 @@ html:not(.js) .gcta-sw .s2{display:none}
   <div class="container pp-grid">
     <div class="pp-head">
       <h2 id="ppH"><span id="ppHt" data-chroma>Valor do <span id="ppName">Vídeo Pulsar</span></span></h2>
-      <p class="pp-kind" id="ppKind">100% animado. Cirurgia, o corpo por dentro, doenças e estética.</p>
+      <p class="pp-kind" id="ppKind">100% animado. Cirurgia, o corpo por dentro, doenças, medicamentos, procedimentos e muito mais.</p>
       <div class="pp-sw" id="ppSw" role="tablist" aria-label="Tipo de vídeo">
         <span class="pp-sw-th" id="ppSwTh" aria-hidden="true"></span>
         <button type="button" class="pp-tab" role="tab" id="ppTab0" aria-selected="true" aria-controls="ppCard"><span>Vídeo</span> <span>Pulsar</span></button>
@@ -1353,16 +1354,17 @@ html:not(.js) .gcta-sw .s2{display:none}
           <div class="pp-top"><span class="pp-th"><img id="ppTh" src="assets/cir-colostomia.jpg?v=2" alt="" width="540" height="960"></span><h3 id="ppCardN">Vídeo Pulsar<small>100% animado</small></h3></div>
           <div class="pp-packs" id="ppPacks" role="radiogroup" aria-label="Pacotes do Pulsar Motion" hidden></div>
           <div class="pp-pr"><p class="pp-price" id="ppPrice" aria-live="polite">R$ 550 a R$ 800</p><p class="pp-per" id="ppPer">por vídeo</p></div>
+          <p class="pp-eta" id="ppEta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Entrega em <b id="ppEtaT">2 a 5 dias úteis</b></span></p>
           <p class="pp-note" id="ppNoteP"><svg aria-hidden="true"><use href="#i-info"/></svg><span id="ppNote">O valor depende da ideia, do tamanho e da dificuldade do vídeo.</span></p>
           <ul class="pp-feat" id="ppFeat">
             <li><i><svg aria-hidden="true"><use href="#i-ok"/></svg></i>100% animado: toda cena é vídeo acontecendo</li>
             <li><i><svg aria-hidden="true"><use href="#i-ok"/></svg></i>Nenhuma cena de imagem parada</li>
-            <li><i><svg aria-hidden="true"><use href="#i-ok"/></svg></i>Cirurgia, corpo por dentro, doença e estética</li>
+            <li><i><svg aria-hidden="true"><use href="#i-ok"/></svg></i>Cirurgia, corpo por dentro, doenças, medicamentos e procedimentos</li>
           </ul>
           <ul class="pp-chips" id="ppChips" aria-label="Vem em todo vídeo deste tipo">
             <li>Roteiro</li><li>PDF das cenas pra aprovar</li><li>Narração com IA ou com a sua voz</li><li>Trilha sonora</li><li>Legenda gravada no vídeo</li>
           </ul>
-          <p class="pp-deal">Entrega em 2 dias úteis, contando da aprovação da narração. 50% ao aprovar, 50% na entrega.</p>
+          <p class="pp-deal">O prazo conta da aprovação da narração. 50% ao aprovar, 50% na entrega.</p>
           <p class="pp-month" id="ppMonth">Fechando um pacote mensal, cada vídeo sai mais em conta. <a href="https://wa.me/5511961751481?text=Oi!%20Quero%20montar%20um%20pacote%20mensal%20de%20V%C3%ADdeo%20Pulsar." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Me chama pra montar</a></p>
           <a class="gcta" href="#enviar" id="ppCta"><span class="gcta-ring" aria-hidden="true"></span><span class="gcta-bg" aria-hidden="true"></span><span class="gcta-in"><img class="gcta-av" src="assets/renan-avatar.jpg?v=4" alt="" width="320" height="320"><span class="gcta-t">Pedir cotação</span><span class="gcta-ic" aria-hidden="true"><svg><use href="#i-ar"/></svg></span></span></a>
         </div>
@@ -1382,7 +1384,7 @@ html:not(.js) .gcta-sw .s2{display:none}
       <li data-n="2"><div><b>Roteiro e narração</b><span>Você escolhe: narração com IA ou com a sua própria voz.</span></div></li>
       <li data-n="3"><div><b>Você aprova o roteiro e a narração</b><span>Você recebe o PDF com as cenas pensadas e a narração.</span></div></li>
       <li data-n="4"><div><b>Aprovou: você paga 50%</b><span>Só então eu começo a gerar as cenas.</span></div></li>
-      <li data-n="5"><div><b>Entrega de todos os vídeos em 2 dias úteis</b><span>Contando da aprovação da narração: é com ela aprovada que eu monto o vídeo e acerto o tempo de cada cena.</span></div></li>
+      <li data-n="5"><div><b>Entrega no prazo do tipo</b><span>Vídeo Pulsar: 2 a 5 dias úteis. Motion + Vídeo e Pulsar Motion: 1 dia útil. Pulsar Cinema: 4 a 7 dias úteis. Conta da aprovação da narração, que é quando eu monto o vídeo.</span></div></li>
       <li data-n="6"><div><b>Os outros 50% na entrega</b><span>Quando os arquivos chegam pra você.</span></div></li>
     </ol>
     <p class="fn-note"><svg aria-hidden="true"><use href="#i-info"/></svg><span>A duração final não é exata ao segundo. Um vídeo pedido com 45 s pode sair com 43 s: a edição ajusta o tempo pra entregar o melhor vídeo.</span></p>
@@ -1407,7 +1409,7 @@ html:not(.js) .gcta-sw .s2{display:none}
           <ol>
             <li>A gente escolhe o tema juntos e fecha o roteiro e a narração, com IA ou com a sua voz.</li>
             <li>Você recebe o PDF com as cenas e a narração pra aprovar.</li>
-            <li>Aprovou, você paga 50% e eu entrego em 2 dias úteis, contando da aprovação da narração. Os outros 50% na entrega.</li>
+            <li>Aprovou, você paga 50% e eu entrego no prazo do tipo, de 1 a 7 dias úteis, contando da aprovação da narração. Os outros 50% na entrega.</li>
           </ol>
           <p class="hd3">Resposta em até um dia útil, no e-mail que você deixou.</p>
         </div>
@@ -1489,7 +1491,7 @@ html:not(.js) .gcta-sw .s2{display:none}
     <div class="acc">
       <details name="faq"><summary><span>Por que o valor muda de um vídeo pro outro?</span><span class="plus" aria-hidden="true"></span></summary><p>Porque o trabalho muda com a ideia. Um vídeo de 40 segundos com 10 cenas dá muito mais trabalho que um de 40 segundos com 4 cenas, mesmo tendo a mesma duração.</p></details>
       <details name="faq"><summary><span>Por que o Vídeo Pulsar vem como faixa?</span><span class="plus" aria-hidden="true"></span></summary><p>Porque o mesmo número de cenas pode exigir ferramentas diferentes. Uma pessoa falando precisa de sincronia labial; o mesmo personagem em oito cenas precisa de continuidade. Esses modelos custam, por segundo gerado, até vinte vezes mais que os simples. Depois que eu leio o seu tema eu te digo o número fechado, e você aprova antes de começar.</p></details>
-      <details name="faq"><summary><span>Em quanto tempo fica pronto?</span><span class="plus" aria-hidden="true"></span></summary><p>Em 2 dias úteis contados da aprovação do roteiro e da narração, não do dia do pedido. Preciso da narração aprovada pra montar o vídeo e acertar o tempo de cada cena. Todos os vídeos do pedido saem nesse prazo.</p></details>
+      <details name="faq"><summary><span>Em quanto tempo fica pronto?</span><span class="plus" aria-hidden="true"></span></summary><p>Depende do tipo: Vídeo Pulsar em 2 a 5 dias úteis, Motion + Vídeo e Pulsar Motion em 1 dia útil, <span class="nm-cine">Pulsar Cinema</span> em 4 a 7 dias úteis. O prazo conta da aprovação do roteiro e da narração, não do dia do pedido: preciso da narração aprovada pra montar o vídeo e acertar o tempo de cada cena.</p></details>
       <details name="faq"><summary><span>A narração pode ser com a minha voz?</span><span class="plus" aria-hidden="true"></span></summary><p>Pode. Você escolhe: narração com IA ou com a sua própria voz. A escolha vem junto com o roteiro, antes de qualquer cena ser gerada.</p></details>
       <details name="faq"><summary><span>O vídeo sai com a duração exata que eu pedi?</span><span class="plus" aria-hidden="true"></span></summary><p>Quase sempre bem perto, mas não ao segundo. Um vídeo pedido com 45 s pode sair com 43 s: a edição ajusta o tempo pra entregar o melhor vídeo.</p></details>
       <details name="faq"><summary><span>E se eu não gostar?</span><span class="plus" aria-hidden="true"></span></summary><p>O roteiro, a narração e o PDF com as cenas vão pra sua aprovação antes de qualquer cena ser gerada, que é onde a mudança sai de graça. Depois da entrega você tem duas rodadas de ajuste inclusas. Trocar o tema é outro vídeo.</p></details>
@@ -1712,7 +1714,11 @@ window.arq = function(k, ext){ var v = window.VERSAO[k]; return "assets/" + k + 
         for (var k = 0; k <= turns; k++){ var g = document.createElement("span"); g.textContent = k % 10; st.appendChild(g); }
         var f = document.createElement("span"); f.className = "od-f"; f.textContent = ch;
         w.appendChild(f); w.appendChild(st); box.appendChild(w); cols.push({ s: st, n: turns, i: d++ });
-      } else { var x = document.createElement("span"); x.className = "rd-x od-x"; x.textContent = ch; box.appendChild(x); }
+      } else {
+        // separadores seguidos ficam num pedaco so (" mil" nao perde o espacamento entre as letras)
+        var px = box.lastChild; if (px && px.classList && px.classList.contains("od-x")) px.textContent += ch;
+        else { var x = document.createElement("span"); x.className = "rd-x od-x"; x.textContent = ch; box.appendChild(x); }
+      }
     }
     var dur = 1250, last = 0;
     cols.forEach(function(c){
@@ -1722,7 +1728,9 @@ window.arq = function(k, ext){ var v = window.VERSAO[k]; return "assets/" + k + 
     });
     el._rdT = setTimeout(function(){
       if (el._rdN !== my) return;
-      var t = document.createElement("span"); t.className = "od-t"; t.textContent = text; box.textContent = ""; box.appendChild(t); el._cells = {}; el._rdV = parse(text) ? parse(text).val : null;
+      // no fim cada janela vira o digito parado, sem recorte (nada corta o 9) e na mesma largura (nada anda pro lado)
+      [].slice.call(box.querySelectorAll(".od-w")).forEach(function(w){ var d = document.createElement("span"); d.className = "od-t"; d.textContent = w.firstChild.textContent; w.replaceWith(d); });
+      el._cells = {}; el._rdV = parse(text) ? parse(text).val : null;
       if (o.feito) o.feito();
     }, dur + last + 40);
   }
@@ -2476,11 +2484,12 @@ var NOME_CINEMA = "Pulsar Cinema";     // nome do formato em que voce aparece de
 var EM_TODOS = [ "Roteiro", "PDF das cenas pra aprovar", "Narração com IA ou com a sua voz", "Trilha sonora", "Legenda gravada no vídeo" ];
 var TIPOS = [
   { id:"anim", nome:"Vídeo Pulsar", palavra:"Animado", curto:"100% animado",
-    kind:"100% animado. Cirurgia, o corpo por dentro, doenças e estética.",
+    kind:"100% animado. Cirurgia, o corpo por dentro, doenças, medicamentos, procedimentos e muito mais.",
     titulo:"Vídeo Pulsar 100% animado", campo:"Vídeo Pulsar (100% animado)",
-    desc:"Toda cena é vídeo acontecendo: a cirurgia, o corpo por dentro, a doença, o procedimento estético do começo ao fim. Com narração, trilha e legenda.",
+    desc:"Toda cena é vídeo acontecendo: a cirurgia, o corpo por dentro, a doença, o remédio agindo, o procedimento do começo ao fim. Com narração, trilha e legenda.",
     preco:{ valor:"R$ 550 a R$ 800", sub:"por vídeo", nota:"O valor depende da ideia, do tamanho e da dificuldade do vídeo." },
-    itens:[ "100% animado: toda cena é vídeo acontecendo", "Nenhuma cena de imagem parada", "Cirurgia, corpo por dentro, doença e estética" ],
+    itens:[ "100% animado: toda cena é vídeo acontecendo", "Nenhuma cena de imagem parada", "Cirurgia, corpo por dentro, doenças, medicamentos e procedimentos" ],
+    prazo:"2 a 5 dias úteis",
     mensal:true,
     ex:[ ["cir-lifting","Lifting facial","42 s"], ["cir-colostomia","Colostomia","41 s"], ["cir-verme","Verme no olho","28 s"],
          ["cir-medula","Doar medula","39 s"], ["cir-vesicula","Vesícula e diarreia","37 s"], ["cir-cordao","Cordão e placenta","1,5 mi de views"],
@@ -2492,6 +2501,7 @@ var TIPOS = [
     preco:{ nota:"Um pouco acima do Pulsar Motion, pela cena de abertura em vídeo.", limite:"vídeos de até 45 s",
       pacotes:[ { nome:"15 vídeos", valor:"R$ 1.200", por:"R$ 80 por vídeo" },
                 { nome:"30 vídeos", valor:"R$ 2.160", por:"R$ 72 por vídeo, 10% a menos" } ] },
+    prazo:"1 dia útil",
     itens:[ "Mais em conta, pra postar sempre", "Abre com uma cena em vídeo de verdade", "O resto é imagem com motion (elementos gráficos animados)" ],
     ex:[ ["mv-triangulo","Triângulo do perigo","66 s"], ["mv-vista","Vista escurecendo","28 s"],
          ["mv-espirro","Espirro com sol","29 s"], ["mv-meconio","Mecônio","1 mi de views"] ] },
@@ -2502,6 +2512,7 @@ var TIPOS = [
     preco:{ nota:"", limite:"vídeos de até 45 s",
       pacotes:[ { nome:"15 vídeos", valor:"R$ 800",   por:"R$ 53,33 por vídeo" },
                 { nome:"30 vídeos", valor:"R$ 1.440", por:"R$ 48 por vídeo, 10% a menos" } ] },
+    prazo:"1 dia útil",
     itens:[ "O mais em conta, pra postar sempre", "Toda cena é imagem com motion (elementos gráficos animados)", "Nenhuma cena em vídeo: quem se mexe é o texto, a seta, a linha e o zoom" ],
     ex:[ ["mo-soluco","Soluço","28 s"], ["mo-aguaviva","Água-viva","30 s"],
          ["mo-tranco","Tranco ao dormir","28 s"], ["mo-hioide","Hioide","52 s"] ] },
@@ -2510,6 +2521,7 @@ var TIPOS = [
     titulo:NOME_CINEMA, campo:NOME_CINEMA + " (você dentro do vídeo)",
     desc:"Você aparece dentro da história: o coração em holograma que vira real, o cérebro nas suas mãos, o trombo que viaja da perna até o pulmão.",
     preco:{ valor:"Valor combinado pela ideia", nota:"Fica acima do Vídeo Pulsar. Me conta a ideia e eu te passo o valor fechado." },
+    prazo:"4 a 7 dias úteis",
     itens:[ "Você aparece dentro do vídeo, na história", "Coração em holograma, cérebro nas suas mãos", "O formato mais completo" ],
     ex:[ ["pr-infarto","Infarto","35 s"], ["pr-avc","AVC","41 s"], ["pr-embolia","Embolia no avião","33 s"] ] }
 ];
@@ -2602,6 +2614,7 @@ var TIPOS = [
     var val = p.pacotes ? p.pacotes[PK].valor : p.valor, per = p.pacotes ? p.pacotes[PK].por : (p.sub || "");
     setPrice(val, anim);
     $("ppPer").textContent = per; $("ppPer").hidden = !per;
+    $("ppEtaT").textContent = t.prazo || "";
     $("ppNote").textContent = p.nota || ""; $("ppNoteP").hidden = !p.nota;
     $("ppFeat").innerHTML = t.itens.map(function(s){ return '<li><i>' + OK + '</i>' + s + '</li>'; }).join("");
     $("ppChips").innerHTML = EM_TODOS.concat(p.limite ? [p.limite.charAt(0).toUpperCase() + p.limite.slice(1)] : []).map(function(s){ return "<li>" + s + "</li>"; }).join("");
