@@ -99,7 +99,7 @@
   --shadow-phglass:inset 0 0 0 1px oklch(98% 0.005 90 / 0.04),inset 0 10px 20px oklch(3% 0.003 85 / 0.35),inset 0 -8px 16px oklch(3% 0.003 85 / 0.28);
   --pt-3:3px; --pt-5:5px; --pt-6:6px; --pt-7:7px; --pt-10:10px; --pt-11:11px; --pt-14:14px; --pt-17:17px; --pt-18:18px; --pt-32:32px; --pt-52:52px;
   --font-ig:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;
-  --ig-bg:oklch(5% 0.003 260); --ig-ink:oklch(96.5% 0.003 260); --ig-mute:oklch(66% 0.004 260); --ig-line:oklch(22% 0.004 260); --ig-line-2:oklch(36% 0.004 260); --ig-btn:oklch(27% 0.005 260); --ig-blue:oklch(54% 0.2 255); --ig-verified:oklch(65% 0.165 254); --gl-fill-1:oklch(100% 0 0 / 0.13); --gl-fill-2:oklch(100% 0 0 / 0.04); --gl-edge:oklch(100% 0 0 / 0.24); --gl-shine:oklch(100% 0 0 / 0.38); --gl-grid:oklch(100% 0 0 / 0.08); --gr-gold:oklch(84% 0.155 88); --gr-gold-0:oklch(84% 0.155 88 / 0); --gr-gold-1:oklch(84% 0.155 88 / 0.32); --gr-halo:oklch(84% 0.155 88 / 0.28); --ig-link:oklch(88% 0.05 245); --ig-bolt:oklch(85% 0.17 90);
+  --ig-bg:oklch(5% 0.003 260); --ig-ink:oklch(96.5% 0.003 260); --ig-mute:oklch(66% 0.004 260); --ig-line:oklch(22% 0.004 260); --ig-line-2:oklch(36% 0.004 260); --ig-btn:oklch(27% 0.005 260); --ig-blue:oklch(54% 0.2 255); --ig-verified:oklch(65% 0.165 254); --gl-fill-1:oklch(100% 0 0 / 0.13); --gl-fill-2:oklch(100% 0 0 / 0.04); --gl-edge:oklch(100% 0 0 / 0.24); --gl-shine:oklch(100% 0 0 / 0.38); --gl-grid:oklch(100% 0 0 / 0.08); --gr-gold:oklch(84% 0.155 88); --gr-gold-0:oklch(84% 0.155 88 / 0); --gr-gold-1:oklch(84% 0.155 88 / 0.32); --gr-halo:oklch(84% 0.155 88 / 0.28); --g1-tint:oklch(1 0 0 / 0.1); --g1-body-hi:oklch(1 0 0 / 0.22); --g1-body-lo:oklch(1 0 0 / 0.07); --g1-cyan:oklch(0.92 0.09 92 / 0.4); --g1-mag:oklch(0.74 0.13 55 / 0.32); --g1-spec-1:oklch(1 0 0 / 0.3); --g1-spec-2:oklch(1 0 0 / 0.07); --g1-sweep-1:oklch(1 0 0 / 0.92); --g1-sweep-2:oklch(1 0 0 / 0.22); --g1-shade:oklch(0 0 0 / 0.2); --g1-ring-t:oklch(1 0 0 / 0.55); --g1-ring-m:oklch(1 0 0 / 0.15); --g1-ring-b:oklch(1 0 0 / 0.12); --g1-drop-1:oklch(0 0 0 / 0.6); --g1-drop-2:oklch(0 0 0 / 0.45); --gr-pin:oklch(84% 0.155 88 / 0.55); --gr-pill-ink:oklch(20% 0.03 85); --gr-pill-sh:oklch(0 0 0 / 0.35); --gr-pill-hi:oklch(100% 0 0 / 0.5); --ig-link:oklch(88% 0.05 245); --ig-bolt:oklch(85% 0.17 90);
   --ig-ring:linear-gradient(45deg,oklch(86% 0.16 85),oklch(66% 0.21 35),oklch(55% 0.22 355));
   --shadow-ig-txt:0 1px 2px oklch(3% 0.003 85 / 0.55);
   --gcta-shimmer:oklch(94% 0.08 92 / 0.85); --gcta-bg:oklch(84% 0.155 88 / 0.1); --gcta-av-ring:oklch(96% 0.012 90 / 0.14);
@@ -313,10 +313,31 @@ button{cursor:pointer}
 .ig-grid img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 /* o grafico de vidro: o numero de seguidores sai do perfil, vira uma curva que sobe de 0 ate 159 mil e volta pro lugar
    (referencia: "Peak Chart", louisstudios, 21st.dev 44670, em vidro liquido) */
-.gr{position:absolute;z-index:3;left:26px;right:26px;top:214px;padding:28px 28px 20px;border-radius:34px;visibility:hidden;opacity:0;
-  background:linear-gradient(160deg,var(--gl-fill-1),var(--gl-fill-2));-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
-  font-family:var(--font-ig);color:var(--ig-ink);will-change:transform,opacity}
-.gr::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px var(--gl-edge),inset 0 1px 0 var(--gl-shine)}
+.gr{position:absolute;z-index:3;left:26px;right:26px;top:214px;padding:28px 28px 20px;border-radius:34px;visibility:hidden;
+  font-family:var(--font-ig);color:var(--ig-ink);will-change:transform}
+/* o cartao nao recebe opacidade (isso cortaria o vidro de ver o fundo): quem esmaece e cada camada (.gr > *) */
+/* vidro do cartao: porte do "Glass Card" (educalvolpz / SmoothUI, 21st.dev 28259): corpo fosco por dentro,
+   aro de 12px que entorta o fundo (so no Chrome; no Safari o aro so desfoca), aro com cor de prisma,
+   brilho que anda com a ponta da curva (no original ele segue o mouse); desfoque do corpo 22px (o original e 11) pra ler o numero em cima do perfil */
+.gr>:not(.gl){position:relative}
+.gl{position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.gl-body{inset:12px;border-radius:22px;background:var(--g1-tint);-webkit-backdrop-filter:blur(22px) saturate(160%) brightness(1.02);backdrop-filter:blur(22px) saturate(160%) brightness(1.02);box-shadow:inset 0 1px 0 var(--g1-body-hi),inset 0 0 0 1px var(--g1-body-lo)}
+.gl-ring12{box-sizing:border-box;padding:var(--space-sm);-webkit-mask:linear-gradient(black,black) content-box,linear-gradient(black,black);-webkit-mask-composite:xor;mask:linear-gradient(black,black) content-box exclude,linear-gradient(black,black)}
+.gl-rim{-webkit-backdrop-filter:blur(1px) saturate(172%) brightness(1.07);backdrop-filter:blur(1px) saturate(172%) brightness(1.07)}
+.gl-light{overflow:hidden;isolation:isolate}
+.gl-chroma{background:linear-gradient(125deg,var(--g1-cyan) 0%,transparent 36%,transparent 64%,var(--g1-mag) 100%);mix-blend-mode:plus-lighter}
+.gl-spec{position:absolute;left:0;top:0;width:260px;height:260px;background:radial-gradient(closest-side,var(--g1-spec-1),var(--g1-spec-2) 48%,transparent 74%);mix-blend-mode:plus-lighter;will-change:transform}
+.gl-sweep{position:absolute;top:0;left:29%;width:42%;height:14px;background:linear-gradient(to bottom,var(--g1-sweep-1),var(--g1-sweep-2) 55%,transparent);-webkit-mask:linear-gradient(90deg,transparent,black 42%,black 58%,transparent);mask:linear-gradient(90deg,transparent,black 42%,black 58%,transparent);mix-blend-mode:plus-lighter;will-change:transform}
+.gl-shade{background:linear-gradient(to bottom,transparent 48%,var(--g1-shade) 100%)}
+.gl-edge{box-shadow:inset 0 1px 0 var(--g1-ring-t),inset 0 0 0 1px var(--g1-ring-m),inset 0 -1px 0 var(--g1-ring-b),0 26px 60px -26px var(--g1-drop-1),0 10px 26px -18px var(--g1-drop-2)}
+@media (prefers-reduced-transparency:reduce){.gl-body,.gl-rim{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--ig-bg)}}
+/* a parada dos 100 mil: o ponto para, sobe o balao "100 mil em 3 meses" e uma linha tracejada ate o chao */
+.gr-plot{position:relative}
+.gr-pin{stroke:var(--gr-pin);stroke-width:1.5;stroke-dasharray:3 4}
+.ch-live .gr-pin,.ch-live .gr-pill{opacity:0}
+.gr-pill{position:absolute;left:0;top:0;transform:translate(-50%,-100%);white-space:nowrap;padding:var(--space-2xs) var(--space-sm);border-radius:var(--radius-pill);font-size:13px;font-weight:700;line-height:1.15;color:var(--gr-pill-ink);background:var(--gr-gold);box-shadow:0 8px 20px var(--gr-pill-sh),inset 0 1px 0 var(--gr-pill-hi)}
+.gr-pill::after{content:"";position:absolute;left:calc(50% - 5px);bottom:-5px;width:10px;height:10px;background:inherit;transform:rotate(45deg);border-radius:2px;z-index:-1}
+.gr-pill small{display:block;font-size:11px;font-weight:600;opacity:.75}
 .gr-hd{display:flex;justify-content:space-between;font-size:15px;color:var(--ig-mute)}
 .gr-at{font-weight:600;color:var(--ig-ink)}
 .gr-v{display:block;margin:var(--space-xs) 0 var(--space-md);font-size:58px;font-weight:700;line-height:1;letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
@@ -1293,16 +1314,19 @@ html:not(.js) .eh-rot>span:not(.on){display:none}
                     </div>
                     <div class="ig-veil" id="chVeil"></div>
                     <div class="gr" id="chGr" aria-hidden="true">
+                      <div class="gl gl-body"></div><div class="gl gl-rim gl-ring12" id="grRim"></div>
+                      <div class="gl gl-light"><div class="gl gl-chroma gl-ring12"></div><div class="gl-spec" id="grSpec"></div><div class="gl-sweep" id="grSweep"></div><div class="gl gl-shade"></div></div><div class="gl gl-edge"></div>
                       <div class="gr-hd"><span class="gr-k">seguidores</span><span class="gr-at">@pulsar.science</span></div>
                       <b class="gr-v" id="chGrV">0</b>
-                      <svg class="gr-svg" viewBox="0 -6 384 170" preserveAspectRatio="none">
+                      <div class="gr-plot"><svg class="gr-svg" viewBox="0 -6 384 170" preserveAspectRatio="none">
                         <defs><linearGradient id="grFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--gr-gold-1)"/><stop offset="1" stop-color="var(--gr-gold-0)"/></linearGradient>
                         <clipPath id="grClip"><rect id="grRev" x="0" y="-6" width="0" height="176"/></clipPath></defs>
                         <path class="gr-grid" d="M0 16H384M0 61H384M0 106H384M0 150H384"/>
                         <path class="gr-area" clip-path="url(#grClip)" d="M0.0 150.0 C3.6 150.0 14.2 150.0 21.3 149.8 C28.4 149.7 35.6 149.5 42.7 149.1 C49.8 148.8 56.9 148.3 64.0 147.7 C71.1 147.2 78.2 146.6 85.3 145.8 C92.4 145.0 99.6 144.1 106.7 143.0 C113.8 141.8 120.9 140.5 128.0 139.2 C135.1 137.9 142.2 137.0 149.3 135.3 C156.4 133.7 163.6 131.4 170.7 129.2 C177.8 127.1 184.9 124.9 192.0 122.4 C199.1 119.8 206.2 116.3 213.3 114.1 C220.4 111.9 227.6 111.5 234.7 108.9 C241.8 106.3 248.9 101.7 256.0 98.5 C263.1 95.3 270.2 94.1 277.3 89.7 C284.4 85.3 291.6 77.0 298.7 72.0 C305.8 67.1 312.9 63.0 320.0 59.9 C327.1 56.8 334.2 59.1 341.3 53.4 C348.4 47.7 355.6 31.9 362.7 25.7 C369.8 19.5 380.4 17.6 384.0 16.0 L384 150 L0 150Z"/>
+                        <line class="gr-pin" id="grPin" x1="0" x2="0" y1="0" y2="150"/>
                         <path class="gr-line" id="grLine" d="M0.0 150.0 C3.6 150.0 14.2 150.0 21.3 149.8 C28.4 149.7 35.6 149.5 42.7 149.1 C49.8 148.8 56.9 148.3 64.0 147.7 C71.1 147.2 78.2 146.6 85.3 145.8 C92.4 145.0 99.6 144.1 106.7 143.0 C113.8 141.8 120.9 140.5 128.0 139.2 C135.1 137.9 142.2 137.0 149.3 135.3 C156.4 133.7 163.6 131.4 170.7 129.2 C177.8 127.1 184.9 124.9 192.0 122.4 C199.1 119.8 206.2 116.3 213.3 114.1 C220.4 111.9 227.6 111.5 234.7 108.9 C241.8 106.3 248.9 101.7 256.0 98.5 C263.1 95.3 270.2 94.1 277.3 89.7 C284.4 85.3 291.6 77.0 298.7 72.0 C305.8 67.1 312.9 63.0 320.0 59.9 C327.1 56.8 334.2 59.1 341.3 53.4 C348.4 47.7 355.6 31.9 362.7 25.7 C369.8 19.5 380.4 17.6 384.0 16.0"/>
                         <circle class="gr-halo" id="grHalo" cx="0" cy="150" r="13"/><circle class="gr-dot" id="grDot" cx="0" cy="150" r="5.5"/>
-                      </svg>
+                      </svg><div class="gr-pill" id="grPill"><small>100 mil em</small>3 meses</div></div>
                       <div class="gr-ax"><span>conta nova</span><span>hoje</span></div>
                     </div>
                     <div class="ig-tb">
@@ -1641,7 +1665,7 @@ html:not(.js) .eh-rot>span:not(.on){display:none}
   </div>
 </footer>
 
-<svg class="vh" aria-hidden="true" focusable="false"><defs><filter id="container-glass" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.05 0.05" numOctaves="1" seed="1" result="turbulence"/><feGaussianBlur in="turbulence" stdDeviation="2" result="blurredNoise"/><feDisplacementMap in="SourceGraphic" in2="blurredNoise" scale="70" xChannelSelector="R" yChannelSelector="B" result="displaced"/><feGaussianBlur in="displaced" stdDeviation="4" result="finalBlur"/><feComposite in="finalBlur" in2="finalBlur" operator="over"/></filter></defs></svg>
+<svg class="vh" aria-hidden="true" focusable="false"><defs><filter id="grRf"><feTurbulence baseFrequency="0.016 0.024" numOctaves="2" result="noise" seed="7" type="fractalNoise"/><feGaussianBlur in="noise" result="soft" stdDeviation="1.4"/><feDisplacementMap in="SourceGraphic" in2="soft" scale="24" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="container-glass" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.05 0.05" numOctaves="1" seed="1" result="turbulence"/><feGaussianBlur in="turbulence" stdDeviation="2" result="blurredNoise"/><feDisplacementMap in="SourceGraphic" in2="blurredNoise" scale="70" xChannelSelector="R" yChannelSelector="B" result="displaced"/><feGaussianBlur in="displaced" stdDeviation="4" result="finalBlur"/><feComposite in="finalBlur" in2="finalBlur" operator="over"/></filter></defs></svg>
 <nav class="lg inhero" id="bar" aria-label="Atalhos">
   <div class="lg-bar"><div class="lg-row">
     <a class="lg-i lg-map" id="mapBtn" href="#numeros" role="button" aria-expanded="false" aria-controls="mapSheet" draggable="false"><span class="lg-ic lg-ring"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="t" cx="12" cy="12" r="10"/><circle class="p lg-rp" cx="12" cy="12" r="10" stroke-dasharray="62.83" stroke-dashoffset="62.83" transform="rotate(-90 12 12)"/><text class="lg-rn" x="12" y="15.6" text-anchor="middle">1</text></svg></span><span class="lg-t">Telas</span></a>
@@ -2359,13 +2383,36 @@ try { lgnav($("bar")); } catch (e){ var lgb = document.querySelector(".lg-bar");
       veil = document.getElementById("chVeil"), igRoot = phone.querySelector(".ig");
   var grLen = grLine.getTotalLength();
   grLine.style.strokeDasharray = grLen; grLine.style.strokeDashoffset = grLen;
+  var grSpec = document.getElementById("grSpec"), grSweep = document.getElementById("grSweep"), grPin = document.getElementById("grPin"),
+      grPill = document.getElementById("grPill"), grSvg = gr.querySelector(".gr-svg"), grKids = gr.children;
+  // o aro so entorta o fundo onde o filtro SVG funciona como backdrop-filter (Chrome); no Safari ele so desfoca
+  (function(){
+    var ua = navigator.userAgent, safari = /Safari/.test(ua) && !/Chrome|Chromium|Edg|OPR/.test(ua);
+    if (!safari && CSS.supports && CSS.supports("backdrop-filter", "url(#grRf) blur(1px)"))
+      document.getElementById("grRim").style.backdropFilter = "url(#grRf) blur(1px) saturate(172%) brightness(1.07)";
+  })();
+  // onde a curva cruza os 100 mil: ali o grafico para e sobe o balao "100 mil em 3 meses"
+  var MARCO = 100, grM = 0, grPM;
+  (function(){ var yM = 150 - 134 * MARCO / N.seguidoresN; for (var l = 0; l <= grLen; l += .5){ if (grLine.getPointAtLength(l).y <= yM){ grM = l / grLen; break; } } })();
+  grPM = grLine.getPointAtLength(grLen * grM);
+  grPin.setAttribute("x1", grPM.x); grPin.setAttribute("x2", grPM.x); grPin.setAttribute("y1", grPM.y);
+  function placePill(){
+    grPill.style.left = (grPM.x / 384 * grSvg.clientWidth) + "px";
+    grPill.style.top = ((grPM.y + 6) / 170 * grSvg.clientHeight - 16) + "px";
+  }
+  placePill(); addEventListener("resize", placePill);
   function grLabel(v){ var n = Math.round(N.seguidoresN * v); return v >= 0.999 ? (N.seguidores || N.seguidoresN + " mil") : n < 1 ? "0" : n + " mil"; }
   function drawRing(){
-    var v = counter.v, pt = grLine.getPointAtLength(grLen * v), t = grLabel(v >= 0.999 ? 1 : Math.max(0, (150 - pt.y) / 134));
+    var v = counter.v, pt = grLine.getPointAtLength(grLen * v), t = Math.abs(v - grM) < 1e-3 ? MARCO + " mil" : grLabel(v >= 0.999 ? 1 : Math.max(0, (150 - pt.y) / 134));
     grV.textContent = t; countEl.textContent = v >= 0.999 ? t : "0";
     grLine.style.strokeDashoffset = grLen * (1 - v);
     grDot.setAttribute("cx", pt.x); grDot.setAttribute("cy", pt.y); grHalo.setAttribute("cx", pt.x); grHalo.setAttribute("cy", pt.y);
     grRev.setAttribute("width", pt.x);
+    // o brilho do vidro anda atras da ponta da curva
+    var bx = grSvg.offsetLeft + grSvg.parentNode.offsetLeft + pt.x / 384 * grSvg.clientWidth,
+        by = grSvg.parentNode.offsetTop + (pt.y + 6) / 170 * grSvg.clientHeight;
+    grSpec.style.transform = "translate(" + (bx - 130) + "px," + (by - 130) + "px)";
+    grSweep.style.transform = "translateX(" + ((pt.x / 384 - .5) * gr.offsetWidth * .6) + "px)";
   }
   // de onde o cartao nasce: o proprio numero de seguidores no perfil (medido sem as transformacoes do celular)
   function grOrigin(){
@@ -2387,16 +2434,27 @@ try { lgnav($("bar")); } catch (e){ var lgb = document.querySelector(".lg-bar");
       scrollTrigger: { trigger: hero, start: "top top", end: mobile ? "+=3000" : "+=4600", pin: true, scrub: 1, anticipatePin: 1 }
     })
       .addLabel("lift", 0)
-      .fromTo(gr, { autoAlpha: 0, scale: .16, transformOrigin: grOrigin }, { autoAlpha: 1, scale: 1, ease: "power3.out", duration: 1 }, "lift")
+      .set(gr, { visibility: "visible" }, "lift")
+      .fromTo(gr, { scale: .16, transformOrigin: grOrigin }, { scale: 1, ease: "power3.out", duration: 1 }, "lift")
+      .fromTo(grKids, { opacity: 0 }, { opacity: 1, ease: "power3.out", duration: 1 }, "lift")
       .to(countEl, { autoAlpha: 0, duration: .3 }, "lift")
       .to(veil, { opacity: 1, duration: .8 }, "lift")
-      .to(counter, { v: 1, duration: 2.6, ease: "power1.inOut", onUpdate: drawRing }, "lift+=0.7")
+      .to(counter, { v: grM, duration: 1.8, ease: "power1.inOut", onUpdate: drawRing }, "lift+=0.7")
+      .addLabel("marco")
+      .to(grPin, { opacity: .9, duration: .3 }, "marco")
+      .fromTo(grPill, { autoAlpha: 0, scale: .6, transformOrigin: "50% 100%" }, { autoAlpha: 1, scale: 1, ease: "back.out(2.2)", duration: .5 }, "marco")
+      .addLabel("parada", "marco+=0.5")
+      .to({}, { duration: .8 })
+      .to(counter, { v: 1, duration: 1.2, ease: "power1.inOut", onUpdate: drawRing })
+      .to(grPill, { autoAlpha: .85, duration: .3 }, "<")
       .addLabel("peak")
       .to({}, { duration: .6 })
-      .to(gr, { autoAlpha: 0, scale: .16, ease: "power3.inOut", duration: 1 })
+      .to(gr, { scale: .16, ease: "power3.inOut", duration: 1 })
+      .to(grKids, { opacity: 0, ease: "power3.inOut", duration: 1 }, "<")
       .to(countEl, { autoAlpha: 1, duration: .4 }, "<0.6")
       .to(veil, { opacity: 0, duration: .8 }, "<-0.4")
       .addLabel("perfil")
+      .set(gr, { visibility: "hidden" }, "perfil")
       .fromTo(".ch-copy", { y: -20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, ease: "power4.out", duration: 1.4 }, "-=2")
       .to({}, { duration: 2 })
       .set(".ch-cta", { autoAlpha: 1 })
@@ -2438,14 +2496,14 @@ try { lgnav($("bar")); } catch (e){ var lgb = document.querySelector(".lg-bar");
   addEventListener("resize", heroCheck);
   heroCheck();
   // paradas dentro do hero: cada gesto de rolagem, com a forca que for, para no proximo quadro
-  // (pico do grafico, perfil com 159 mil, fecho "Agora e o seu perfil")
-  var stops = ["peak", "perfil", null].map(function(){ var m = document.createElement("i"); m.className = "ch-stop"; m.setAttribute("aria-hidden", "true"); heroBox.appendChild(m); return m; });
+  // (balao dos 100 mil em 3 meses, pico do grafico, perfil com 159 mil, fecho "Agora e o seu perfil")
+  var stops = ["parada", "peak", "perfil", null].map(function(){ var m = document.createElement("i"); m.className = "ch-stop"; m.setAttribute("aria-hidden", "true"); heroBox.appendChild(m); return m; });
   function placeStops(){
     var st = htl && htl.scrollTrigger; if (!st) return;
     if (getComputedStyle(heroBox).position === "static") heroBox.style.position = "relative";
     var D = htl.duration(), span = st.end - st.start;
-    ["peak", "perfil"].forEach(function(l, i){ stops[i].style.top = Math.round(span * htl.labels[l] / D) + "px"; });
-    stops[2].style.top = Math.round(span) + "px";
+    ["parada", "peak", "perfil"].forEach(function(l, i){ stops[i].style.top = Math.round(span * htl.labels[l] / D) + "px"; });
+    stops[3].style.top = Math.round(span) + "px";
   }
   ScrollTrigger.addEventListener("refresh", placeStops); placeStops();
   // o encaixe da rolagem sai enquanto o ScrollTrigger mede a pagina, senao ele mede no lugar errado
