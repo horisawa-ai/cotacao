@@ -2431,7 +2431,7 @@ try { lgnav($("bar")); } catch (e){ var lgb = document.querySelector(".lg-bar");
     gsap.set(".ch-cta", { autoAlpha: 0, scale: .9, filter: "blur(18px)" });
 
     htl = gsap.timeline({
-      scrollTrigger: { trigger: hero, start: "top top", end: mobile ? "+=3000" : "+=4600", pin: true, scrub: 1, anticipatePin: 1 }
+      scrollTrigger: { trigger: hero, start: "top top", end: mobile ? "+=4100" : "+=6260", pin: true, scrub: 1.6, anticipatePin: 1 }
     })
       .addLabel("lift", 0)
       .set(gr, { visibility: "visible" }, "lift")
@@ -2439,13 +2439,13 @@ try { lgnav($("bar")); } catch (e){ var lgb = document.querySelector(".lg-bar");
       .fromTo(grKids, { opacity: 0 }, { opacity: 1, ease: "power3.out", duration: 1 }, "lift")
       .to(countEl, { autoAlpha: 0, duration: .3 }, "lift")
       .to(veil, { opacity: 1, duration: .8 }, "lift")
-      .to(counter, { v: grM, duration: 1.8, ease: "power1.inOut", onUpdate: drawRing }, "lift+=0.7")
+      .to(counter, { v: grM, duration: 3.4, ease: "sine.inOut", onUpdate: drawRing }, "lift+=0.7")
       .addLabel("marco")
       .to(grPin, { opacity: .9, duration: .3 }, "marco")
       .fromTo(grPill, { autoAlpha: 0, scale: .6, transformOrigin: "50% 100%" }, { autoAlpha: 1, scale: 1, ease: "back.out(2.2)", duration: .5 }, "marco")
       .addLabel("parada", "marco+=0.5")
       .to({}, { duration: .8 })
-      .to(counter, { v: 1, duration: 1.2, ease: "power1.inOut", onUpdate: drawRing })
+      .to(counter, { v: 1, duration: 1.5, ease: "sine.inOut", onUpdate: drawRing })
       .to(grPill, { autoAlpha: .85, duration: .3 }, "<")
       .addLabel("peak")
       .to({}, { duration: .6 })
