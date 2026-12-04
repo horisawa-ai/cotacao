@@ -1,3 +1,4 @@
 parts/
 .claude/
 .hallmark/
+_*.html
