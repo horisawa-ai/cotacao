@@ -82,7 +82,7 @@
   --color-scrim:oklch(9% 0.006 85 / 0.9); --color-veil:oklch(9% 0.006 85 / 0.55); --color-shade:oklch(9% 0.006 85 / 0.86);
   --glass-fill:oklch(96% 0.012 90 / 0.075); --glass-fill-3:oklch(96% 0.012 90 / 0.12);
   --glass-hi:oklch(98% 0.01 90 / 0.5); --glass-hi-2:oklch(98% 0.01 90 / 0.16); --glass-lo:oklch(6% 0.005 85 / 0.55);
-  --eh-veil-1:oklch(0% 0 0 / 0.5); --eh-veil-3:oklch(0% 0 0 / 0.72); --color-alert:oklch(72% 0.16 32); --w3-veil-in:oklch(8% 0.01 85 / 0.84); --w3-veil-mid:oklch(8% 0.01 85 / 0.4); --w3-veil-out:oklch(8% 0.01 85 / 0.72); --w3-edge:oklch(100% 0 0 / 0.08); --w3-shadow:oklch(0% 0 0 / 0.5); --tint-alert:oklch(72% 0.16 32 / 0.14); --tint-accent:oklch(84% 0.155 88 / 0.12); --tint-accent-2:oklch(84% 0.155 88 / 0.3); --tint-accent-3:oklch(84% 0.155 88 / 0.5); --tint-word:oklch(84% 0.155 88 / 0.09);
+  --eh-veil-1:oklch(0% 0 0 / 0.5); --eh-veil-3:oklch(0% 0 0 / 0.72); --color-alert:oklch(72% 0.16 32); --bg-silk-foot:oklch(0% 0 0 / 0.35); --lq-fill:oklch(16% 0.01 85 / 0.32); --lq-shadow:0 0 8px oklch(0% 0 0 / 0.03),0 2px 6px oklch(0% 0 0 / 0.08),inset 3px 3px 0.5px -3.5px oklch(100% 0 0 / 0.09),inset -3px -3px 0.5px -3.5px oklch(100% 0 0 / 0.85),inset 1px 1px 1px -0.5px oklch(100% 0 0 / 0.6),inset -1px -1px 1px -0.5px oklch(100% 0 0 / 0.6),inset 0 0 6px 6px oklch(100% 0 0 / 0.12),inset 0 0 2px 2px oklch(100% 0 0 / 0.06),0 0 12px oklch(0% 0 0 / 0.15); --w3-veil-in:oklch(8% 0.01 85 / 0.84); --w3-veil-mid:oklch(8% 0.01 85 / 0.4); --w3-veil-out:oklch(8% 0.01 85 / 0.72); --w3-edge:oklch(100% 0 0 / 0.08); --w3-shadow:oklch(0% 0 0 / 0.5); --tint-alert:oklch(72% 0.16 32 / 0.14); --tint-accent:oklch(84% 0.155 88 / 0.12); --tint-accent-2:oklch(84% 0.155 88 / 0.3); --tint-accent-3:oklch(84% 0.155 88 / 0.5); --tint-word:oklch(84% 0.155 88 / 0.09);
   --shadow-deep:0 34px 70px -28px oklch(5% 0.005 85 / 0.95),0 14px 28px -14px oklch(5% 0.005 85 / 0.75);
   --shadow-glass:inset 0 0 0 1px var(--glass-hi-2),inset 1.5px 2px 0 -1px var(--glass-hi),inset -1.5px -2px 0 -1px var(--glass-lo),inset 0 -10px 14px -10px var(--glass-lo),0 22px 44px -20px oklch(5% 0.005 85 / 0.9);
   --shadow-phone:drop-shadow(0 40px 50px oklch(3% 0 0 / 0.7)) drop-shadow(0 10px 14px oklch(3% 0 0 / 0.5));
@@ -159,23 +159,19 @@ button{cursor:pointer}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* ============================================================
-   O FUNDO DA PAGINA INTEIRA: porte do "Spotlight Grid" (ham7a311,
-   21st.dev 43938). Uma grade de pontos dourados bem fraca sobre o
-   preto quente; por cima, a mesma grade mais acesa aparece so dentro
-   de um circulo de luz suave que segue o mouse com atraso (e para de
-   calcular quando assenta). No celular e com movimento reduzido a
-   luz fica parada no alto. Um grao fino deixa o preto com textura.
-   Fica fixo atras de todas as telas: a pagina vira uma peca so.
+   O FUNDO DA PAGINA INTEIRA: porte do "Silk shader" (pixelfox.webstudio,
+   21st.dev 44659, motor do 21st Shader Builder). Dobras de seda escura
+   em canvas WebGL, com os numeros do original e a paleta trocada do
+   cinza pro preto quente com bronze. Fica fixo atras de todas as telas.
+   Sem WebGL fica o preto da pagina; com movimento reduzido, um quadro parado.
    ============================================================ */
 .bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
   background:radial-gradient(120% 70% at 50% -12%,var(--bg-glow),transparent 62%),radial-gradient(80% 60% at 100% 110%,var(--bg-glow-2),transparent 70%),var(--color-paper)}
-.bg-dots,.bg-lit{position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,var(--bg-dot) 1px,transparent 1.5px);background-size:var(--bg-gap) var(--bg-gap);background-position:center}
-.bg-dots{-webkit-mask-image:radial-gradient(130% 95% at 50% 40%,black 30%,transparent 92%);mask-image:radial-gradient(130% 95% at 50% 40%,black 30%,transparent 92%)}
-.bg-lit{--x:50%;--y:16%;--o:.55;--r:min(46vmax,460px);background-image:radial-gradient(circle at 1px 1px,var(--bg-dot-lit) 1.1px,transparent 1.6px),radial-gradient(circle var(--r) at var(--x) var(--y),var(--bg-glow),transparent 70%);background-size:var(--bg-gap) var(--bg-gap),100% 100%;
-  opacity:var(--o);-webkit-mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),black,transparent 72%);mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),black,transparent 72%)}
+.bg-silk,.bg-foot{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bg-foot{background:linear-gradient(0deg,var(--bg-silk-foot),transparent 40%)}
 .bg-grain{position:absolute;inset:-50%;opacity:.05;mix-blend-mode:overlay;
   background:url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23n)"/></svg>')}
-@media (prefers-reduced-transparency:reduce){.bg-lit,.bg-grain{display:none}}
+@media (prefers-reduced-transparency:reduce){.bg-grain{display:none}}
 
 /* cada tela: uma pagina so, encaixada na rolagem */
 .scr{position:relative;min-height:100vh;min-height:100svh;min-height:100lvh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;
@@ -629,6 +625,26 @@ html:not(.js) .tp-names>span:not(.on),html:not(.js) .tp-word:not(.on){display:no
 .pp-tab:active{transform:scale(.97)}
 .pp-tab[aria-selected="true"]{color:var(--color-accent-hi)}
 .pp-tab:focus-visible{outline:2px solid var(--color-focus);outline-offset:-2px}
+.pp-tab:has(.pp-ti){grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:var(--space-2xs);justify-items:start;text-align:left}
+/* o quadradinho com icone, como nos pilares e sessoes da landing da Pulsar Academy (pulsarlabz.com.br): tom de ouro claro, icone de traco 1.8 */
+.pp-ti{grid-row:1 / span 2;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--tint-accent);color:var(--color-accent);transition:background-color var(--dur-short) var(--ease-out),color var(--dur-short) var(--ease-out),transform 300ms var(--ease-out)}
+.pp-ti svg{width:16px;height:16px}
+.pp-tab[aria-selected="true"] .pp-ti{background:var(--color-accent);color:var(--color-accent-ink);transform:scale(1.06)}
+/* o movimentinho de cada icone ao ser escolhido (como os icones animados da landing): o filme corre, as camadas se empilham, as formas pulam, a claquete bate */
+.pp-ti{overflow:hidden}
+.pp-ti svg *{transform-box:fill-box;transform-origin:50% 50%}
+.pp-ti.go.ti-film svg{animation:tiFilm 620ms var(--ease-out)}
+@keyframes tiFilm{0%{transform:none}38%{transform:translateY(-120%)}39%{transform:translateY(120%)}100%{transform:none}}
+.pp-ti.go.ti-layers path{animation:tiLayer 560ms cubic-bezier(.34,1.56,.64,1) backwards}
+.pp-ti.go.ti-layers path:nth-child(1){animation-delay:160ms}.pp-ti.go.ti-layers path:nth-child(3){animation-delay:80ms}
+@keyframes tiLayer{0%{transform:translateY(-7px);opacity:0}100%{transform:none;opacity:1}}
+.pp-ti.go.ti-shapes svg>*{animation:tiHop 520ms cubic-bezier(.34,1.56,.64,1)}
+.pp-ti.go.ti-shapes svg>:nth-child(2){animation-delay:90ms}.pp-ti.go.ti-shapes svg>:nth-child(3){animation-delay:180ms}
+@keyframes tiHop{0%,100%{transform:none}45%{transform:translateY(-4px) scale(1.08)}}
+.pp-ti.go.ti-cine .ti-clap{transform-origin:12% 100%;animation:tiClap 620ms var(--ease-out)}
+@keyframes tiClap{0%,100%{transform:none}30%{transform:rotate(-22deg)}55%{transform:rotate(4deg)}75%{transform:rotate(-3deg)}}
+@media (prefers-reduced-motion:reduce){.pp-ti.go svg,.pp-ti.go svg *{animation:none}}
+@media (prefers-reduced-motion:reduce){.pp-ti{transition:none}.pp-tab[aria-selected="true"] .pp-ti{transform:none}}
 .pp-card{container-type:inline-size;position:relative;overflow:hidden;border-radius:26px;background:var(--grad-card);box-shadow:0 0 0 var(--space-2xs) var(--color-paper-2),var(--shadow-deep);touch-action:pan-y}
 .pp-body{display:grid;gap:var(--space-sm);padding:var(--space-md)}
 .js .pp-body.swap{animation:ppSwap var(--dur-long) var(--ease-out)}
@@ -918,6 +934,24 @@ details[open]>summary .plus{transform:rotate(45deg)}
 }
 @media (prefers-reduced-transparency:reduce){.lg-bar{background:var(--color-paper-2);-webkit-backdrop-filter:none;backdrop-filter:none}}
 
+/* sem a capsula: Telas, WhatsApp e Pedir cotacao viram pecas soltas de vidro, cada uma com o
+   "LiquidButton" (liquid-glass-button do 21st.dev: a pilha de sombras da variante escura e o filtro SVG
+   "container-glass" no fundo). No Safari o filtro SVG nao existe; ali fica um desfoque. */
+.lg-bar{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;padding:0}
+.lg-bar::before,.lg-lens,.lg-fo{display:none}
+.lg-bar[data-on] .lg-row{-webkit-mask:none;mask:none}
+.lg-row{gap:var(--space-xs)}
+.lg-row>.lg-i{isolation:isolate;transition:color var(--dur-short) var(--ease-out),transform 300ms var(--ease-out)}
+.lg-row>.lg-i::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;box-shadow:var(--lq-shadow)}
+.lg-row>.lg-i::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--lq-fill);-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:url("#container-glass")}
+.lg-row>.lg-i:not(.lg-cta){flex:0 0 auto;min-width:var(--dock-h);height:var(--dock-h);padding-inline:var(--space-sm)}
+.lg-row>.lg-sob>*{visibility:visible}
+.lg-row>.lg-cta .gcta-bg,.lg-row>.lg-cta .gcta-ring{display:none}
+.lg-row>.lg-cta .gcta{background:none;box-shadow:none}
+@media (hover:hover){.lg-row>.lg-i:hover{transform:scale(1.05)}}
+@media (prefers-reduced-transparency:reduce){.lg-row>.lg-i::after{background:var(--color-paper-2);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (min-width:48rem){.lg-row>.lg-i:not(.lg-cta){flex:0 0 auto;padding-inline:var(--space-md)}}
+
 /* ============================================================
    ONDE VOCE ESTA: porte do "Scroll Bars" (radiumcoders, 21st.dev
    19205), a regua vertical, sem moldura. Tracinhos finos na borda
@@ -1170,7 +1204,7 @@ html:not(.js) .eh-rot>span:not(.on){display:none}
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><div class="bg-dots"></div><div class="bg-lit" id="bgLit"></div><div class="bg-grain"></div></div>
+<div class="bg" aria-hidden="true"><canvas class="bg-silk" id="bgSilk"></canvas><div class="bg-foot"></div><div class="bg-grain"></div></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.94.95-3.48-.22-.36a9.38 9.38 0 0 1-1.44-5c0-5.18 4.22-9.4 9.42-9.4 2.51 0 4.88.98 6.65 2.76a9.34 9.34 0 0 1 2.75 6.65c0 5.18-4.22 9.4-9.4 9.4zm8-17.4A11.27 11.27 0 0 0 12.04.75C5.8.75.73 5.82.73 12.06c0 1.99.52 3.94 1.51 5.65L.64 23.5l5.92-1.55a11.3 11.3 0 0 0 5.47 1.4h.01c6.24 0 11.31-5.07 11.31-11.31 0-3.02-1.18-5.86-3.31-8z"/></symbol>
@@ -1431,10 +1465,10 @@ html:not(.js) .eh-rot>span:not(.on){display:none}
       <p class="pp-kind" id="ppKind">100% animado. Cirurgia, o corpo por dentro, doenças, medicamentos, procedimentos e muito mais.</p>
       <div class="pp-sw" id="ppSw" role="tablist" aria-label="Tipo de vídeo">
         <span class="pp-sw-th" id="ppSwTh" aria-hidden="true"></span>
-        <button type="button" class="pp-tab" role="tab" id="ppTab0" aria-selected="true" aria-controls="ppCard"><span>Vídeo</span> <span>Pulsar</span></button>
-        <button type="button" class="pp-tab" role="tab" id="ppTab1" aria-selected="false" aria-controls="ppCard" tabindex="-1"><span>Motion</span> <span>+ Vídeo</span></button>
-        <button type="button" class="pp-tab" role="tab" id="ppTab2" aria-selected="false" aria-controls="ppCard" tabindex="-1"><span>Pulsar</span> <span>Motion</span></button>
-        <button type="button" class="pp-tab" role="tab" id="ppTab3" aria-selected="false" aria-controls="ppCard" tabindex="-1"><span>Pulsar</span> <span class="nm-cine2">Cinema</span></button>
+        <button type="button" class="pp-tab" role="tab" id="ppTab0" aria-selected="true" aria-controls="ppCard"><i class="pp-ti ti-film"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></svg></i><span>Vídeo</span> <span>Pulsar</span></button>
+        <button type="button" class="pp-tab" role="tab" id="ppTab1" aria-selected="false" aria-controls="ppCard" tabindex="-1"><i class="pp-ti ti-layers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></i><span>Motion</span> <span>+ Vídeo</span></button>
+        <button type="button" class="pp-tab" role="tab" id="ppTab2" aria-selected="false" aria-controls="ppCard" tabindex="-1"><i class="pp-ti ti-shapes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/></svg></i><span>Pulsar</span> <span>Motion</span></button>
+        <button type="button" class="pp-tab" role="tab" id="ppTab3" aria-selected="false" aria-controls="ppCard" tabindex="-1"><i class="pp-ti ti-cine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ti-clap"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/></g><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></i><span>Pulsar</span> <span class="nm-cine2">Cinema</span></button>
       </div>
       <p class="pp-swh">Toque num tipo ou deslize o cartão pro lado. O vídeo de exemplo acima troca junto.</p>
       <a class="tlink pp-back js-go" href="#tipos"><svg aria-hidden="true" style="color:var(--color-accent);transform:rotate(180deg)"><use href="#i-dn"/></svg><span>Entenda o <b id="ppBackN">Vídeo Pulsar</b> e veja exemplos</span></a>
@@ -1607,6 +1641,7 @@ html:not(.js) .eh-rot>span:not(.on){display:none}
   </div>
 </footer>
 
+<svg class="vh" aria-hidden="true" focusable="false"><defs><filter id="container-glass" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.05 0.05" numOctaves="1" seed="1" result="turbulence"/><feGaussianBlur in="turbulence" stdDeviation="2" result="blurredNoise"/><feDisplacementMap in="SourceGraphic" in2="blurredNoise" scale="70" xChannelSelector="R" yChannelSelector="B" result="displaced"/><feGaussianBlur in="displaced" stdDeviation="4" result="finalBlur"/><feComposite in="finalBlur" in2="finalBlur" operator="over"/></filter></defs></svg>
 <nav class="lg inhero" id="bar" aria-label="Atalhos">
   <div class="lg-bar"><div class="lg-row">
     <a class="lg-i lg-map" id="mapBtn" href="#numeros" role="button" aria-expanded="false" aria-controls="mapSheet" draggable="false"><span class="lg-ic lg-ring"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="t" cx="12" cy="12" r="10"/><circle class="p lg-rp" cx="12" cy="12" r="10" stroke-dasharray="62.83" stroke-dashoffset="62.83" transform="rotate(-90 12 12)"/><text class="lg-rn" x="12" y="15.6" text-anchor="middle">1</text></svg></span><span class="lg-t">Telas</span></a>
@@ -1985,19 +2020,41 @@ window.chroma = function(el, delay){
   });
 })();
 
-/* a luz do fundo (Spotlight Grid): segue o mouse com atraso e dorme quando assenta; so no computador */
+/* o fundo de seda (Silk shader, 21st.dev 44659): mesmo shader e mesmos numeros do original, so a paleta trocada */
 (function(){
-  var lit = $("bgLit");
-  if (!lit || REDUCE || !matchMedia("(hover:hover) and (pointer:fine)").matches) return;
-  var tx = innerWidth / 2, ty = innerHeight * .16, cx = tx, cy = ty, to = .55, co = .55, raf = 0;
-  function tick(){
-    cx += (tx - cx) * .15; cy += (ty - cy) * .15; co += (to - co) * .12;
-    lit.style.setProperty("--x", cx.toFixed(1) + "px"); lit.style.setProperty("--y", cy.toFixed(1) + "px"); lit.style.setProperty("--o", co.toFixed(3));
-    raf = Math.abs(tx - cx) < .5 && Math.abs(ty - cy) < .5 && Math.abs(to - co) < .008 ? 0 : requestAnimationFrame(tick);
-  }
-  function go(){ if (!raf) raf = requestAnimationFrame(tick); }
-  addEventListener("pointermove", function(e){ if (e.pointerType !== "mouse") return; tx = e.clientX; ty = e.clientY; to = 1; go(); }, { passive: true });
-  document.documentElement.addEventListener("pointerleave", function(){ to = .55; go(); });
+  var c = $("bgSilk"), gl = c && c.getContext("webgl", { antialias: false });
+  if (!gl) return;
+  var FS = [
+    "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif",
+    "uniform vec3 u_colors[8]; uniform vec4 u_scene; uniform vec4 u_shape; uniform vec4 u_surface; uniform vec4 u_finish; uniform vec4 u_transform; uniform vec4 u_space;",
+    "float grainHash(vec2 p){ vec3 p3=fract(vec3(p.xyx)*0.1031); p3+=dot(p3,p3.yzx+33.33); return fract((p3.x+p3.y)*p3.z); }",
+    "vec3 palette(float x){ float n=max(u_scene.w-1.0,1.0); float f=clamp(x,0.0,1.0)*n; vec3 col=u_colors[0]; for(int i=0;i<7;i++){ if(float(i)<n) col=mix(col,u_colors[i+1],smoothstep(0.0,1.0,clamp(f-float(i),0.0,1.0))); } return col; }",
+    "vec3 shade(vec2 p, float t){ vec2 q=p*1.6; float amp=0.25+u_shape.y*0.85; for(float i=1.0;i<5.0;i+=1.0){ q.x+=amp/i*cos(i*2.4*q.y+t*0.8+u_transform.x); q.y+=amp/i*cos(i*1.7*q.x+t*0.6); } return palette(0.5+0.5*sin(q.x+q.y)); }",
+    "void main(){ vec2 res=u_scene.xy; vec2 suv=gl_FragCoord.xy/res; vec2 p=(gl_FragCoord.xy-0.5*res)/min(res.x,res.y); p*=u_shape.x; p+=u_space.xy;",
+    " float t=u_scene.z; float e=u_finish.z; float pe=e*u_shape.x;",
+    " vec3 col=shade(p,t)*0.36+shade(p+vec2(pe,0.0),t)*0.16+shade(p-vec2(pe,0.0),t)*0.16+shade(p+vec2(0.0,pe),t)*0.16+shade(p-vec2(0.0,pe),t)*0.16;",
+    " col=(col-0.5)*u_surface.y+0.5; float l=dot(col,vec3(0.299,0.587,0.114)); col=mix(vec3(l),col,u_surface.w);",
+    " float vd=length(suv-0.5)*1.41421356; col*=1.0-u_finish.y*smoothstep(0.35,1.0,vd);",
+    " col+=(grainHash(gl_FragCoord.xy+vec2(u_transform.x*17.0,u_transform.x*31.0))-0.5)*u_finish.w;",
+    " gl_FragColor=vec4(clamp(col,0.0,1.0),1.0); }"].join("\n");
+  function sh(t, src){ var x = gl.createShader(t); gl.shaderSource(x, src); gl.compileShader(x); return x; }
+  var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}")); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+  gl.useProgram(pr);
+  var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+  var la = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la, 2, gl.FLOAT, false, 0, 0);
+  function u(n){ return gl.getUniformLocation(pr, n); }
+  // paleta: preto quente, bronze, sombra e meio-tom (no original eram quatro cinzas)
+  var cols = [[.055,.043,.031],[.353,.267,.133],[.149,.125,.102],[.227,.18,.114]]; while (cols.length < 8) cols.push(cols[3]);
+  gl.uniform3fv(u("u_colors"), new Float32Array([].concat.apply([], cols)));
+  gl.uniform4f(u("u_shape"), 1.26, .09, .5, 0); gl.uniform4f(u("u_surface"), 2.4, 1.113, 0, .85); gl.uniform4f(u("u_finish"), 0, .16, .0164, .07);
+  gl.uniform4f(u("u_transform"), 1581, 0, 0, 0); gl.uniform4f(u("u_space"), -.23, 0, 0, 0);
+  var us = u("u_scene"), raf = 0, t0 = performance.now(), vis = !document.hidden;
+  function size(){ var r = c.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2), w = Math.round(r.width * d), h = Math.round(r.height * d), k = Math.min(1, Math.sqrt(2e6 / Math.max(1, w * h))); w = Math.max(1, Math.round(w * k)); h = Math.max(1, Math.round(h * k)); if (c.width !== w || c.height !== h){ c.width = w; c.height = h; gl.viewport(0, 0, w, h); } }
+  function frame(now){ raf = 0; size(); gl.uniform4f(us, c.width, c.height, (REDUCE ? 8 : (now - t0) / 1000) * .309, 4); gl.drawArrays(gl.TRIANGLES, 0, 3); if (!REDUCE && vis) raf = requestAnimationFrame(frame); }
+  document.addEventListener("visibilitychange", function(){ vis = !document.hidden; if (vis && !raf) raf = requestAnimationFrame(frame); });
+  addEventListener("resize", function(){ if (!raf) raf = requestAnimationFrame(frame); });
+  raf = requestAnimationFrame(frame);
 })();
 
 /* ============================================================
@@ -2777,8 +2834,10 @@ var TIPOS = [
   /* ---------- trocar o tipo aqui mesmo, de lado: abas, setas e arrastar o cartao ---------- */
   var tabEls = [].slice.call(document.querySelectorAll(".pp-tab")), thumb = $("ppSwTh");
   tabEls[3].lastElementChild.textContent = NOME_CINEMA.split(" ").slice(1).join(" ") || NOME_CINEMA;
+  var tiLast = A;
   function tabs(){
     tabEls.forEach(function(b, k){ b.setAttribute("aria-selected", k === A ? "true" : "false"); b.tabIndex = k === A ? 0 : -1; });
+    if (A !== tiLast){ tiLast = A; var ti = tabEls[A].querySelector(".pp-ti"); if (ti){ ti.classList.remove("go"); void ti.offsetWidth; ti.classList.add("go"); } }
     $("ppCard").setAttribute("aria-labelledby", tabEls[A].id);
     var on = tabEls[A]; thumb.style.width = on.offsetWidth + "px"; thumb.style.transform = "translateX(" + on.offsetLeft + "px)";
   }
