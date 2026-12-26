@@ -32,6 +32,22 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Figtree:wght@400..800&display=swap">
 <script>document.documentElement.classList.add("js")</script>
+<!-- PIXEL DO META (Pulsar). Eventos: PageView (visita), Contact (clique no WhatsApp), Lead (cotacao enviada).
+     So carrega no site no ar; em teste local os eventos ficam na fila (fbq.queue) e nada e enviado.
+     Se o dominio mudar, troque o hostname abaixo. -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];
+if(location.hostname!=="horisawa-ai.github.io")return;
+t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+fbq("set","autoConfig",false,"2975020009531253");
+fbq("init","2975020009531253");
+fbq("track","PageView");
+document.addEventListener("click",function(ev){
+  var a=ev.target.closest&&ev.target.closest('a[href*="wa.me/"]');
+  if(a)fbq("track","Contact");
+},true);
+</script>
 <style>
 /* Hallmark · shape: Narrative Workflow, one screen at a time · genre: atmospheric · theme: brand · redesign: full · job: quote request (types, the chosen type's price, form, WhatsApp, floating liquid-glass bar, edge scroll ruler)
  * paper: oklch(14.5% 0.009 85) · accent: oklch(84% 0.155 88) · display: Schibsted Grotesk · body: Schibsted Grotesk · hero: Poster, a pinned cinematic scroll kept by request · nav: edge-aligned wordmark and one WhatsApp link inside the hero · footer: statement · signature: the glass pile of video types beside the playing example
@@ -1954,11 +1970,15 @@ const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
   f.addEventListener("submit", () => {
     $("cQuando").value = new Date().toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
+    try { sessionStorage.setItem("cotacaoEnviada", "1"); } catch(e){}   // o Pixel confere isso na volta (?ok=1)
   });
 
   const bar = $("bar");
   if (new URLSearchParams(location.search).get("ok") === "1"){
     $("okBox").hidden = false;
+    try {                                                      // conta o pedido uma vez so, mesmo se recarregar
+      if (sessionStorage.getItem("cotacaoEnviada") === "1"){ sessionStorage.removeItem("cotacaoEnviada"); fbq("track", "Lead"); }
+    } catch(e){}
     f.hidden = true;
     document.querySelector("#enviar h2").textContent = "Recebi a sua ideia";
     document.querySelector("#enviar .lead").hidden = true;
